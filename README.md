@@ -158,16 +158,6 @@ Paso a paso en [docs/runbooks/deploy.md](docs/runbooks/deploy.md).
   | `security-review` | Revisión contra la checklist de seguridad y RGPD |
   | `release` | PR de `development` a `main` con changelog |
 
-- **Diseño en Google Stitch (MCP)**: `.mcp.json` registra el servidor remoto de Stitch
-  (`https://stitch.googleapis.com/mcp`). La clave **no** va en el repo: se lee de la variable
-  de entorno `STITCH_API_KEY`. Créala en Stitch (ajustes → API key) y expórtala en tu shell
-  antes de abrir Claude Code:
-
-  ```bash
-  export STITCH_API_KEY="tu-clave"   # en ~/.zshrc o ~/.bashrc
-  claude                             # acepta el servidor «stitch» la primera vez; compruébalo con /mcp
-  ```
-
 ---
 
 ## Convenciones
