@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "prepare": "node .husky/install.mjs",
-    "dev": "concurrently -k -n api,site -c blue,magenta \"npm:dev:api\" \"npm:dev:site\"",
+    "dev": "concurrently -n api,site -c blue,magenta \"npm:dev:api\" \"npm:dev:site\"",
     "dev:all": "npm run db:start && npm run dev",
     "dev:api": "uv run --directory backend uvicorn app.main:create_app --factory --reload --port 8000",
     "dev:site": "npm run dev -w @repo/site",
