@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Web con Astro: páginas estáticas con SEO y, con React, islas interactivas con Ant Design.",
+  "description": "Web de la Asociación Feminista Amalia Carvia: Astro estático con islas React y Tailwind.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,10 +11,20 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "astro": "^7.4.2"
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "material-symbols": "^0.51.0",
     "typescript": "^5.9.3"
   }
 }

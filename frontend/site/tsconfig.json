@@ -5,6 +5,8 @@
   "compilerOptions": {
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   }
 }

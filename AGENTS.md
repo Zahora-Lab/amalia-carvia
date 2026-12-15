@@ -7,7 +7,8 @@ en el repo. Cada carpeta principal tiene su propio `AGENTS.md` con las reglas lo
 
 Los módulos del boilerplate que usa este proyecto están en `boilerplate.json`.
 
-- `frontend/site` — web Astro (páginas estáticas con SEO).
+- `frontend/site` — web Astro (páginas estáticas con SEO) con islas React y Tailwind v4 (ADR 0009).
+  Contenido en `src/data/content.ts`; tokens de diseño en `src/styles/global.css`.
 
 ## Comandos
 

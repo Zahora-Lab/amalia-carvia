@@ -1,0 +1,12 @@
+---
+import { ContactoPage } from '../components/react/ContactoPage'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Contacto"
+  current="contacto"
+  description="Escríbenos para pedir acompañamiento, participar en las comisiones o consultar el archivo de memoria feminista."
+>
+  <ContactoPage client:load />
+</BaseLayout>

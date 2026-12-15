@@ -1,0 +1,51 @@
+---
+import type { PageRoute } from '../data/content'
+import { pageHref } from '../lib/actions'
+
+interface Props {
+  current: PageRoute
+}
+
+const { current } = Astro.props
+
+const ITEMS: { id: PageRoute; label: string; icon: string }[] = [
+  { id: 'inicio', label: 'Inicio', icon: 'auto_stories' },
+  { id: 'nosotras', label: 'Nosotras', icon: 'diversity_1' },
+  { id: 'contacto', label: 'Contacto', icon: 'forum' },
+]
+---
+
+<nav
+  class="md:hidden fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-4px_24px_rgba(107,45,140,0.08)] border-t border-outline-variant/20"
+  aria-label="Navegación inferior móvil"
+>
+  <div class="flex items-center justify-around h-16 px-2">
+    {
+      ITEMS.map((item) => (
+        <a
+          href={pageHref(item.id)}
+          aria-current={current === item.id ? 'page' : undefined}
+          class:list={[
+            'flex flex-col items-center justify-center flex-1 h-full py-1 transition-colors',
+            current === item.id
+              ? 'text-primary font-semibold'
+              : 'text-on-surface-variant hover:text-primary',
+          ]}
+        >
+          <span
+            class:list={[
+              'material-symbols-outlined text-[24px]',
+              { 'icon-filled': current === item.id },
+            ]}
+            aria-hidden="true"
+          >
+            {item.icon}
+          </span>
+          <span class="text-[11px] leading-4 tracking-[0.04em] font-bold mt-0.5 whitespace-nowrap">
+            {item.label}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</nav>

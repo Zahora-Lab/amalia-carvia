@@ -11,7 +11,13 @@
       "entry": ["scripts/*.mjs"]
     },
     "frontend/site": {
-      "project": ["src/**/*.{ts,tsx,astro}"]
+      "project": ["src/**/*.{ts,tsx,astro}"],
+      "ignoreDependencies": [
+        "@fontsource-variable/lora",
+        "@fontsource-variable/plus-jakarta-sans",
+        "tailwindcss",
+        "material-symbols"
+      ]
     }
   },
   "ignoreBinaries": ["gitleaks", "docker", "semgrep"]

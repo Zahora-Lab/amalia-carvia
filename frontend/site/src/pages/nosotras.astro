@@ -1,0 +1,12 @@
+---
+import { NosotrasPage } from '../components/react/NosotrasPage'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Nosotras"
+  current="nosotras"
+  description="Quiénes somos: historia, propósito, comisiones de trabajo y transparencia de la Asociación Feminista Amalia Carvia."
+>
+  <NosotrasPage client:load />
+</BaseLayout>

@@ -8,3 +8,4 @@ Se escriben cuando se toma una decisión difícil de revertir o que alguien podr
 | [0003](0003-dos-variantes-de-frontend.md) | Astro para webs y SPA para apps |
 | [0007](0007-biome-y-husky.md) | Biome, Husky y Conventional Commits |
 | [0008](0008-boilerplate-modular.md) | Proyectos generados con solo los módulos necesarios |
+| [0009](0009-web-desde-ai-studio-con-tailwind.md) | Islas React con Tailwind (diseño de AI Studio), sin Ant Design |

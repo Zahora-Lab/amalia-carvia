@@ -1,0 +1,78 @@
+---
+import { ASSETS, type PageRoute } from '../data/content'
+import { pageHref } from '../lib/actions'
+
+interface Props {
+  current: PageRoute
+}
+
+const { current } = Astro.props
+
+const PAGE_TITLES: Record<PageRoute, string> = {
+  inicio: 'Bienvenida',
+  nosotras: 'Nosotras',
+  contacto: 'Contacto',
+}
+
+const NAV: { id: PageRoute; label: string }[] = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'nosotras', label: 'Nosotras' },
+  { id: 'contacto', label: 'Contacto' },
+]
+
+const logoSrc = current === 'inicio' ? ASSETS.logoPrimary : ASSETS.logoSecondary
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(107,45,140,0.06)] pt-safe"
+>
+  <div
+    class="h-16 md:h-20 max-w-[1240px] mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between gap-4 md:gap-8"
+  >
+    <a
+      href={pageHref('inicio')}
+      class="flex items-center gap-2 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      aria-label="Ir a Inicio - Asociación Feminista Amalia Carvia"
+    >
+      <img
+        src={logoSrc}
+        alt="Asociación Feminista Amalia Carvia"
+        referrerpolicy="no-referrer"
+        class="h-7 md:h-9 w-auto object-contain"
+      />
+    </a>
+
+    <div class="md:hidden flex-1 text-center min-w-0">
+      <span class="text-base font-bold text-on-surface truncate block">{PAGE_TITLES[current]}</span>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-6" aria-label="Navegación principal">
+      {
+        NAV.map((item) => (
+          <a
+            href={pageHref(item.id)}
+            aria-current={current === item.id ? 'page' : undefined}
+            class:list={[
+              'text-[15px] leading-5 font-semibold py-2 px-1 transition-colors whitespace-nowrap shrink-0 border-b-2',
+              current === item.id
+                ? 'text-primary border-primary'
+                : 'text-on-surface-variant border-transparent hover:text-primary hover:border-primary/30',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center shrink-0">
+      <button
+        type="button"
+        data-open-join
+        class="inline-flex items-center justify-center h-10 md:h-12 px-4 md:px-6 rounded-lg bg-secondary-container text-on-surface font-semibold text-[14px] md:text-[15px] shadow-[0_2px_8px_rgba(255,183,2,0.25)] hover:bg-secondary-fixed-dim active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        Unirse
+      </button>
+    </div>
+  </div>
+</header>

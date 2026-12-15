@@ -1,13 +1,8 @@
 ---
+import { HomePage } from '../components/react/HomePage'
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
-<BaseLayout title="Inicio">
-  <main class="page">
-    <h1>Inicio</h1>
-    <p>
-      Esta página es HTML estático generado por Astro: se sirve desde la CDN y no carga JavaScript
-      salvo en las zonas interactivas.
-    </p>
-  </main>
+<BaseLayout title="Inicio" current="inicio">
+  <HomePage client:load />
 </BaseLayout>

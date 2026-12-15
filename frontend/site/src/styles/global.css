@@ -1,24 +1,159 @@
-:root {
-  color-scheme: light;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: #f5f7fb;
-  color: #1f2937;
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/lora/wght-italic.css";
+
+/* Material Symbols autoalojada y recortada a los iconos que usa la web
+   (ver frontend/site/scripts/subset-icons.py). Mantiene el eje FILL para los iconos activos. */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined-subset.woff2") format("woff2");
 }
 
-body {
-  margin: 0;
+.material-symbols-outlined {
+  /* biome-ignore lint/a11y/useGenericFontNames: fuente de iconos; un genérico mostraría el nombre del icono */
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
 }
 
-.page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 16px;
+.icon-filled {
+  font-variation-settings: "FILL" 1;
 }
 
-.center {
-  display: flex;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+@theme {
+  --color-background: #fff7fc;
+  --color-surface: #fff7fc;
+  --color-surface-bright: #fff7fc;
+  --color-surface-dim: #e3d6e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fdeffe;
+  --color-surface-container: #f7eaf8;
+  --color-surface-container-high: #f2e4f2;
+  --color-surface-container-highest: #ecdeed;
+  --color-surface-variant: #ecdeed;
+  --color-surface-tint: #8143a2;
+
+  --color-primary: #521073;
+  --color-primary-container: #6b2d8c;
+  --color-primary-fixed: #f6d9ff;
+  --color-primary-fixed-dim: #e8b3ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e1a2ff;
+  --color-on-primary-fixed: #310049;
+  --color-on-primary-fixed-variant: #672988;
+
+  --color-secondary: #7d5800;
+  --color-secondary-container: #ffb702;
+  --color-secondary-fixed: #ffdea9;
+  --color-secondary-fixed-dim: #ffba27;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #6b4b00;
+  --color-on-secondary-fixed: #271900;
+  --color-on-secondary-fixed-variant: #5e4100;
+
+  --color-tertiary: #6e0016;
+  --color-tertiary-container: #980323;
+  --color-tertiary-fixed: #ffdad9;
+  --color-tertiary-fixed-dim: #ffb3b3;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #ffa0a1;
+  --color-on-tertiary-fixed: #410009;
+  --color-on-tertiary-fixed-variant: #920020;
+
+  --color-on-surface: #201923;
+  --color-on-background: #201923;
+  --color-on-surface-variant: #4d4450;
+  --color-outline: #7f7381;
+  --color-outline-variant: #d0c2d1;
+
+  --color-inverse-surface: #362e38;
+  --color-inverse-on-surface: #faecfb;
+  --color-inverse-primary: #e8b3ff;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora Variable", Georgia, serif;
+
+  --spacing-space-xxs: 0.25rem;
+  --spacing-space-xs: 0.5rem;
+  --spacing-space-sm: 0.75rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-2xl: 4rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin: 3rem;
+  --spacing-margin-tablet: 2rem;
+  --spacing-margin-mobile: 1.25rem;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.scrollbar-thin-subtle::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar-thin-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin-subtle::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 45, 140, 0.2);
+  border-radius: 9999px;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }
