@@ -1,0 +1,60 @@
+name: Finalizar proyecto
+
+# Regenera lockfiles, aplica el formato (Biome y ruff) y regenera los tipos de la BD, lo
+# commitea en la misma rama y vuelve a lanzar el CI.
+# - Se ejecuta solo al hacer push a main de un proyecto recién generado (.boilerplate/pending)
+#   y después adelanta development, que sale del mismo commit (así las ramas no divergen).
+# - También a mano: Actions → «Finalizar proyecto» → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".boilerplate/pending"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: finalize-${{ github.ref }}
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+
+      - run: .github/scripts/run.sh "npm install" npm install --no-audit --no-fund
+      - name: Biome (formato y fixes seguros)
+        run: npx biome check --write . || true
+
+      - name: Commit y CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf .boilerplate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada que finalizar: lockfiles, formato y tipos ya estaban al día"
+          else
+            git commit -q -m "chore: finaliza el proyecto (lockfiles, formato y tipos)"
+            .github/scripts/run.sh "git push" git push
+            # development sale del mismo commit que main: si no tiene cambios propios, se adelanta.
+            if [ "$GITHUB_REF_NAME" = main ] && git fetch -q origin development 2>/dev/null \
+              && git merge-base --is-ancestor FETCH_HEAD HEAD; then
+              .github/scripts/run.sh "Adelantar development" git push origin HEAD:development
+            fi
+            # Los commits del GITHUB_TOKEN no lanzan workflows: se lanza el CI explícitamente.
+            .github/scripts/run.sh "Lanzar CI" gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
+          fi

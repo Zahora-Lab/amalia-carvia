@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "rules": {
+    "exports": "warn",
+    "types": "warn",
+    "enumMembers": "warn"
+  },
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs"]
+    },
+    "frontend/site": {
+      "project": ["src/**/*.{ts,tsx,astro}"]
+    }
+  },
+  "ignoreBinaries": ["gitleaks", "docker", "semgrep"]
+}

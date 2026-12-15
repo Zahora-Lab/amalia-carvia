@@ -1,0 +1,10 @@
+# Decisiones de arquitectura (ADR)
+
+Una decisión por fichero, numerada: contexto, decisión y consecuencias, en pocas líneas.
+Se escriben cuando se toma una decisión difícil de revertir o que alguien podría cuestionar.
+
+| ADR | Decisión |
+| --- | --- |
+| [0003](0003-dos-variantes-de-frontend.md) | Astro para webs y SPA para apps |
+| [0007](0007-biome-y-husky.md) | Biome, Husky y Conventional Commits |
+| [0008](0008-boilerplate-modular.md) | Proyectos generados con solo los módulos necesarios |

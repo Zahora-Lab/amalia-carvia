@@ -1,0 +1,40 @@
+{
+  "name": "amalia-carvia",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Proyecto creado con el boilerplate de Zahora Lab (módulos: astro).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "workspaces": [
+    "frontend/site"
+  ],
+  "scripts": {
+    "prepare": "node .husky/install.mjs",
+    "dev": "npm run dev:site",
+    "dev:site": "npm run dev -w @repo/site",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "knip": "knip",
+    "check:env": "node scripts/check-env.mjs",
+    "check": "npm run lint && npm run check:env && npm run typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "@types/node": "^22.18.0",
+    "husky": "^9.1.7",
+    "knip": "^5.66.0",
+    "lint-staged": "^16.2.0",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,jsx,json,jsonc,css,astro}": "biome check --write --no-errors-on-unmatched"
+  }
+}

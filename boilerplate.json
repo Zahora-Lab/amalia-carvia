@@ -1,0 +1,9 @@
+{
+  "$comment": "Generado por boilerplate/create-project.mjs. Indica qué módulos del boilerplate usa este proyecto.",
+  "name": "amalia-carvia",
+  "boilerplate": {
+    "repository": "https://github.com/Zahora-Lab/boiler_plate",
+    "commit": "d226f62829d146210882a33e61db637d3e836fa3"
+  },
+  "modules": ["astro"]
+}

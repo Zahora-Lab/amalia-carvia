@@ -1,0 +1,10 @@
+# Configuración de gitleaks (pre-commit y CI). Extiende las reglas por defecto.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Valores ficticios usados solo en tests"
+regexes = [
+  '''test-secret-with-at-least-32-characters-long''',
+  '''otra-clave-distinta-de-al-menos-32-caracteres''',
+]

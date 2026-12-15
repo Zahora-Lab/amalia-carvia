@@ -1,0 +1,20 @@
+{
+  "name": "@repo/site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Web con Astro: páginas estáticas con SEO y, con React, islas interactivas con Ant Design.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^5.9.3"
+  }
+}
