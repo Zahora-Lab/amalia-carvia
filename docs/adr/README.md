@@ -5,6 +5,8 @@ Se escriben cuando se toma una decisión difícil de revertir o que alguien podr
 
 | ADR | Decisión |
 | --- | --- |
+| [0001](0001-supabase-como-base.md) | Supabase como base, con acceso a datos portable |
+| [0002](0002-fastapi.md) | FastAPI para la API |
 | [0003](0003-dos-variantes-de-frontend.md) | Astro para webs y SPA para apps |
 | [0007](0007-biome-y-husky.md) | Biome, Husky y Conventional Commits |
 | [0008](0008-boilerplate-modular.md) | Proyectos generados con solo los módulos necesarios |

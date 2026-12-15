@@ -12,10 +12,29 @@ updates:
       npm-minor-patch:
         update-types: [minor, patch]
 
+  - package-ecosystem: uv
+    cooldown:
+      default-days: 7
+    directory: /backend
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     cooldown:
       default-days: 7
     directory: /
+    target-branch: development
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker
+    cooldown:
+      default-days: 7
+    directory: /backend
     target-branch: development
     schedule:
       interval: monthly
