@@ -54,5 +54,8 @@
       "uv run --directory backend ruff check --fix",
       "uv run --directory backend ruff format"
     ]
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
