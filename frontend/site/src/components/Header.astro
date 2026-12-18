@@ -1,5 +1,5 @@
 ---
-import { ASSETS, type PageRoute } from '../data/content'
+import type { PageRoute } from '../data/content'
 import { pageHref } from '../lib/actions'
 
 interface Props {
@@ -19,30 +19,29 @@ const NAV: { id: PageRoute; label: string }[] = [
   { id: 'nosotras', label: 'Nosotras' },
   { id: 'contacto', label: 'Contacto' },
 ]
-
-const logoSrc = current === 'inicio' ? ASSETS.logoPrimary : ASSETS.logoSecondary
 ---
 
 <header
   class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(107,45,140,0.06)] pt-safe"
 >
   <div
-    class="h-16 md:h-20 max-w-[1240px] mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between gap-4 md:gap-8"
+    class="h-16 md:h-20 max-w-[1240px] mx-auto px-4 md:px-8 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-8"
   >
     <a
       href={pageHref('inicio')}
-      class="flex items-center gap-2 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      class="justify-self-start flex items-center gap-2 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       aria-label="Ir a Inicio - Asociación Feminista Amalia Carvia"
     >
       <img
-        src={logoSrc}
+        src="/logo.svg"
         alt="Asociación Feminista Amalia Carvia"
-        referrerpolicy="no-referrer"
-        class="h-7 md:h-9 w-auto object-contain"
+        width="795"
+        height="164"
+        class="h-8 md:h-11 w-auto"
       />
     </a>
 
-    <div class="md:hidden flex-1 text-center min-w-0">
+    <div class="md:hidden text-center min-w-0">
       <span class="text-base font-bold text-on-surface truncate block">{PAGE_TITLES[current]}</span>
     </div>
 
@@ -65,7 +64,7 @@ const logoSrc = current === 'inicio' ? ASSETS.logoPrimary : ASSETS.logoSecondary
       }
     </nav>
 
-    <div class="flex items-center shrink-0">
+    <div class="justify-self-end flex items-center shrink-0">
       <button
         type="button"
         data-open-join
