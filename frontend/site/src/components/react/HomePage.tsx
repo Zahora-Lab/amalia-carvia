@@ -80,32 +80,6 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Top Safe Privacy Notice Bar */}
-      <aside
-        aria-label="Aviso de privacidad rápida"
-        className="w-full bg-surface-container-high px-4 md:px-8 lg:px-12 py-2 text-on-surface-variant flex items-center justify-between border-b border-outline-variant/20"
-      >
-        <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[12px] font-semibold">
-            <span
-              className="material-symbols-outlined text-[16px] text-primary"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              shield
-            </span>
-            <span>Espacio de apoyo mutuo y seguro · Bahía de Cádiz</span>
-          </div>
-          <a
-            href="https://www.google.es"
-            rel="noopener noreferrer"
-            className="text-[12px] font-bold text-tertiary flex items-center gap-1 hover:underline shrink-0"
-          >
-            <span>Salida rápida</span>
-            <span className="material-symbols-outlined text-[15px]">logout</span>
-          </a>
-        </div>
-      </aside>
-
       {/* Main Container Widescreen Limit */}
       <div className="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 pt-8 md:pt-10 pb-16 flex flex-col gap-12 md:gap-16">
         {/* HERO SECTION (2-Column Widescreen Layout) */}

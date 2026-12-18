@@ -1,10 +1,6 @@
 export type PageRoute = 'inicio' | 'nosotras' | 'contacto'
 
 export const ASSETS = {
-  logoPrimary:
-    'https://lh3.googleusercontent.com/aida/AEtjO1X95ZVYv7WVyNv4wkoBySthofhcQjSXLpcLgdotzT__Bc7GMJOs6o8VRkUHZF6PKtUKmzla-jElIesaKiOz6Gp4alDyTYwKqh5kYDP_hj8vpyxLkZNbdI259h1t0fZ2LtkFk3tKBIbx-w3ikHEiW0_ZlgIUx6_jftY1XBHA_htMclVtn-BVj1NyamLp2oNL0BlQ_RsSVK4VAR64V7pyDCRdvl_GoI138gbm1hM6eFrIByeBQUmrYwcznFo',
-  logoSecondary:
-    'https://lh3.googleusercontent.com/aida/AEtjO1X6_3CLyZHTsG7kUyHcrXNS1o0w4fwBSf70b1iTfbRTLdiPKfvDjlWgbLIpN7StjUW73ZWJjwtvOQw0RZMmCHG3oDSr5GSxVnaI1outTPd2OXZXPZ2BNNFX32-kD-zKjC2UuRL1AUGxA1js5-eWTWyJ-mzeE34N9qJXlPcJmbTMNf6rmkG14fmhzFYEAh0XHMDhc0Kby58MUK65KGBak3l2LzAfH5GqZoIROmGzZVkSXQqTUklDoH0pJuo',
   heroHome:
     'https://lh3.googleusercontent.com/aida-public/AB6AXuB2sEYw17N0zr_Tjfb7AnnMCHsZzi22fwNSS6ul4VIQTjiAPNZi6vQ9sTxc-JD2jgWpgfLU3YdP3rIunLhKz-qv63_eSaAtAvLN7A7Dr_zknIUYMBME9oP5603XZZfgDAE4OoHTWakJM-nMNk7ZLlJ6QPDKaUB2OnXtaLEDcOuAQ8IJPzJ3atwWURg8aWrwWMCM-eclImr6g1m3RCFLM0EuB3_ggi8Ww9uvT-zZZGdfNP3Pd04Bl-fg',
   amaliaPortrait:

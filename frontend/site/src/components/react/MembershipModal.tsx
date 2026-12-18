@@ -1,6 +1,8 @@
 import type React from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navigate } from '../../lib/actions'
+import { formatIban, validateDniNie, validateEmail, validateIban } from '../../lib/validators'
+import { ContactDataIcon, PersonalDataIcon } from './FormIcons'
 
 interface MembershipModalProps {
   isOpen: boolean
@@ -8,22 +10,49 @@ interface MembershipModalProps {
 }
 
 type QuotaOption = '5' | '10' | '15'
+type SectionId = 1 | 2 | 3 | 4
+
+const SECTIONS: { num: SectionId; label: string }[] = [
+  { num: 1, label: 'Identidad' },
+  { num: 2, label: 'Contacto' },
+  { num: 3, label: 'Cuota' },
+  { num: 4, label: 'Compromiso' },
+]
+
+const QUOTAS: { val: QuotaOption; title: string; desc: string }[] = [
+  { val: '10', title: '10€ / mes', desc: 'Estándar activo' },
+  { val: '5', title: '5€ / mes', desc: 'Solidaria básica' },
+  { val: '15', title: '15€ / mes', desc: 'Apoyo sostenido' },
+]
+
+const INPUT_CLASS =
+  'w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary aria-[invalid=true]:border-error aria-[invalid=true]:focus:ring-error'
+
+type ValidatedField = 'dni' | 'email' | 'iban'
+
+function FieldError({ id, message }: { id: string; message: string | null }) {
+  if (!message) return null
+  return (
+    <p id={id} className="mt-1 text-[12px] font-semibold text-error flex items-center gap-1">
+      <span className="material-symbols-outlined text-[15px]">error</span>
+      {message}
+    </p>
+  )
+}
+const LABEL_CLASS = 'block text-[13px] font-semibold text-on-surface-variant mb-1'
+const SECTION_TITLE_CLASS = 'text-[16px] font-bold text-primary flex items-center gap-2'
 
 export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
-  const [step, setStep] = useState(1)
   const [submitted, setSubmitted] = useState(false)
-  const [stepError, setStepError] = useState<string | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
 
-  // Form state
   const [nombre, setNombre] = useState('')
   const [apellidos, setApellidos] = useState('')
   const [dni, setDni] = useState('')
-  const [fechaNacimiento, setFechaNacimiento] = useState('')
 
   const [email, setEmail] = useState('')
   const [telefono, setTelefono] = useState('')
   const [direccion, setDireccion] = useState('')
-  const [areas, setAreas] = useState<string[]>(['Formación y Charlas', 'Círculos de Apoyo'])
 
   const [cuota, setCuota] = useState<QuotaOption>('10')
   const [iban, setIban] = useState('')
@@ -32,12 +61,25 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
   const [aceptoRgpd, setAceptoRgpd] = useState(false)
   const [aceptoCanal, setAceptoCanal] = useState(true)
 
+  // Un campo muestra su error al salir de él o al intentar enviar.
+  const [touched, setTouched] = useState<Record<ValidatedField, boolean>>({
+    dni: false,
+    email: false,
+    iban: false,
+  })
+  const touch = (field: ValidatedField) => setTouched((t) => ({ ...t, [field]: true }))
+
+  const sectionRefs = useRef<Record<SectionId, HTMLElement | null>>({
+    1: null,
+    2: null,
+    3: null,
+    4: null,
+  })
+
   useEffect(() => {
     if (!isOpen) return
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
+      if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', handleKeyDown)
     document.body.style.overflow = 'hidden'
@@ -49,69 +91,57 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
 
   if (!isOpen) return null
 
+  const fieldErrors: Record<ValidatedField, string | null> = {
+    dni: validateDniNie(dni),
+    email: validateEmail(email),
+    iban: validateIban(iban),
+  }
+  const shownError = (field: ValidatedField) => (touched[field] ? fieldErrors[field] : null)
+
+  const sectionComplete: Record<SectionId, boolean> = {
+    1: Boolean(nombre.trim() && apellidos.trim() && !fieldErrors.dni),
+    2: Boolean(!fieldErrors.email && telefono.trim() && direccion.trim()),
+    3: !fieldErrors.iban,
+    4: aceptoDecalogo && aceptoRgpd,
+  }
+
+  const SECTION_ERRORS: Record<SectionId, string> = {
+    1: 'Revisa tus datos personales: nombre, apellidos y un DNI / NIE válido.',
+    2: 'Revisa tus datos de contacto: correo válido, teléfono y dirección postal.',
+    3: 'Revisa el IBAN de la cuenta de domiciliación.',
+    4: 'Debes aceptar el Decálogo y la política de protección de datos (RGPD).',
+  }
+
+  const scrollToSection = (num: SectionId) => {
+    sectionRefs.current[num]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const resetAndClose = () => {
-    setStep(1)
     setSubmitted(false)
-    setStepError(null)
+    setTouched({ dni: false, email: false, iban: false })
+    setFormError(null)
     onClose()
-  }
-
-  const toggleArea = (area: string) => {
-    setAreas((prev) =>
-      prev.includes(area) ? prev.filter((item) => item !== area) : [...prev, area],
-    )
-  }
-
-  const validateCurrentStep = (): boolean => {
-    setStepError(null)
-    if (step === 1) {
-      if (!nombre.trim() || !apellidos.trim() || !dni.trim()) {
-        setStepError('Por favor, completa tu nombre, apellidos y documento de identidad.')
-        return false
-      }
-    } else if (step === 2) {
-      if (!email.trim() || !email.includes('@') || !telefono.trim() || !direccion.trim()) {
-        setStepError('Introduce un correo electrónico válido, teléfono y dirección postal.')
-        return false
-      }
-    } else if (step === 3) {
-      if (!iban.trim() || iban.replace(/\s+/g, '').length < 10) {
-        setStepError('Introduce un código IBAN válido para la domiciliación de la cuota.')
-        return false
-      }
-    } else if (step === 4) {
-      if (!aceptoDecalogo || !aceptoRgpd) {
-        setStepError('Debes aceptar el Decálogo y la política de protección de datos (RGPD).')
-        return false
-      }
-    }
-    return true
-  }
-
-  const handleNext = () => {
-    if (!validateCurrentStep()) return
-    if (step < 4) {
-      setStep((s) => s + 1)
-    }
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!validateCurrentStep()) return
+    setTouched({ dni: true, email: true, iban: true })
+    const firstIncomplete = SECTIONS.find((s) => !sectionComplete[s.num])
+    if (firstIncomplete) {
+      setFormError(SECTION_ERRORS[firstIncomplete.num])
+      scrollToSection(firstIncomplete.num)
+      return
+    }
+    setFormError(null)
     setSubmitted(true)
   }
 
-  const stepLabels = [
-    { num: 1, label: 'Personales' },
-    { num: 2, label: 'Contacto' },
-    { num: 3, label: 'Cuota e IBAN' },
-    { num: 4, label: 'Compromiso' },
-  ]
+  const quotaLabel = QUOTAS.find((q) => q.val === cuota)
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: clic en el fondo para cerrar; con teclado se cierra con Escape
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-alta-title"
@@ -119,13 +149,17 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
         if (e.target === e.currentTarget) resetAndClose()
       }}
     >
-      <div className="bg-surface-container-lowest text-on-surface rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-outline-variant/30 flex flex-col my-auto relative">
-        {/* Modal Header */}
-        <div className="bg-surface-container-lowest px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between shrink-0">
+      <div className="bg-surface-container-lowest text-on-surface rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-outline-variant/30 flex flex-col">
+        {/* Cabecera */}
+        <div className="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold shrink-0">
-              <span className="material-symbols-outlined text-[22px]">diversity_1</span>
-            </div>
+            <img
+              src="/icons/alta-socia.svg"
+              alt=""
+              width="48"
+              height="48"
+              className="w-12 h-12 shrink-0"
+            />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h3
@@ -134,9 +168,6 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                 >
                   Alta de Socia
                 </h3>
-                <span className="text-[11px] font-bold text-secondary">
-                  · +480 compañeras en Cádiz
-                </span>
               </div>
               <p className="text-[13px] text-on-surface-variant truncate">
                 Súmate a la Asociación Feminista Amalia Carvia
@@ -153,53 +184,6 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
           </button>
         </div>
 
-        {/* 4-Step Progress Bar */}
-        {!submitted && (
-          <div className="px-6 py-3 bg-surface-container border-b border-outline-variant/20 flex items-center justify-between shrink-0">
-            {stepLabels.map((item, idx) => {
-              const isCurrent = step === item.num
-              const isDone = step > item.num
-              return (
-                <div key={item.num} className="flex items-center flex-1 last:flex-none">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (item.num < step) {
-                        setStepError(null)
-                        setStep(item.num)
-                      }
-                    }}
-                    className={`flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold transition-opacity cursor-pointer ${
-                      isCurrent
-                        ? 'text-primary font-bold'
-                        : isDone
-                          ? 'text-secondary'
-                          : 'text-on-surface-variant opacity-60'
-                    }`}
-                  >
-                    <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold shrink-0 ${
-                        isCurrent
-                          ? 'bg-primary text-on-primary'
-                          : isDone
-                            ? 'bg-secondary-container text-on-secondary-container'
-                            : 'bg-surface-container-high text-on-surface'
-                      }`}
-                    >
-                      {isDone ? '✓' : item.num}
-                    </span>
-                    <span className="hidden sm:inline whitespace-nowrap">{item.label}</span>
-                  </button>
-                  {idx < stepLabels.length - 1 && (
-                    <div className="h-0.5 flex-1 bg-outline-variant/40 mx-2" />
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        )}
-
-        {/* Body */}
         {submitted ? (
           <div className="p-8 flex flex-col items-center justify-center text-center gap-4 overflow-y-auto">
             <div className="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
@@ -214,24 +198,11 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                 {nombre} {apellidos}
               </strong>
               . Hemos registrado tu solicitud de alta con cuota solidaria de{' '}
-              <strong className="text-primary">{cuota} €/mes</strong>. Una compañera de la comisión
-              de acogida se pondrá en contacto en 48–72 horas a{' '}
+              <strong className="text-primary">{cuota} €/mes</strong>
+              {quotaLabel ? ` (${quotaLabel.desc.toLowerCase()})` : ''}. Una compañera de la
+              comisión de acogida se pondrá en contacto en 48–72 horas a{' '}
               <strong className="text-primary">{email}</strong>.
             </p>
-            <div className="w-full max-w-md bg-surface-container rounded-xl p-4 text-left text-[13px] text-on-surface-variant space-y-1 border border-outline-variant/20">
-              <p>
-                <strong className="text-primary">Modalidad:</strong>{' '}
-                {cuota === '5'
-                  ? 'Solidaria Básica (5 €/mes)'
-                  : cuota === '10'
-                    ? 'Estándar Activa (10 €/mes)'
-                    : 'Impulsora y Apoyo Sostenido (15 €/mes)'}
-              </p>
-              <p>
-                <strong className="text-primary">Áreas elegidas:</strong>{' '}
-                {areas.length > 0 ? areas.join(', ') : 'Participación general en asamblea'}
-              </p>
-            </div>
             <button
               type="button"
               onClick={resetAndClose}
@@ -241,70 +212,96 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
-            <div className="p-6 overflow-y-auto flex-1 space-y-5">
-              {stepError && (
-                <div
-                  role="alert"
-                  className="p-3 rounded-lg bg-error-container text-on-error-container text-[13px] font-semibold flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[18px]">error</span>
-                  <span>{stepError}</span>
-                </div>
-              )}
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col flex-1 min-h-0">
+            <div className="overflow-y-auto flex-1 px-6 pb-6">
+              {/* Indicador de secciones */}
+              <nav
+                aria-label="Secciones del formulario"
+                className="sticky top-0 z-10 -mx-6 px-6 pt-4 pb-3 bg-surface-container-lowest"
+              >
+                <ol className="flex items-start rounded-xl bg-surface-container px-4 py-3">
+                  {SECTIONS.map((s, idx) => {
+                    const done = sectionComplete[s.num]
+                    return (
+                      <li key={s.num} className="flex items-start flex-1 last:flex-none">
+                        <button
+                          type="button"
+                          onClick={() => scrollToSection(s.num)}
+                          className="flex flex-col items-center gap-1 cursor-pointer group"
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold transition-colors ${
+                              done
+                                ? 'bg-secondary-container text-on-secondary-container'
+                                : 'bg-primary text-on-primary'
+                            }`}
+                          >
+                            {done ? '✓' : s.num}
+                          </span>
+                          <span className="text-[11px] sm:text-[12px] font-semibold text-on-surface-variant group-hover:text-primary whitespace-nowrap">
+                            {s.label}
+                          </span>
+                        </button>
+                        {idx < SECTIONS.length - 1 && (
+                          <div
+                            className={`h-0.5 flex-1 mx-2 mt-3.5 rounded-full ${
+                              done ? 'bg-secondary-container' : 'bg-outline-variant/40'
+                            }`}
+                          />
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+              </nav>
 
-              {step === 1 && (
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-[18px] font-bold text-primary flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[20px]">badge</span>
-                      Paso 1: Datos Personales
-                    </h4>
-                    <p className="text-[14px] text-on-surface-variant mt-1">
-                      Tu identidad legal para el censo interno formal de la asociación.
-                    </p>
-                  </div>
+              <div className="space-y-7 pt-2">
+                {/* 1. Datos personales */}
+                <section
+                  ref={(el) => {
+                    sectionRefs.current[1] = el
+                  }}
+                  aria-labelledby="alta-sec-1"
+                  className="scroll-mt-24 space-y-3"
+                >
+                  <h4 id="alta-sec-1" className={SECTION_TITLE_CLASS}>
+                    <PersonalDataIcon className="w-[22px] h-[22px] shrink-0" />
+                    1. Datos Personales
+                  </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label
-                        htmlFor="alta-nombre"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
+                      <label htmlFor="alta-nombre" className={LABEL_CLASS}>
                         Nombre *
                       </label>
                       <input
                         id="alta-nombre"
                         type="text"
+                        autoComplete="given-name"
                         required
                         value={nombre}
                         onChange={(e) => setNombre(e.target.value)}
-                        placeholder="Ej. Carmen"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
+                        placeholder="Tu nombre"
+                        className={INPUT_CLASS}
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="alta-apellidos"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
+                      <label htmlFor="alta-apellidos" className={LABEL_CLASS}>
                         Apellidos *
                       </label>
                       <input
                         id="alta-apellidos"
                         type="text"
+                        autoComplete="family-name"
                         required
                         value={apellidos}
                         onChange={(e) => setApellidos(e.target.value)}
-                        placeholder="Ej. Bernal Moreno"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
+                        placeholder="Tus apellidos"
+                        className={INPUT_CLASS}
                       />
                     </div>
-                    <div>
-                      <label
-                        htmlFor="alta-dni"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
-                        DNI / NIE / Pasaporte *
+                    <div className="sm:col-span-2">
+                      <label htmlFor="alta-dni" className={LABEL_CLASS}>
+                        DNI / NIE *
                       </label>
                       <input
                         id="alta-dni"
@@ -312,156 +309,117 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                         required
                         value={dni}
                         onChange={(e) => setDni(e.target.value.toUpperCase())}
-                        placeholder="12345678X"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] uppercase focus:outline-none focus:ring-2 focus:ring-primary"
+                        onBlur={() => touch('dni')}
+                        maxLength={12}
+                        placeholder="12345678Z"
+                        aria-invalid={Boolean(shownError('dni'))}
+                        aria-describedby={shownError('dni') ? 'alta-dni-error' : undefined}
+                        className={`${INPUT_CLASS} uppercase`}
                       />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="alta-fecha"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
-                        Fecha de Nacimiento
-                      </label>
-                      <input
-                        id="alta-fecha"
-                        type="date"
-                        value={fechaNacimiento}
-                        onChange={(e) => setFechaNacimiento(e.target.value)}
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
+                      <FieldError id="alta-dni-error" message={shownError('dni')} />
                     </div>
                   </div>
-                </div>
-              )}
+                </section>
 
-              {step === 2 && (
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-[18px] font-bold text-primary flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[20px]">contact_mail</span>
-                      Paso 2: Vías de Contacto y Participación
-                    </h4>
-                    <p className="text-[14px] text-on-surface-variant mt-1">
-                      Para convocatorias asamblearias, boletines y comisiones de trabajo.
-                    </p>
-                  </div>
+                {/* 2. Contacto */}
+                <section
+                  ref={(el) => {
+                    sectionRefs.current[2] = el
+                  }}
+                  aria-labelledby="alta-sec-2"
+                  className="scroll-mt-24 space-y-3"
+                >
+                  <h4 id="alta-sec-2" className={SECTION_TITLE_CLASS}>
+                    <ContactDataIcon className="w-[22px] h-[22px] shrink-0" />
+                    2. Datos de Contacto
+                  </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label
-                        htmlFor="alta-email"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
+                      <label htmlFor="alta-email" className={LABEL_CLASS}>
                         Correo electrónico *
                       </label>
                       <input
                         id="alta-email"
                         type="email"
+                        autoComplete="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="socia@correo.org"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
+                        onBlur={() => touch('email')}
+                        placeholder="ejemplo@nodo.org"
+                        aria-invalid={Boolean(shownError('email'))}
+                        aria-describedby={shownError('email') ? 'alta-email-error' : undefined}
+                        className={INPUT_CLASS}
                       />
+                      <FieldError id="alta-email-error" message={shownError('email')} />
                     </div>
                     <div>
-                      <label
-                        htmlFor="alta-tel"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
+                      <label htmlFor="alta-tel" className={LABEL_CLASS}>
                         Teléfono móvil *
                       </label>
                       <input
                         id="alta-tel"
                         type="tel"
+                        autoComplete="tel"
                         required
                         value={telefono}
                         onChange={(e) => setTelefono(e.target.value)}
                         placeholder="+34 600 000 000"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
+                        className={INPUT_CLASS}
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label
-                        htmlFor="alta-dir"
-                        className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                      >
-                        Dirección postal y código postal *
+                      <label htmlFor="alta-dir" className={LABEL_CLASS}>
+                        Dirección / Código Postal *
                       </label>
                       <input
                         id="alta-dir"
                         type="text"
+                        autoComplete="street-address"
                         required
                         value={direccion}
                         onChange={(e) => setDireccion(e.target.value)}
-                        placeholder="Calle, número, piso, C.P. y localidad"
-                        className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] focus:outline-none focus:ring-2 focus:ring-primary"
+                        placeholder="Calle, número, piso, CP y localidad"
+                        className={INPUT_CLASS}
                       />
                     </div>
                   </div>
-                  <div>
-                    <span className="block text-[13px] font-semibold text-on-surface-variant mb-2">
-                      ¿En qué áreas te gustaría participar?
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {[
-                        'Formación y Charlas',
-                        'Círculos de Apoyo',
-                        'Comunicación y Redes',
-                        'Acción Jurídica / Social',
-                      ].map((area) => (
-                        <label
-                          key={area}
-                          className="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container cursor-pointer hover:bg-surface-container-high transition-colors text-[13px]"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={areas.includes(area)}
-                            onChange={() => toggleArea(area)}
-                            className="accent-primary w-4 h-4 rounded"
-                          />
-                          <span>{area}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
+                </section>
 
-              {step === 3 && (
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-[18px] font-bold text-primary flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[20px]">payments</span>
-                      Paso 3: Cuota Solidaria y Domiciliación
-                    </h4>
-                    <p className="text-[14px] text-on-surface-variant mt-1">
-                      La cuota permite mantener nuestro local vecinal y la asesoría jurídica
-                      gratuita sin subvenciones partidistas.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-3">
-                    {(
-                      [
-                        { val: '5', title: '5€ / mes', desc: 'Solidaria básica' },
-                        { val: '10', title: '10€ / mes', desc: 'Estándar activo' },
-                        { val: '15', title: '15€ / mes', desc: 'Apoyo sostenido' },
-                      ] as const
-                    ).map((opt) => {
+                {/* 3. Cuota */}
+                <section
+                  ref={(el) => {
+                    sectionRefs.current[3] = el
+                  }}
+                  aria-labelledby="alta-sec-3"
+                  className="scroll-mt-24 space-y-3"
+                >
+                  <h4 id="alta-sec-3" className={SECTION_TITLE_CLASS}>
+                    <span className="material-symbols-outlined text-[20px]">payments</span>
+                    3. Cuota Solidaria y Domiciliación
+                  </h4>
+                  <p className="text-[13px] text-on-surface-variant">
+                    La cuota permite mantener nuestro local vecinal y la asesoría jurídica gratuita
+                    sin subvenciones partidistas.
+                  </p>
+                  <div className="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Cuota">
+                    {QUOTAS.map((opt) => {
                       const active = cuota === opt.val
                       return (
+                        // biome-ignore lint/a11y/useSemanticElements: tarjeta de opción con estilo propio
                         <button
                           key={opt.val}
                           type="button"
+                          role="radio"
+                          aria-checked={active}
                           onClick={() => setCuota(opt.val)}
                           className={`p-3 text-center rounded-xl border transition-all cursor-pointer ${
                             active
                               ? 'border-primary bg-primary-fixed/40 text-primary shadow-sm'
-                              : 'border-outline-variant/40 bg-surface-container text-on-surface hover:bg-surface-container-high'
+                              : 'border-transparent bg-surface-container text-on-surface hover:bg-surface-container-high'
                           }`}
                         >
-                          <span className="block text-[17px] font-bold tabular-nums">
+                          <span className="block text-[16px] font-bold tabular-nums">
                             {opt.title}
                           </span>
                           <span className="block text-[12px] text-on-surface-variant mt-0.5">
@@ -471,12 +429,8 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                       )
                     })}
                   </div>
-
                   <div>
-                    <label
-                      htmlFor="alta-iban"
-                      className="block text-[13px] font-semibold text-on-surface-variant mb-1"
-                    >
+                    <label htmlFor="alta-iban" className={LABEL_CLASS}>
                       Número de Cuenta IBAN *
                     </label>
                     <input
@@ -484,14 +438,20 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                       type="text"
                       required
                       value={iban}
-                      onChange={(e) => setIban(e.target.value.toUpperCase())}
+                      onChange={(e) => setIban(formatIban(e.target.value))}
+                      onBlur={() => touch('iban')}
+                      inputMode="text"
+                      autoComplete="off"
+                      spellCheck={false}
                       placeholder="ES00 0000 0000 0000 0000 0000"
-                      className="w-full h-11 px-3 rounded-lg border border-outline-variant/40 bg-surface-container text-[14px] uppercase tracking-wider font-mono focus:outline-none focus:ring-2 focus:ring-primary"
+                      aria-invalid={Boolean(shownError('iban'))}
+                      aria-describedby={shownError('iban') ? 'alta-iban-error' : undefined}
+                      className={`${INPUT_CLASS} uppercase tracking-wider font-mono`}
                     />
+                    <FieldError id="alta-iban-error" message={shownError('iban')} />
                   </div>
-
                   <div className="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container text-on-surface-variant text-[13px]">
-                    <span className="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">
+                    <span className="material-symbols-outlined text-secondary text-[20px] shrink-0">
                       verified_user
                     </span>
                     <span>
@@ -499,28 +459,27 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                       pausa inmediata sin permanencia.
                     </span>
                   </div>
-                </div>
-              )}
+                </section>
 
-              {step === 4 && (
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-[18px] font-bold text-primary flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[20px]">verified</span>
-                      Paso 4: Compromisos y Protección de Datos
-                    </h4>
-                    <p className="text-[14px] text-on-surface-variant mt-1">
-                      Valores comunes de sororidad, respeto y custodia garantizada de datos.
-                    </p>
-                  </div>
-
-                  <div className="space-y-3 p-4 rounded-xl bg-surface-container">
-                    <label className="flex items-start gap-2.5 cursor-pointer">
+                {/* 4. Compromisos */}
+                <section
+                  ref={(el) => {
+                    sectionRefs.current[4] = el
+                  }}
+                  aria-labelledby="alta-sec-4"
+                  className="scroll-mt-24 space-y-3"
+                >
+                  <h4 id="alta-sec-4" className={SECTION_TITLE_CLASS}>
+                    <span className="material-symbols-outlined text-[20px]">verified</span>
+                    4. Compromisos y Protección de Datos
+                  </h4>
+                  <div className="space-y-3">
+                    <label className="flex items-start gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={aceptoDecalogo}
                         onChange={(e) => setAceptoDecalogo(e.target.checked)}
-                        className="mt-1 accent-primary w-4 h-4 rounded shrink-0"
+                        className="mx-0.5 accent-primary w-5 h-5 rounded shrink-0"
                       />
                       <span className="text-[14px] text-on-surface-variant">
                         Acepto los principios estatutarios y éticos del{' '}
@@ -530,24 +489,24 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                         . *
                       </span>
                     </label>
-                    <label className="flex items-start gap-2.5 cursor-pointer">
+                    <label className="flex items-start gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={aceptoRgpd}
                         onChange={(e) => setAceptoRgpd(e.target.checked)}
-                        className="mt-1 accent-primary w-4 h-4 rounded shrink-0"
+                        className="mx-0.5 accent-primary w-5 h-5 rounded shrink-0"
                       />
                       <span className="text-[14px] text-on-surface-variant">
                         He leído y acepto la política de privacidad y protección de datos (RGPD)
                         para la gestión del censo asociativo. *
                       </span>
                     </label>
-                    <label className="flex items-start gap-2.5 cursor-pointer">
+                    <label className="flex items-start gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={aceptoCanal}
                         onChange={(e) => setAceptoCanal(e.target.checked)}
-                        className="mt-1 accent-primary w-4 h-4 rounded shrink-0"
+                        className="mx-0.5 accent-primary w-5 h-5 rounded shrink-0"
                       />
                       <span className="text-[14px] text-on-surface-variant">
                         Deseo recibir convocatorias asamblearias, boletines informativos y avisos de
@@ -555,46 +514,33 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                       </span>
                     </label>
                   </div>
-
-                  <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-surface shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">
-                        volunteer_activism
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-[14px] text-primary font-bold">
-                        Bienvenida al espacio común
-                      </p>
-                      <p className="text-[13px] text-on-surface-variant">
-                        Una vez recibida tu solicitud te contactará la comisión de acogida para tu
-                        incorporación en comisiones y asambleas.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+                </section>
+              </div>
             </div>
 
-            {/* Footer Controls */}
-            <div className="px-6 py-4 bg-surface-container-lowest border-t border-outline-variant/30 flex flex-col gap-3 shrink-0">
-              <div className="flex items-center justify-between gap-3">
-                {step > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStepError(null)
-                      setStep((s) => s - 1)
-                    }}
-                    className="h-11 px-5 rounded-lg border border-outline-variant/50 text-on-surface font-semibold text-[14px] hover:bg-surface-container transition-colors cursor-pointer"
-                  >
-                    Anterior
-                  </button>
-                ) : (
-                  <div />
-                )}
-
-                <div className="flex items-center gap-3">
+            {/* Pie */}
+            <div className="px-6 py-4 border-t border-outline-variant/30 flex flex-col gap-3 shrink-0">
+              {formError && (
+                <div
+                  role="alert"
+                  className="p-3 rounded-lg bg-error-container text-on-error-container text-[13px] font-semibold flex items-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[18px]">error</span>
+                  <span>{formError}</span>
+                </div>
+              )}
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetAndClose()
+                    navigate('contacto')
+                  }}
+                  className="text-[13px] text-primary hover:underline font-semibold cursor-pointer text-left"
+                >
+                  ¿Tienes dudas? Escríbenos
+                </button>
+                <div className="flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={resetAndClose}
@@ -602,42 +548,14 @@ export function MembershipModal({ isOpen, onClose }: MembershipModalProps) {
                   >
                     Cancelar
                   </button>
-                  {step < 4 ? (
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-primary text-on-primary font-bold text-[14px] hover:bg-primary-container shadow-sm transition-all cursor-pointer"
-                    >
-                      <span>Siguiente</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-secondary-container text-on-surface font-bold text-[14px] hover:bg-secondary-fixed-dim shadow-md transition-all cursor-pointer"
-                    >
-                      <span>Confirmar y Enviar Solicitud de Alta</span>
-                      <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                    </button>
-                  )}
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-primary text-on-primary font-bold text-[14px] hover:bg-primary-container shadow-sm transition-all cursor-pointer"
+                  >
+                    <span>Enviar solicitud</span>
+                    <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                  </button>
                 </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-on-surface-variant">
-                <span className="inline-flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-primary">lock</span>
-                  Cifrado seguro de extremo a extremo · RGPD garantizado
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetAndClose()
-                    navigate('contacto')
-                  }}
-                  className="text-primary hover:underline font-semibold cursor-pointer"
-                >
-                  ¿Tienes dudas? Escríbenos a contacto
-                </button>
               </div>
             </div>
           </form>

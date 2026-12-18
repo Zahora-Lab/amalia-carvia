@@ -1,5 +1,4 @@
 ---
-import { ASSETS } from '../data/content'
 import { pageHref } from '../lib/actions'
 ---
 
@@ -8,14 +7,14 @@ import { pageHref } from '../lib/actions'
         <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
           {/* Brand */}
           <div class="md:col-span-1">
-            <div class="flex items-center gap-3 mb-3">
+            <div class="mb-4">
               <img
-                  src={ASSETS.logoPrimary}
-                  alt="Logotipo Asociación Feminista Amalia Carvia"
-                  referrerpolicy="no-referrer"
-                  class="h-7 w-auto object-contain"
-                />
-              <span class="text-[18px] font-bold text-primary">Amalia Carvia</span>
+                src="/logo.svg"
+                alt="Asociación Feminista Amalia Carvia"
+                width="795"
+                height="164"
+                class="h-10 w-auto"
+              />
             </div>
             <p class="text-[14px] leading-5 text-on-surface-variant">
               Espacio civil, feminista y de memoria activa. Redes de apoyo mutuo, formación e
