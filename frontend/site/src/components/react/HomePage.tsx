@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   AGENDA_EVENTS,
   ASSETS,
@@ -9,38 +9,14 @@ import {
 } from '../../data/content'
 import { navigate as onNavigate, openJoinModal as onOpenJoinModal } from '../../lib/actions'
 import { at } from '../../lib/at'
+import { NewsMediaView } from './NewsMediaView'
 import { NewsReaderModal } from './NewsReaderModal'
 import { SafeImage } from './SafeImage'
-
-const BOOKMARKS_STORAGE_KEY = 'amalia_carvia_bookmarked_news'
 
 export function HomePage() {
   const [activeNews, setActiveNews] = useState<NewsItem | null>(null)
   const onOpenNewsModal = setActiveNews
-  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([])
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(BOOKMARKS_STORAGE_KEY)
-      if (saved) setBookmarkedIds(JSON.parse(saved) as string[])
-    } catch {
-      // Almacenamiento no disponible (modo privado o entorno restringido)
-    }
-  }, [])
-
-  const onToggleBookmark = useCallback((id: string) => {
-    setBookmarkedIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-      try {
-        localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Almacenamiento no disponible
-      }
-      return next
-    })
-  }, [])
   const newsScrollRef = useRef<HTMLDivElement>(null)
-  const decalogoScrollRef = useRef<HTMLDivElement>(null)
 
   const [expandedPrinciple, setExpandedPrinciple] = useState<string | null>(null)
   // Default to Noviembre 2024 (index 1) and day 14 (Taller de Autodefensa Jurídica Laboral)
@@ -141,37 +117,18 @@ export function HomePage() {
               <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[450px] rounded-xl overflow-hidden">
                 <SafeImage
                   src={ASSETS.heroHome}
-                  alt="Asamblea intergeneracional de mujeres dialogando en un espacio comunitario luminoso"
+                  alt="Compañeras en el escenario de un acto en la plaza mientras una de ellas lee el manifiesto ante el público"
                   fallbackTitle="Encuentro Comunitario · Amalia Carvia"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/25 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 text-on-primary flex flex-col gap-1.5">
-                  <span className="inline-flex self-start items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container text-on-surface text-[11px] font-bold shadow-sm">
-                    <span className="material-symbols-outlined text-[14px]">diversity_3</span>
-                    <span>Asamblea Abierta Mensual</span>
-                  </span>
-                  <h2 className="text-[18px] font-bold text-on-primary pt-0.5 leading-snug">
+                  <h2 className="text-[18px] font-bold text-on-primary leading-snug">
                     Encuentro Comunitario y Espacio de Cuidados
                   </h2>
                   <p className="text-[13px] md:text-[14px] text-primary-fixed leading-snug">
                     Punto de reunión quincenal para asesorías colectivas, redes de escucha y reparto
                     de recursos.
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating Overlapping Badge */}
-              <div className="-mt-6 ml-3 sm:ml-4 relative z-10 inline-flex items-center gap-3 bg-surface-container-high px-4 py-2.5 rounded-xl shadow-md border border-outline-variant/30">
-                <div className="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-surface shrink-0">
-                  <span className="material-symbols-outlined text-[19px]">favorite</span>
-                </div>
-                <div>
-                  <p className="text-[13px] text-primary font-bold leading-tight">
-                    Círculos de Escucha
-                  </p>
-                  <p className="text-[11px] text-on-surface-variant font-semibold">
-                    Confidenciales y gratuitos
                   </p>
                 </div>
               </div>
@@ -206,7 +163,7 @@ export function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                {/* Featured Story (2/3 width) */}
+                {/* Featured Story (2/3 width): imagen o vídeo a un lado y el texto al otro; sin ellos, el texto ocupa todo */}
                 <article
                   onClick={() => onOpenNewsModal(featuredNews)}
                   onKeyDown={(e) => {
@@ -215,50 +172,54 @@ export function HomePage() {
                       onOpenNewsModal(featuredNews)
                     }
                   }}
-                  className="md:col-span-2 bg-surface-container-lowest rounded-xl flex flex-col justify-between p-5 md:p-6 group hover:shadow-md transition-all border border-outline-variant/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className={`md:col-span-2 bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-md transition-all border border-outline-variant/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary grid grid-cols-1 ${
+                    featuredNews.media ? 'md:grid-cols-2' : ''
+                  }`}
                 >
-                  <div className="flex flex-col gap-3">
+                  {featuredNews.media && (
+                    <div className="relative aspect-video md:aspect-auto md:min-h-full bg-surface-container">
+                      <NewsMediaView
+                        media={featuredNews.media}
+                        className="md:absolute md:inset-0"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex flex-col p-5 md:p-6 min-w-0">
                     <div className="flex items-center justify-between gap-2 text-[12px]">
                       <span className="font-bold text-primary">{featuredNews.category}</span>
                       <time className="text-on-surface-variant font-semibold">
                         {featuredNews.date}
                       </time>
                     </div>
-                    <h3 className="text-[20px] leading-snug text-primary font-bold group-hover:text-primary-container transition-colors">
+                    <h3 className="mt-3 text-[20px] leading-snug text-primary font-bold group-hover:text-primary-container transition-colors">
                       {featuredNews.title}
                     </h3>
-                    <p className="text-[15px] leading-relaxed text-on-surface-variant">
-                      {featuredNews.summary}
-                    </p>
-                  </div>
 
-                  <div className="pt-4 mt-4 border-t border-outline-variant/20 flex items-center justify-between">
-                    <span className="text-[13px] text-primary font-bold inline-flex items-center gap-1.5 group-hover:underline">
-                      <span>Leer crónica completa</span>
-                      <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={
-                        bookmarkedIds.includes(featuredNews.id)
-                          ? 'Quitar de guardados'
-                          : 'Guardar crónica'
-                      }
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        onToggleBookmark(featuredNews.id)
-                      }}
-                      className="text-on-surface-variant hover:text-primary p-1 rounded-md transition-colors cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-[20px]">
-                        {bookmarkedIds.includes(featuredNews.id) ? 'bookmark' : 'bookmark_border'}
+                    {/* Todo el texto que quepa: en escritorio la altura la marca la columna de «Más crónicas» */}
+                    <div className="relative mt-3 flex-1 min-h-[16rem]">
+                      <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent)] space-y-3 text-[15px] leading-relaxed text-on-surface-variant">
+                        <p className="font-semibold text-on-surface">{featuredNews.summary}</p>
+                        {featuredNews.fullText.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 mt-2 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px]">
+                      <span className="text-primary font-bold inline-flex items-center gap-1.5 whitespace-nowrap group-hover:underline">
+                        <span>Leer crónica completa</span>
+                        <span className="material-symbols-outlined text-[16px]">open_in_new</span>
                       </span>
-                    </button>
+                      <span className="text-on-surface-variant font-semibold whitespace-nowrap">
+                        {featuredNews.readTime}
+                      </span>
+                    </div>
                   </div>
                 </article>
 
                 {/* Más Crónicas Vertical Scroll List (1/3 width) */}
-                <div className="md:col-span-1 flex flex-col justify-between bg-surface-container rounded-xl p-3 border border-outline-variant/25">
+                <div className="md:col-span-1 flex flex-col bg-surface-container rounded-xl p-3 border border-outline-variant/25">
                   <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20 px-1">
                     <span className="text-[11px] text-secondary uppercase font-bold tracking-wider">
                       Más crónicas
@@ -283,34 +244,37 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  <div
-                    ref={newsScrollRef}
-                    className="flex flex-col gap-2 overflow-y-auto max-h-[280px] py-2 pr-1 scrollbar-thin-subtle"
-                  >
-                    {secondaryNews.map((item) => (
-                      <article
-                        key={item.id}
-                        onClick={() => onOpenNewsModal(item)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault()
-                            onOpenNewsModal(item)
-                          }
-                        }}
-                        className="flex flex-col gap-1 p-3 bg-surface-container-lowest rounded-lg hover:shadow-sm transition-all cursor-pointer border border-outline-variant/20 w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      >
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-primary font-bold">{item.category}</span>
-                          <time className="text-on-surface-variant">{item.date}</time>
-                        </div>
-                        <h4 className="text-[13px] leading-snug text-on-surface font-bold hover:text-primary transition-colors line-clamp-2">
-                          {item.title}
-                        </h4>
-                        <p className="text-[12px] text-on-surface-variant line-clamp-2">
-                          {item.summary}
-                        </p>
-                      </article>
-                    ))}
+                  {/* En escritorio la lista ocupa todo el alto que marque la noticia principal */}
+                  <div className="relative flex-1 md:min-h-[280px]">
+                    <div
+                      ref={newsScrollRef}
+                      className="flex flex-col gap-2 overflow-y-auto max-h-[280px] md:max-h-none md:absolute md:inset-0 py-2 pr-1 scrollbar-thin-subtle"
+                    >
+                      {secondaryNews.map((item) => (
+                        <article
+                          key={item.id}
+                          onClick={() => onOpenNewsModal(item)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              onOpenNewsModal(item)
+                            }
+                          }}
+                          className="flex flex-col gap-1 p-3 bg-surface-container-lowest rounded-lg hover:shadow-sm transition-all cursor-pointer border border-outline-variant/20 w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-primary font-bold">{item.category}</span>
+                            <time className="text-on-surface-variant">{item.date}</time>
+                          </div>
+                          <h4 className="text-[13px] leading-snug text-on-surface font-bold hover:text-primary transition-colors line-clamp-2">
+                            {item.title}
+                          </h4>
+                          <p className="text-[12px] text-on-surface-variant line-clamp-2">
+                            {item.summary}
+                          </p>
+                        </article>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="text-center pt-1.5 border-t border-outline-variant/20">
@@ -410,39 +374,15 @@ export function HomePage() {
           <section
             id="decalogo"
             aria-labelledby="decalogo-heading"
-            className="lg:col-span-3 p-5 md:p-6 rounded-2xl shadow-sm flex flex-col border border-outline-variant/30 justify-between gap-4 bg-surface-container-low"
+            className="lg:col-span-3 p-5 md:p-6 rounded-2xl shadow-sm flex flex-col border border-outline-variant/30 gap-4 bg-surface-container-low"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-outline-variant/30">
-              <div className="flex flex-col gap-0.5">
-                <div className="inline-flex items-center gap-1 text-secondary text-[11px] font-bold uppercase tracking-wider">
-                  <span className="material-symbols-outlined text-[18px]">auto_stories</span>
-                  <span>Principios</span>
-                </div>
-                <h2
-                  id="decalogo-heading"
-                  className="text-[22px] leading-tight text-primary font-bold"
-                >
-                  Nuestro Decálogo
-                </h2>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => scrollContainer(decalogoScrollRef, -240)}
-                  aria-label="Principio anterior"
-                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[20px]">arrow_upward</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollContainer(decalogoScrollRef, 240)}
-                  aria-label="Principio siguiente"
-                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[20px]">arrow_downward</span>
-                </button>
-              </div>
+            <div className="pb-3 border-b border-outline-variant/30">
+              <h2
+                id="decalogo-heading"
+                className="text-[22px] leading-tight text-primary font-bold"
+              >
+                Nuestro Decálogo
+              </h2>
             </div>
 
             <p className="text-[14px] text-on-surface-variant leading-snug">
@@ -450,52 +390,52 @@ export function HomePage() {
               asesoramientos y proyectos de incidencia barrial.
             </p>
 
-            <div
-              ref={decalogoScrollRef}
-              className="flex flex-col gap-3 overflow-y-auto max-h-[580px] pr-1 scrollbar-thin-subtle flex-1"
-            >
-              {DECALOGO_ITEMS.map((item) => {
-                const isExpanded = expandedPrinciple === item.number
-                return (
-                  // biome-ignore lint/a11y/useSemanticElements: tarjeta desplegable con contenido en bloque; tiene rol, foco y teclado
-                  <div
-                    key={item.number}
-                    onClick={() => setExpandedPrinciple(isExpanded ? null : item.number)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setExpandedPrinciple(isExpanded ? null : item.number)
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={isExpanded}
-                    className="bg-surface-container-lowest p-4 rounded-xl shadow-xs border border-outline-variant/25 flex flex-col gap-2 shrink-0 cursor-pointer hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-[13px] font-bold tabular-nums">
-                        {item.number}
-                      </span>
-                      <span className="material-symbols-outlined text-secondary-container text-[22px]">
-                        {item.icon}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-[16px] text-primary font-bold mb-1 leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-[13px] text-on-surface-variant leading-relaxed">
-                        {item.description}
-                      </p>
-                      {isExpanded && (
-                        <p className="text-[13px] text-primary font-medium mt-2 pt-2 border-t border-outline-variant/20 leading-relaxed">
-                          {item.detail}
+            {/* En escritorio la lista ocupa todo el alto de la columna izquierda */}
+            <div className="relative flex-1 lg:min-h-[320px]">
+              <div className="flex flex-col gap-3 overflow-y-auto max-h-[580px] lg:max-h-none lg:absolute lg:inset-0 pr-1 scrollbar-thin-subtle">
+                {DECALOGO_ITEMS.map((item) => {
+                  const isExpanded = expandedPrinciple === item.number
+                  return (
+                    // biome-ignore lint/a11y/useSemanticElements: tarjeta desplegable con contenido en bloque; tiene rol, foco y teclado
+                    <div
+                      key={item.number}
+                      onClick={() => setExpandedPrinciple(isExpanded ? null : item.number)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setExpandedPrinciple(isExpanded ? null : item.number)
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isExpanded}
+                      className="bg-surface-container-lowest p-4 rounded-xl shadow-xs border border-outline-variant/25 flex flex-col gap-2 shrink-0 cursor-pointer hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-[13px] font-bold tabular-nums">
+                          {item.number}
+                        </span>
+                        <span className="material-symbols-outlined text-secondary-container text-[22px]">
+                          {item.icon}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="text-[16px] text-primary font-bold mb-1 leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[13px] text-on-surface-variant leading-relaxed">
+                          {item.description}
                         </p>
-                      )}
+                        {isExpanded && (
+                          <p className="text-[13px] text-primary font-medium mt-2 pt-2 border-t border-outline-variant/20 leading-relaxed">
+                            {item.detail}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20 text-[11px] font-bold text-on-surface-variant">
@@ -698,12 +638,7 @@ export function HomePage() {
           </div>
         </section>
       </div>
-      <NewsReaderModal
-        article={activeNews}
-        isBookmarked={activeNews ? bookmarkedIds.includes(activeNews.id) : false}
-        onToggleBookmark={onToggleBookmark}
-        onClose={() => setActiveNews(null)}
-      />
+      <NewsReaderModal article={activeNews} onClose={() => setActiveNews(null)} />
     </div>
   )
 }

@@ -1,19 +1,13 @@
 import { useEffect } from 'react'
 import type { NewsItem } from '../../data/content'
+import { NewsMediaView } from './NewsMediaView'
 
 interface NewsReaderModalProps {
   article: NewsItem | null
-  isBookmarked: boolean
-  onToggleBookmark: (id: string) => void
   onClose: () => void
 }
 
-export function NewsReaderModal({
-  article,
-  isBookmarked,
-  onToggleBookmark,
-  onClose,
-}: NewsReaderModalProps) {
+export function NewsReaderModal({ article, onClose }: NewsReaderModalProps) {
   useEffect(() => {
     if (!article) return
     const handleKey = (e: KeyboardEvent) => {
@@ -45,33 +39,22 @@ export function NewsReaderModal({
             <span aria-hidden="true">·</span>
             <span>{article.readTime}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onToggleBookmark(article.id)}
-              aria-label={isBookmarked ? 'Quitar de guardados' : 'Guardar crónica'}
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                isBookmarked
-                  ? 'bg-primary text-on-primary'
-                  : 'bg-surface-container text-on-surface-variant hover:text-primary'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isBookmarked ? 'bookmark' : 'bookmark_border'}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Cerrar noticia"
-              className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[20px]">close</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar noticia"
+            className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors cursor-pointer shrink-0"
+          >
+            <span className="material-symbols-outlined text-[20px]">close</span>
+          </button>
         </div>
 
         <div className="p-6 overflow-y-auto space-y-4">
+          {article.media && (
+            <div className="aspect-video -mx-6 -mt-6 mb-2 bg-surface-container">
+              <NewsMediaView media={article.media} />
+            </div>
+          )}
           <h3 id="news-modal-title" className="text-[22px] leading-snug font-bold text-primary">
             {article.title}
           </h3>
@@ -85,9 +68,7 @@ export function NewsReaderModal({
 
         <div className="px-6 py-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-between">
           <span className="text-[12px] text-on-surface-variant">
-            {isBookmarked
-              ? 'Guardado en tus lecturas locales'
-              : 'Archivo de Crónicas Amalia Carvia'}
+            Archivo de Crónicas Amalia Carvia
           </span>
           <button
             type="button"

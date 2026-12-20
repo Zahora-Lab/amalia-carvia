@@ -1,8 +1,7 @@
 export type PageRoute = 'inicio' | 'nosotras' | 'contacto'
 
 export const ASSETS = {
-  heroHome:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuB2sEYw17N0zr_Tjfb7AnnMCHsZzi22fwNSS6ul4VIQTjiAPNZi6vQ9sTxc-JD2jgWpgfLU3YdP3rIunLhKz-qv63_eSaAtAvLN7A7Dr_zknIUYMBME9oP5603XZZfgDAE4OoHTWakJM-nMNk7ZLlJ6QPDKaUB2OnXtaLEDcOuAQ8IJPzJ3atwWURg8aWrwWMCM-eclImr6g1m3RCFLM0EuB3_ggi8Ww9uvT-zZZGdfNP3Pd04Bl-fg',
+  heroHome: '/images/acto-en-la-plaza.webp',
   amaliaPortrait:
     'https://lh3.googleusercontent.com/aida-public/AB6AXuDhMZl2n-zhuMS5qOemIAS0r_SoVuffAxzvliIrP_C7nVxEinxWPqjklM8pWPXgEAZwBPx2HsvAdEMJ1tIFmhFfKuGjOxZ4MIiakHN5JaZ5vj0v51l5jard2okM1zq4Q3kJbFf4W22_RaIpxsqdomwqdL9VYbDyHd0Eqvwyle0FWHUI5lyVVDLuW98jL0Wx6wpMUUFyACklb0libkKhWlWx1EGVt8U7_4R-uKFQthAP_fMMJQpQXn0-',
   nosotrasAsamblea:
@@ -35,6 +34,14 @@ export const ASSETS = {
   ],
 }
 
+/** Imagen o vídeo de una noticia. `poster` es la imagen previa del vídeo. */
+export interface NewsMedia {
+  type: 'image' | 'video'
+  src: string
+  alt: string
+  poster?: string
+}
+
 export interface NewsItem {
   id: string
   title: string
@@ -45,12 +52,19 @@ export interface NewsItem {
   featured?: boolean
   readTime: string
   author: string
+  media?: NewsMedia
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
     id: 'cronica-8m',
     featured: true,
+    // Ejemplo de noticia con imagen: se muestra en dos columnas (imagen | texto)
+    media: {
+      type: 'image',
+      src: ASSETS.heroHome,
+      alt: 'Compañeras en el escenario de un acto en la plaza mientras una de ellas lee el manifiesto ante el público',
+    },
     category: 'Asamblea & Calle',
     date: 'Octubre 2024',
     title: 'Crónica del 8M y manifiesto de la asamblea vecinal',
