@@ -79,6 +79,9 @@
           "correctness": {
             "noUnusedVariables": "off",
             "noUnusedImports": "off"
+          },
+          "style": {
+            "useImportType": "off"
           }
         }
       }
@@ -93,10 +96,5 @@
         }
       }
     }
-  ],
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
-    }
-  }
+  ]
 }

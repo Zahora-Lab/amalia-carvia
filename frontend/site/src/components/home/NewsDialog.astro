@@ -1,0 +1,122 @@
+---
+import { NEWS, type NewsId } from '../../data/home'
+import { t } from '../../i18n'
+import Button from '../ui/Button.astro'
+import Dialog from '../ui/Dialog.astro'
+import Media from '../ui/Media.astro'
+
+interface Props {
+  id: NewsId
+}
+
+const { id } = Astro.props
+const key = `home.news.items.${id}` as const
+const dialogId = `noticia-${id}`
+const media = NEWS.find((news) => news.id === id)?.media
+---
+
+<Dialog
+  id={dialogId}
+  size="lg"
+  headerTone="low"
+  closeLabel={t('common.close')}
+  labelledBy={`${dialogId}-heading`}
+>
+  <p slot="header" class="meta">
+    <span class="category">{t(`${key}.category`)}</span>
+    <span aria-hidden="true">·</span>
+    <span>{t(`${key}.date`)}</span>
+    <span aria-hidden="true">·</span>
+    <span>{t(`${key}.readTime`)}</span>
+  </p>
+  {
+    media && (
+      <div class="media">
+        <Media
+          type={media.type}
+          src={media.src}
+          poster={media.poster}
+          alt={t(`home.news.media.${media.alt}`)}
+        />
+      </div>
+    )
+  }
+
+  <article class="article">
+    <h2 id={`${dialogId}-heading`} class="title">{t(`${key}.title`)}</h2>
+    <p class="author">{t('home.news.author', { author: t(`${key}.author`) })}</p>
+    <div class="paragraphs">
+      {t(`${key}.paragraphs`, { returnObjects: true }).map((text) => <p>{text}</p>)}
+    </div>
+  </article>
+
+  <div slot="footer" class="footer">
+    <span class="status">{t('home.news.archive')}</span>
+    <Button size="sm" data-close-dialog>{t('common.close')}</Button>
+  </div>
+</Dialog>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  .category {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-6);
+    background: var(--color-surface-container);
+  }
+
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-primary);
+  }
+
+  .author {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  .paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .status {
+    font-size: var(--text-xs);
+    color: var(--color-on-surface-variant);
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro'
+
+/**
+ * Imagen con respaldo: si no carga (enlace caído, bloqueo de red), se ve un panel con icono y
+ * título en su lugar. Ocupa todo el contenedor (`object-fit: cover`).
+ */
+interface Props {
+  src: string
+  alt: string
+  fallbackTitle: string
+  fallbackIcon?: string
+  loading?: 'eager' | 'lazy'
+  class?: string
+}
+
+const {
+  src,
+  alt,
+  fallbackTitle,
+  fallbackIcon = 'diversity_3',
+  loading = 'lazy',
+  class: className,
+} = Astro.props
+---
+
+<div class:list={['safe-image', className]}>
+  <div class="fallback" role="img" aria-label={alt}>
+    <Icon name={fallbackIcon} size={40} />
+    <span>{fallbackTitle}</span>
+  </div>
+  <img
+    src={src}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    referrerpolicy="no-referrer"
+    onerror="this.hidden=true"
+  />
+</div>
+
+<style>
+  .safe-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  img,
+  .fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  .fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    text-align: center;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-fixed),
+      var(--color-surface-container),
+      rgb(255 222 169 / 50%)
+    );
+    color: rgb(82 16 115 / 70%);
+    font-size: var(--text-md);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+</style>

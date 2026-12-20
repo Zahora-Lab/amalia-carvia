@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "description": "Quiénes somos: historia, propósito, comisiones de trabajo y transparencia de la Asociación Feminista Amalia Carvia."
+  },
+  "hero": {
+    "eyebrow": "130 Años de Sufragismo y Memoria Libre",
+    "title": "Un refugio de lucha, memoria y transformación colectiva.",
+    "lead": "La <strong>Asociación Feminista Amalia Carvia</strong> articula pensamiento crítico, memoria histórica andaluza y solidaridad comunitaria desde la ciudad de Cádiz. Herederas de las primeras sufragistas, tejemos red para defender la soberanía de los cuerpos y los derechos conquistados.",
+    "bioName": "Amalia Carvia Bernal (1861 – 1941)",
+    "bioTag": "Pionera Sufragista",
+    "bioText": "Amalia Carvia Bernal fue maestra, periodista librepensadora y una de las sufragistas más valientes de la Península. Fundó la primera liga feminista de Cádiz y dirigió publicaciones obreras y masónicas en Valencia. Su convicción inquebrantable en la educación laica y el voto femenino inspira cada asamblea de nuestra organización.",
+    "bioQuote": "«La emancipación de la mujer no es un favor gracioso, sino un derecho elemental conquistado con la pluma, la voz y la rebeldía de la razón.»",
+    "portraitAlt": "Retrato histórico restaurado de Amalia Carvia Bernal en Cádiz",
+    "portraitFallback": "Amalia Carvia Bernal (1861–1941)",
+    "portraitKicker": "Pionera Gaditana & Republicana",
+    "portraitName": "Amalia Carvia Bernal",
+    "portraitYears": "1861 – 1941",
+    "portraitSource": "Documento catalogado · Archivo Municipal",
+    "portraitRef": "Ref. AC-1897-CAD"
+  },
+  "purpose": {
+    "kicker": "Principios Rectores",
+    "title": "Nuestro Propósito",
+    "lead": "Nuestra praxis comunitaria se articula en cuatro dimensiones fundamentales que orientan el compromiso, el horizonte político y la acción cotidiana en Cádiz y su entorno.",
+    "badge": "Compromiso Comunitario Vinculante",
+    "pillars": {
+      "mision": {
+        "kicker": "Compromiso Activo",
+        "title": "Nuestra Misión",
+        "description": "Articular un espacio feminista de base, autónomo y autogestionado en la Bahía de Cádiz y su entorno, garantizando redes de amparo mutuo, debate crítico, alfabetización jurídica y acción directa comunitaria.",
+        "footer": "Autonomía y Acción Directa"
+      },
+      "vision": {
+        "kicker": "Hacia Dónde Caminamos",
+        "title": "Nuestra Visión",
+        "description": "Caminar hacia una sociedad donde las vidas de todas las mujeres y disidencias estén libres de violencias patriarcales e institucionales, fundamentadas en una economía de los cuidados equitativa y la justicia social radical.",
+        "footer": "Justicia Social Radical"
+      },
+      "actuacion": {
+        "kicker": "Práctica Comunitaria",
+        "title": "Nuestra Actuación",
+        "description": "Construcción cotidiana de redes de solidaridad, acción directa comunitaria, autodefensa colectiva y cuidados mutuos no punitivos ni jerárquicos.",
+        "footer": "Solidaridad y Cuidados"
+      },
+      "proyeccion": {
+        "kicker": "Horizonte y Futuro",
+        "title": "Nuestra Proyección",
+        "description": "Memoria histórica viva, consolidación de la escuela popular feminista y articulación de la soberanía comunitaria de los cuidados a largo plazo.",
+        "footer": "Memoria y Soberanía"
+      }
+    }
+  },
+  "governance": {
+    "kicker": "Estructura Viva",
+    "title": "Gobernanza Asamblearia y Horizontalidad",
+    "lead": "Rechazamos las jerarquías verticales. La Asamblea General soberana es el órgano máximo de decisión. Las decisiones de fondo se toman por consenso integrador o mayoría cualificada.",
+    "carousel": {
+      "aria": "Fotografías de la asamblea",
+      "prev": "Diapositiva anterior",
+      "next": "Siguiente diapositiva",
+      "goTo": "Ver fotografía {{n}} de {{total}}",
+      "slides": {
+        "asamblea": {
+          "alt": "Asamblea abierta en el centro social de Cádiz con activistas debatiendo",
+          "title": "Asamblea Abierta · Centro Social Cádiz",
+          "subtitle": "Espacio libre de violencias y horizontalidad cotidiana"
+        },
+        "cuidados": {
+          "alt": "Mujeres compartiendo un espacio de cuidados, diálogo comunitario y afectos feministas",
+          "title": "Encuentro asambleario de cuidados y apoyo mutuo",
+          "subtitle": "Sostén mutuo y escucha activa entre generaciones"
+        },
+        "circulo": {
+          "alt": "Reunión circular de mujeres dialogando con cuadernos e ideas en sala luminosa",
+          "title": "Círculo de decisión compartida y no piramidal",
+          "subtitle": "Deliberación por consenso integrador en la Bahía de Cádiz"
+        },
+        "comisiones": {
+          "alt": "Grupo de activistas en mesa de trabajo colaborativa preparando materiales",
+          "title": "Comisiones de trabajo activo y autogestión",
+          "subtitle": "Acción política, archivo histórico, asesoría y cuidados"
+        }
+      }
+    },
+    "rotationTitle": "Cargos Rotativos y No Retribuidos",
+    "rotationText": "La portavocía, secretaría de actas y gestión de fondos rotan semestralmente. La participación asamblearia está respaldada por ludoteca de cuidados infantil para madres activistas.",
+    "commissionsTitle": "Comisiones de Acción Permanente",
+    "commissionsCount": "{{count}} Equipos de Trabajo",
+    "commissions": {
+      "01": {
+        "number": "Comisión 01",
+        "title": "Acción Política y Movilización",
+        "description": "Coordinación del 8M, 25N y concentraciones de urgencia frente a agresiones machistas. Redacción de manifiestos y enlace con redes feministas estatales y andaluzas.",
+        "schedule": "Reuniones quincenales • Miércoles"
+      },
+      "02": {
+        "number": "Comisión 02",
+        "title": "Formación, Archivo y Biblioteca",
+        "description": "Gestión de la Biblioteca Popular Violeta, digitalización de epistolarios de sufragistas andaluzas y organización del Club de Lectura Crítica mensual.",
+        "schedule": "Talleres abiertos • Sábados"
+      },
+      "03": {
+        "number": "Comisión 03",
+        "title": "Acompañamiento Jurídico y Asesoría",
+        "description": "Asesoramiento legal de primer impacto sobre vulneraciones laborales, violencia vicaria y trámites civiles. Cooperación con abogadas feministas voluntarias.",
+        "schedule": "Canal encriptado y cita confidencial"
+      },
+      "04": {
+        "number": "Comisión 04",
+        "title": "Cuidados, Salud y Conciliación",
+        "description": "Sostén del espacio de crianza comunitaria en cada asamblea, talleres de salud sexual y reproductiva no estigmatizante, y gestión de la Caja de Resistencia.",
+        "schedule": "Círculos de escucha activa"
+      }
+    }
+  },
+  "documents": {
+    "kicker": "Archivo & Transparencia",
+    "title": "Documentación Interna & Archivo Histórico",
+    "lead": "Acceso público e irrestricto a los textos normativos, actas asamblearias, compromisos éticos y rendición de cuentas económicas de la asociación.",
+    "updated": "Actualizado al último ejercicio fiscal",
+    "open": "Consultar y Descargar",
+    "download": "Descargar Documento",
+    "fileHeader": "ASOCIACIÓN FEMINISTA AMALIA CARVIA",
+    "fileDocument": "Documento: {{title}}",
+    "fileReference": "Referencia: {{reference}}",
+    "fileSection": "--- Sección {{n}}: {{heading}} ---",
+    "items": {
+      "estatutos": {
+        "sizeTag": "PDF · 1.4 MB",
+        "title": "Estatutos de la Asociación",
+        "description": "Marco legal fundacional, derechos de las socias, régimen asambleario y fines estatutarios formalizados en el Registro de Asociaciones de Andalucía.",
+        "footerMeta": "Versión consolidada • Rev. 2024",
+        "sections": [
+          {
+            "heading": "Artículo 1. Denominación y Naturaleza",
+            "body": "La Asociación Feminista Amalia Carvia se constituye como una entidad civil, autónoma, apartidista y sin ánimo de lucro, inspirada en el legado sufragista, librepensador y pedagógico de Amalia Carvia Bernal."
+          },
+          {
+            "heading": "Artículo 4. Fines Fundamentales",
+            "body": "Son fines esenciales la promoción de la igualdad real, la defensa de los derechos laborales y reproductivos, la custodia de la memoria histórica feminista andaluza y el mantenimiento de redes de apoyo mutuo."
+          },
+          {
+            "heading": "Artículo 12. Democracia Asamblearia",
+            "body": "La Asamblea General es el órgano soberano de decisión. Todos los cargos de representación y tesorería tienen carácter rotativo semestral y no son retribuidos."
+          }
+        ]
+      },
+      "actas": {
+        "sizeTag": "PDF · 3.8 MB",
+        "title": "Actas de Asambleas Generales",
+        "description": "Compendio de resoluciones, acuerdos comunitarios y votaciones ordinarias y extraordinarias del último período anual.",
+        "footerMeta": "Compendio Anual • 12 Sesiones",
+        "sections": [
+          {
+            "heading": "Acta 09/2024 — Balance de Despliegue Vecinal",
+            "body": "Se aprueba por consenso la ampliación de turnos en la Asesoría Jurídica Laboral gratuita para trabajadoras del hogar y cuidadoras en la Bahía de Cádiz."
+          },
+          {
+            "heading": "Acta 10/2024 — Biblioteca Popular Violeta",
+            "body": "Incorporación de 140 nuevos volúmenes de ensayo feminista y digitalización íntegra del epistolario gaditano de 1897."
+          }
+        ]
+      },
+      "decalogo": {
+        "sizeTag": "PDF · 620 KB",
+        "title": "Decálogo Ético de Convivencia",
+        "description": "Protocolo para la resolución no punitiva de conflictos internos, gestión del disenso, cuidados mutuos y salvaguarda de espacios seguros.",
+        "footerMeta": "Código de Espacio Seguro • Aprobado",
+        "sections": [
+          {
+            "heading": "Principio de Confidencialidad y Escucha",
+            "body": "Todo testimonio compartido en los círculos de apoyo mutuo y espacios de acogida queda amparado por un pacto absoluto de discreción y cuidado mutuo."
+          },
+          {
+            "heading": "Gestión Constructiva del Disenso",
+            "body": "Priorizamos la mediación comunitaria, la reparación afectiva y la palabra horizontal frente a dinámicas excluyentes o punitivas."
+          }
+        ]
+      },
+      "memoria-economica": {
+        "sizeTag": "PDF · 890 KB",
+        "title": "Memoria Económica Anual",
+        "description": "Detalle íntegro de cuotas percibidas, gastos de alquiler de sede, adquisición bibliográfica y fondo de caja de resistencia comunitaria.",
+        "footerMeta": "Auditoría Comunitaria • Ejercicio 2023",
+        "sections": [
+          {
+            "heading": "Desglose de Ingresos (100% Autogestión)",
+            "body": "Cuotas ordinarias y solidarias de socias: 78% · Ediciones de fanzines y publicaciones del archivo: 14% · Aportaciones puntuales de solidaridad: 8%. Cero subvenciones partidistas."
+          },
+          {
+            "heading": "Destino de los Recursos",
+            "body": "Alquiler y suministros de la sede social y ludoteca: 52% · Caja de resistencia para emergencias de compañeras: 28% · Fondo bibliográfico y talleres abiertos: 20%."
+          }
+        ]
+      }
+    }
+  },
+  "assembly": {
+    "kicker": "Convocatoria Asamblearia Ordinaria",
+    "title": "Participa en nuestra próxima asamblea. La voz colectiva es tuya.",
+    "lead": "La asamblea es un espacio seguro de deliberación, formación política y bienvenida a nuevas compañeras. Contamos con acompañamiento infantil y servicio de conexión telemática.",
+    "dateLabel": "Fecha",
+    "date": "Sábado, 23 de Noviembre",
+    "timeLabel": "Horario",
+    "time": "11:00 – 13:30 h",
+    "placeLabel": "Ubicación y Enlace",
+    "place": "Sede Cádiz + Jitsi Seguro",
+    "joinTitle": "Únete como Socia Activa",
+    "joinText": "Forma parte de la red de apoyo, accede al fondo bibliográfico y vota en asambleas para definir las líneas estratégicas de la asociación.",
+    "joinCta": "Asociarse a la Red"
+  }
+}

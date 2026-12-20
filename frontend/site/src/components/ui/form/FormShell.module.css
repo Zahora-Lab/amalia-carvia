@@ -1,0 +1,8 @@
+/* Las etiquetas ocupan todo el ancho para alinear el texto de ayuda (`FieldLabel`) a la derecha. */
+.form :global(.ant-form-item-label > label) {
+  width: 100%;
+}
+
+.form :global(.ant-form-item) {
+  margin-bottom: var(--space-4);
+}

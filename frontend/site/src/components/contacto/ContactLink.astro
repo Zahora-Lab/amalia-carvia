@@ -1,0 +1,89 @@
+---
+import Icon from '../ui/Icon.astro'
+
+/** Fila de contacto directo (teléfono, correo): icono, etiqueta, valor y flecha. */
+interface Props {
+  href: string
+  icon: string
+  label: string
+  value: string
+}
+
+const { href, icon, label, value } = Astro.props
+---
+
+<a href={href} class="contact-link">
+  <span class="main">
+    <span class="icon-circle"><Icon name={icon} size={20} /></span>
+    <span class="text">
+      <span class="label">{label}</span>
+      <span class="value">{value}</span>
+    </span>
+  </span>
+  <Icon name="arrow_forward" size={20} class="arrow" />
+</a>
+
+<style>
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
+    transition: background-color var(--transition);
+  }
+
+  .contact-link:hover {
+    background: var(--color-surface-container-high);
+  }
+
+  .main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
+  }
+
+  .arrow {
+    color: var(--color-outline);
+    transition: color var(--transition);
+  }
+
+  .contact-link:hover .arrow {
+    color: var(--color-primary);
+  }
+</style>

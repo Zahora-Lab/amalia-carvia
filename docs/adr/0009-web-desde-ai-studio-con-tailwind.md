@@ -1,5 +1,7 @@
 # 0009 · Web portada desde AI Studio: islas React con Tailwind, sin Ant Design
 
+> **Sustituido** por [0010](0010-astro-puro-y-formularios-con-ant-design.md).
+
 **Contexto.** El diseño de la web se hizo en Google Stitch y se convirtió en una app de Vite +
 React + Tailwind en Google AI Studio (una SPA con rutas por `#hash`). El proyecto se creó solo
 con el módulo `astro`; el módulo `react` del boilerplate trae Ant Design e i18n, que no encajan

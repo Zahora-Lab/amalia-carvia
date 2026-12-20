@@ -1,15 +1,19 @@
 # amalia-carvia
 
-Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab/boiler_plate). Módulos: `astro`, `api`, `supabase` (ver `boilerplate.json`).
+Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab/boiler_plate). Módulos: `astro`, `react`, `api`, `supabase` (ver `boilerplate.json`).
 
 ## Stack
 
 | Capa | Tecnología |
 | --- | --- |
 | Web | Astro 7, páginas estáticas con SEO |
+| Islas interactivas | React 19 dentro de Astro, montadas con `IslandRoot` |
+| UI | Ant Design 6 (única librería de componentes) · i18n con i18next |
+| Datos en el cliente | TanStack Query |
 | API | FastAPI + Pydantic v2 · Python 3.12 con uv |
 | Base de datos | Supabase: Postgres con RLS, Auth, Storage |
 | Calidad | Biome · knip · TypeScript estricto |
+| Calidad (frontend) | Vitest + Testing Library |
 | Calidad (API) | ruff · mypy · pytest · deptry |
 | Calidad (BD) | pgTAP · `supabase db lint` |
 | Git | Husky + lint-staged + commitlint (Conventional Commits) |
@@ -41,13 +45,19 @@ Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab
 
 ## Arquitectura
 
+El navegador usa Supabase solo para **iniciar sesión**; todos los datos de negocio pasan por la
+**API**, que verifica el token, aplica roles y ámbitos, valida y consulta Postgres con el JWT del
+usuario para que **RLS** actúe como segunda barrera.
+
 ```mermaid
 flowchart LR
   subgraph NAV["Navegador"]
     SITE["Web Astro<br/>HTML estático"]
+    SHARED["@repo/shared<br/>Ant Design · i18n · providers"]
   end
   CDN["Vercel<br/>CDN + cabeceras de seguridad"]
   CDN --> SITE
+  SITE -- islas --- SHARED
   subgraph API["API FastAPI · Docker"]
     MW["Middleware<br/>CORS · request_id · cabeceras · rate limit"]
     MOD["Módulos<br/>router → servicio → repositorio"]
@@ -57,6 +67,7 @@ flowchart LR
     PG[("Postgres<br/>RLS en todas las tablas")]
     STO["Storage"]
   end
+  SHARED -- "Bearer JWT" --> MW
   MOD -- "cliente service (auditoría, admin)" --> PG
   MOD --> STO
 ```
@@ -68,6 +79,7 @@ flowchart LR
 | Supabase como base, acceso a datos detrás de repositorios | Productivo hoy y migrable a un Postgres propio mañana | [0001](docs/adr/0001-supabase-como-base.md) |
 | FastAPI | Validación y tipos integrados | [0002](docs/adr/0002-fastapi.md) |
 | Astro para webs y SPA para apps, con código compartido | Cada tipo de proyecto con la herramienta adecuada | [0003](docs/adr/0003-dos-variantes-de-frontend.md) |
+| Ant Design como única librería de componentes | Coherencia y menos dependencias | [0004](docs/adr/0004-ant-design.md) |
 | Biome + Husky + Conventional Commits | Una herramienta rápida y hooks desde el día 1 | [0007](docs/adr/0007-biome-y-husky.md) |
 | Proyecto generado con solo los módulos necesarios | Nada que mantener que no se use | [0008](docs/adr/0008-boilerplate-modular.md) |
 
@@ -77,7 +89,10 @@ flowchart LR
 
 | Ruta | Qué contiene |
 | --- | --- |
-| `frontend/site/` | Web Astro: `src/pages` (páginas), `src/layouts`, `src/styles` |
+| `frontend/site/` | Web Astro: `src/pages` (páginas), `src/layouts`, `src/styles` (tokens y CSS global) |
+| `frontend/site/src/components/` | `ui/` (wrappers con props sobre HTML o Ant Design) y un componente por sección (`home/`, `nosotras/`…) |
+| `frontend/site/src/islands/` | Islas React (formularios); todas se montan dentro de `IslandRoot` |
+| `frontend/shared/` | `@repo/shared`: núcleo (tema, i18n, providers, errores) y un punto de entrada por módulo |
 | `backend/app/core/` | Configuración, errores, middleware, logs, rate limit, observabilidad |
 | `backend/app/modules/` | Un dominio por carpeta (`schemas`, `repository`, `service`, `router`); se registran solos |
 | `backend/app/integrations/` | Cliente HTTP común y conectores externos |
@@ -135,6 +150,7 @@ npm run dev:all                  # lo mismo, arrancando antes Supabase en Docker
 | `npm run check` | Todo lo que corre CI en local (salvo BD y E2E) |
 | `npm run lint` / `lint:fix` | Biome: lint y formato |
 | `npm run typecheck` | TypeScript estricto |
+| `npm run test` | Vitest |
 | `npm run build` | Build de producción del frontend |
 | `npm run knip` | Ficheros, exports y dependencias sin uso |
 | `npm run check:env` | `.env.example` al día y sin secretos |
@@ -143,6 +159,7 @@ npm run dev:all                  # lo mismo, arrancando antes Supabase en Docker
 | `npm run db:new -- <nombre>` | Nueva migración con timestamp |
 | `npm run db:reset` | Aplica todas las migraciones desde cero + seed |
 | `npm run db:lint` / `db:test` | Lint del esquema · tests de RLS (pgTAP) |
+| `npm run db:types` | Regenera `frontend/shared/src/types/database.ts` |
 
 ---
 
@@ -157,6 +174,7 @@ Un único `.env` en la raíz sirve para todo el monorepo. La lista completa y co
 | `CORS_ORIGINS` | API | Separados por comas. `*` está prohibido |
 | `RATE_LIMIT_DEFAULT`, `RATE_LIMIT_STORAGE_URI` | API | Límite global por IP; Redis si hay varias instancias |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | API y scripts | La service role key salta RLS: nunca en el frontend |
+| `PUBLIC_*` | Frontend | Acaban en el navegador: nunca pongas secretos |
 
 ---
 
@@ -190,6 +208,7 @@ Piezas del núcleo listas para usar:
   el esquema `private`: `private.has_role('admin')`, `private.has_scope('…')`. Un test genérico
   falla si alguna tabla de `public` no tiene RLS.
 - **Tests de RLS** con pgTAP en `supabase/tests/database/` (`npm run db:test`).
+- **Tipos generados** para el frontend (`npm run db:types`); CI falla si están desactualizados.
 - **Catálogos** como `enum` de Postgres: una sola fuente para BD, API y frontend.
 - **Backups**: PITR de Supabase en producción + copia externa ([runbook](docs/runbooks/backup-restore.md)).
 - **Portabilidad**: SQL estándar y acceso a datos solo desde repositorios (ADR 0001).
@@ -199,6 +218,18 @@ Piezas del núcleo listas para usar:
 ## Frontend
 
 - **Web (Astro)**: páginas `.astro` que se sirven como HTML estático desde la CDN.
+- **Islas**: solo formularios y zonas realmente interactivas, con `client:only="react"` y dentro de `IslandRoot`; el resto de la web son componentes `.astro` puros (ADR 0010). Como Supabase, la sesión y el QueryClient son singletons, las islas comparten estado sin copiar el token a mano.
+- **Estilos**: tokens en `frontend/site/src/styles/tokens.css`, los mismos que el tema de Ant Design (`frontend/shared/src/theme.ts`); `<style>` con ámbito en `.astro` y CSS Modules en React.
+- **Textos**: i18n con claves tipadas, un JSON por módulo en `frontend/shared/src/i18n/locales/<idioma>/`.
+
+`@repo/shared` tiene un punto de entrada por módulo:
+
+| Import | Qué ofrece |
+| --- | --- |
+| `@repo/shared` | `AppProviders` (errores, Ant Design, i18n…), `ErrorBoundary`, `getEnv`, `i18n`, `theme` |
+| `@repo/shared/supabase` | `getSupabase()` y los tipos de la BD |
+| `@repo/shared/api` | `api` y `ApiError`: token de la sesión, reintentos en GET y errores normalizados |
+| `@repo/shared/data` | `queryClient` y `queryKeys` de React Query |
 
 ---
 
@@ -230,6 +261,7 @@ Antes de fusionar cambios sensibles, usa la skill `security-review`.
 | Biome | Lint y formato de JS/TS, JSON y CSS |
 | TypeScript estricto | Tipos de todo el código JS/TS (`astro check` en la web) |
 | knip | Ficheros, exports y dependencias sin uso |
+| Vitest + Testing Library | Tests de componentes y lógica del frontend |
 | ruff · mypy | Lint (incluye reglas de seguridad), formato y tipos de la API |
 | pytest · deptry | Tests de la API · dependencias Python sin uso |
 | pgTAP · `supabase db lint` | Políticas RLS y esquema |
@@ -291,6 +323,9 @@ Paso a paso en [docs/runbooks/deploy.md](docs/runbooks/deploy.md).
 
 | Síntoma | Causa y solución |
 | --- | --- |
+| `Falta la variable de entorno PUBLIC_…` | No existe `.env` en la raíz o falta la variable: `cp .env.example .env` |
+| Error de CORS desde el front | Añade el origen a `CORS_ORIGINS` (sin barra final) |
+| CI: «Tipos de BD desactualizados» | `npm run db:types` y commitea el fichero |
 | CI: los jobs aparecen como omitidos | El proyecto está recién generado: espera a que termine «Finalizar proyecto» |
 | Los hooks no se ejecutan | `npm install` en la raíz (instala Husky); en CI se desactivan a propósito |
 | `uv: command not found` | Instala uv: https://docs.astral.sh/uv/getting-started/installation/ |

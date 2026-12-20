@@ -9,8 +9,9 @@ Busca los nombres de icono en src/ y genera public/fonts/material-symbols-outlin
       frontend/site/public/fonts/material-symbols-outlined-subset.woff2 \\
       frontend/site/src
 
-Los iconos se escriben como texto (`<span class="material-symbols-outlined">menu</span>`)
-o como `icon: 'nombre'` en los datos.
+Detecta los iconos de `<Icon name="…">` / `<MaterialIcon name="…">`, las props `icon`, `iconEnd`
+e `*Icon` de los componentes, las claves `icon: '…'` / `*Icon: '…'` de los datos y los que
+cambian los scripts (`// iconos: a, b`).
 """
 import sys, re, pathlib
 from fontTools.ttLib import TTFont
@@ -22,10 +23,11 @@ text = ""
 for p in pathlib.Path(srcdir).rglob("*"):
     if p.suffix in (".tsx", ".ts", ".astro"):
         text += p.read_text()
-names = set(re.findall(r"material-symbols-outlined[^>]*>\s*([a-z0-9_]+)\s*<", text))
-names |= set(re.findall(r"icon:\s*'([a-z0-9_]+)'", text))
-names |= set(re.findall(r"[iI]con=\"([a-z0-9_]+)\"", text))
-names |= set(re.findall(r"data-icon=\"([a-z0-9_]+)\"", text))
+names = set(re.findall(r"<(?:Icon|MaterialIcon)\b[^>]*?\bname=\"([a-z0-9_]+)\"", text))
+names |= set(re.findall(r"\b[a-zA-Z]*[iI]con(?:End)?=\"([a-z0-9_]+)\"", text))
+names |= set(re.findall(r"\b[a-zA-Z]*[iI]con:\s*'([a-z0-9_]+)'", text))
+for line in re.findall(r"//\s*iconos:\s*([a-z0-9_, ]+)", text):
+    names |= {n.strip() for n in line.split(",") if n.strip()}
 font = TTFont(src, lazy=False)
 cmap = font.getBestCmap()
 rev = {g: chr(c) for c, g in cmap.items()}

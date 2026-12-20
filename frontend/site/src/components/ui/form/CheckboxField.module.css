@@ -1,0 +1,21 @@
+.item:global(.ant-form-item) {
+  margin-bottom: var(--space-3);
+}
+
+.boxed {
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+}
+
+.checkbox {
+  align-items: flex-start;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+.checkbox strong {
+  font-weight: 600;
+  color: var(--color-primary);
+}

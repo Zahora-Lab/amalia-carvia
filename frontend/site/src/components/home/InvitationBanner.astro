@@ -1,0 +1,80 @@
+---
+import { t } from '../../i18n'
+import { pageHref } from '../../lib/links'
+import Button from '../ui/Button.astro'
+import Card from '../ui/Card.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+---
+
+<Card as="section" id="unete" tone="primary" shadow="lg" class="invitation" aria-labelledby="invitation-heading">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="text">
+    <Eyebrow icon="diversity_1" tone="on-dark">{t('home.invitation.kicker')}</Eyebrow>
+    <h3 id="invitation-heading" class="title">{t('home.invitation.title')}</h3>
+    <p class="body">{t('home.invitation.text')}</p>
+  </div>
+  <div class="actions">
+    <Button variant="accent" block data-open-join>{t('home.invitation.join')}</Button>
+    <Button variant="primary-tonal" block href={pageHref('contacto', undefined, 'alta-participacion')}>
+      {t('home.invitation.volunteer')}
+    </Button>
+  </div>
+</Card>
+
+<style>
+  .invitation {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    right: -32px;
+    bottom: -32px;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-full);
+    background: rgb(255 183 2 / 20%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .text,
+  .actions {
+    position: relative;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .body {
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-primary-fixed-dim);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: var(--space-1);
+  }
+
+  @media (min-width: 640px) {
+    .actions {
+      flex-direction: row;
+    }
+  }
+</style>

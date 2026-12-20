@@ -5,5 +5,5 @@
     "repository": "https://github.com/Zahora-Lab/boiler_plate",
     "commit": "d226f62829d146210882a33e61db637d3e836fa3"
   },
-  "modules": ["astro", "api", "supabase"]
+  "modules": ["astro", "react", "api", "supabase"]
 }

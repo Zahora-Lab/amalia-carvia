@@ -1,0 +1,28 @@
+.result :global(.ant-result-title) {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.result :global(.ant-result-subtitle) {
+  max-width: 28rem;
+  margin-inline: auto;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.result strong {
+  color: var(--color-primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  box-shadow: var(--shadow-md);
+}

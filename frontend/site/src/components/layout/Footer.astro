@@ -1,0 +1,231 @@
+---
+import { legalDialogId } from '../../data/site'
+import { t } from '../../i18n'
+import { pageHref } from '../../lib/links'
+import Icon from '../ui/Icon.astro'
+
+const links = {
+  community: [
+    { label: t('layout.footer.community.history'), href: pageHref('nosotras') },
+    { label: t('layout.footer.community.circles'), href: pageHref('nosotras', 'comisiones') },
+    { label: t('layout.footer.community.library'), href: pageHref('nosotras', 'transparencia') },
+  ],
+  institutional: [
+    { label: t('layout.footer.institutional.contact'), href: pageHref('contacto') },
+    {
+      label: t('layout.footer.institutional.transparency'),
+      href: pageHref('nosotras', 'transparencia'),
+    },
+  ],
+}
+
+const networks = [
+  {
+    icon: 'campaign',
+    label: t('layout.footer.networks.news'),
+    href: pageHref('inicio', 'noticias'),
+  },
+  { icon: 'event', label: t('layout.footer.networks.events'), href: pageHref('inicio', 'agenda') },
+  { icon: 'mail', label: t('layout.footer.networks.newsletter'), href: pageHref('contacto') },
+]
+
+const legal = [
+  { topic: 'privacidad', label: t('layout.footer.privacy') },
+  { topic: 'cookies', label: t('layout.footer.cookies') },
+  { topic: 'accesibilidad', label: t('layout.footer.accessibility') },
+] as const
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="grid">
+      <div>
+        <img class="logo" src="/logo.svg" alt={t('common.appName')} width="782" height="148" />
+        <p class="about">{t('layout.footer.about')}</p>
+      </div>
+
+      <div>
+        <h2 class="col-title">{t('layout.footer.community.title')}</h2>
+        <ul class="links">
+          {
+            links.community.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="col-title">{t('layout.footer.institutional.title')}</h2>
+        <ul class="links">
+          {
+            links.institutional.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+          <li>
+            <button type="button" data-open-dialog={legalDialogId('aviso-legal')}>
+              {t('layout.footer.institutional.legal')}
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="col-title">{t('layout.footer.networks.title')}</h2>
+        <div class="networks">
+          {
+            networks.map((item) => (
+              <a class="network" href={item.href} aria-label={item.label}>
+                <Icon name={item.icon} size={20} />
+              </a>
+            ))
+          }
+        </div>
+        <p class="venue">{t('layout.footer.networks.venue')}</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>{t('layout.footer.copyright', { year: new Date().getFullYear() })}</p>
+      <div class="legal">
+        {
+          legal.map((item) => (
+            <button type="button" data-open-dialog={legalDialogId(item.topic)}>
+              {item.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: var(--space-12) 0 112px;
+    background: var(--color-surface-container);
+    border-top: 1px solid var(--color-border-soft);
+    font-size: var(--text-md);
+    color: var(--color-on-surface-variant);
+  }
+
+  .inner {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-10);
+    margin-bottom: var(--space-10);
+  }
+
+  .logo {
+    width: auto;
+    height: 40px;
+    margin-bottom: var(--space-4);
+  }
+
+  .about {
+    line-height: 20px;
+  }
+
+  .col-title {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .links a,
+  .links button,
+  .legal button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--transition);
+  }
+
+  .links a:hover,
+  .links button:hover,
+  .legal button:hover {
+    color: var(--color-primary);
+  }
+
+  .networks {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .network {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-container-high);
+    color: var(--color-primary);
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+
+  .network:hover {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary);
+  }
+
+  .venue {
+    font-size: var(--text-xs);
+  }
+
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgb(208 194 209 / 25%);
+    text-align: center;
+  }
+
+  .legal {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .site-footer {
+      padding: var(--space-16) 0;
+    }
+
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+{
+  "title": "Alta de Socia",
+  "subtitle": "Súmate a la Asociación Feminista Amalia Carvia",
+  "stepsAria": "Secciones del formulario",
+  "steps": {
+    "identity": "Identidad",
+    "contact": "Contacto",
+    "quota": "Cuota",
+    "commitment": "Compromiso"
+  },
+  "sections": {
+    "identity": "1. Datos Personales",
+    "contact": "2. Datos de Contacto",
+    "quota": "3. Cuota Solidaria y Domiciliación",
+    "commitment": "4. Compromisos y Protección de Datos"
+  },
+  "fields": {
+    "firstName": {
+      "label": "Nombre",
+      "placeholder": "Tu nombre",
+      "required": "Introduce tu nombre."
+    },
+    "lastName": {
+      "label": "Apellidos",
+      "placeholder": "Tus apellidos",
+      "required": "Introduce tus apellidos."
+    },
+    "document": {
+      "label": "DNI / NIE",
+      "placeholder": "12345678Z"
+    },
+    "email": {
+      "label": "Correo electrónico",
+      "placeholder": "ejemplo@nodo.org"
+    },
+    "phone": {
+      "label": "Teléfono móvil",
+      "placeholder": "+34 600 000 000",
+      "required": "Introduce tu teléfono."
+    },
+    "address": {
+      "label": "Dirección / Código Postal",
+      "placeholder": "Calle, número, piso, CP y localidad",
+      "required": "Introduce tu dirección postal."
+    },
+    "iban": {
+      "label": "Número de Cuenta IBAN",
+      "placeholder": "ES00 0000 0000 0000 0000 0000"
+    }
+  },
+  "quota": {
+    "intro": "La cuota permite mantener nuestro local vecinal y la asesoría jurídica gratuita sin subvenciones partidistas.",
+    "aria": "Cuota",
+    "options": {
+      "5": {
+        "title": "5€ / mes",
+        "description": "Solidaria básica"
+      },
+      "10": {
+        "title": "10€ / mes",
+        "description": "Estándar activo"
+      },
+      "15": {
+        "title": "15€ / mes",
+        "description": "Apoyo sostenido"
+      }
+    },
+    "note": "Cuota transparente: recibos domiciliados mensualmente con derecho a baja o pausa inmediata sin permanencia."
+  },
+  "consents": {
+    "decalogo": "Acepto los principios estatutarios y éticos del <strong>Decálogo de la Asociación Feminista Amalia Carvia</strong>.",
+    "decalogoRequired": "Debes aceptar el Decálogo para continuar.",
+    "rgpd": "He leído y acepto la política de privacidad y protección de datos (RGPD) para la gestión del censo asociativo.",
+    "rgpdRequired": "Debes aceptar la política de protección de datos.",
+    "newsletter": "Deseo recibir convocatorias asamblearias, boletines informativos y avisos de movilizaciones en mi correo electrónico."
+  },
+  "errors": {
+    "document": {
+      "required": "Introduce tu DNI o NIE.",
+      "format": "Formato no válido. Ej.: 12345678Z (DNI) o X1234567L (NIE).",
+      "letter": "La letra no corresponde al número del documento."
+    },
+    "email": {
+      "required": "Introduce tu correo electrónico.",
+      "format": "Correo electrónico no válido. Ej.: nombre@dominio.org"
+    },
+    "iban": {
+      "required": "Introduce el IBAN de la cuenta de domiciliación.",
+      "format": "Formato no válido. Ej.: ES91 2100 0418 4502 0005 1332",
+      "country": "País del IBAN no admitido para domiciliación SEPA.",
+      "length": "Un IBAN de {{country}} debe tener {{expected}} caracteres (tiene {{actual}}).",
+      "checksum": "El IBAN no es válido: revisa los dígitos."
+    },
+    "summary": "Revisa los campos marcados antes de enviar la solicitud."
+  },
+  "actions": {
+    "help": "¿Tienes dudas? Escríbenos",
+    "cancel": "Cancelar",
+    "submit": "Enviar solicitud",
+    "back": "Volver a la web"
+  },
+  "success": {
+    "title": "¡Bienvenida a la Red de Amalia Carvia!",
+    "text": "Gracias, <strong>{{name}}</strong>. Hemos registrado tu solicitud de alta con cuota solidaria de <strong>{{amount}} €/mes</strong> ({{quota}}). Una compañera de la comisión de acogida se pondrá en contacto en 48–72 horas a <strong>{{email}}</strong>."
+  }
+}

@@ -1,0 +1,113 @@
+---
+import Eyebrow from './Eyebrow.astro'
+
+/**
+ * Cabecera de sección: antetítulo, título y entradilla. El slot `aside` queda a la derecha en
+ * escritorio (un dato, un sello, botones…).
+ */
+interface Props {
+  kicker?: string
+  kickerIcon?: string
+  kickerTone?: 'primary' | 'secondary' | 'accent' | 'muted' | 'on-dark'
+  title: string
+  titleId?: string
+  level?: 'h1' | 'h2' | 'h3'
+  size?: 'md' | 'lg'
+  lead?: string
+  tone?: 'default' | 'on-dark'
+  class?: string
+}
+
+const {
+  kicker,
+  kickerIcon,
+  kickerTone = 'primary',
+  title,
+  titleId,
+  level: Heading = 'h2',
+  size = 'lg',
+  lead,
+  tone = 'default',
+  class: className,
+} = Astro.props
+const hasAside = Astro.slots.has('aside')
+---
+
+<header class:list={['section-header', tone, { 'has-aside': hasAside }, className]}>
+  <div class="text">
+    {
+      kicker && (
+        <Eyebrow icon={kickerIcon} tone={kickerTone}>
+          {kicker}
+        </Eyebrow>
+      )
+    }
+    <Heading id={titleId} class:list={['title', size]}>{title}</Heading>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {
+    hasAside && (
+      <div class="aside">
+        <slot name="aside" />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .has-aside {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 42rem;
+  }
+
+  .title {
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .lg {
+    font-size: var(--text-4xl);
+  }
+
+  .md {
+    font-size: var(--text-3xl);
+  }
+
+  @media (min-width: 768px) {
+    .lg {
+      font-size: var(--text-5xl);
+    }
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-on-surface-variant);
+  }
+
+  .on-dark .title {
+    color: var(--color-on-primary);
+  }
+
+  .on-dark .lead {
+    color: var(--color-primary-fixed);
+  }
+</style>
