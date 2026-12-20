@@ -1,0 +1,107 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from './Icon.astro'
+
+/** Botón redondo con solo un icono. `label` es obligatorio (lo leen los lectores de pantalla). */
+type Props = Omit<HTMLAttributes<'button'>, 'class'> & {
+  icon: string
+  label: string
+  size?: 'sm' | 'md' | 'lg'
+  variant?: 'surface' | 'muted' | 'glass' | 'plain'
+  class?: string
+}
+
+const {
+  icon,
+  label,
+  size = 'md',
+  variant = 'surface',
+  class: className,
+  type = 'button',
+  ...rest
+} = Astro.props
+const iconSize = { sm: 16, md: 18, lg: 20 }[size]
+---
+
+<button
+  type={type}
+  aria-label={label}
+  class:list={['icon-btn', size, variant, className]}
+  {...rest}
+>
+  <Icon name={icon} size={iconSize} />
+</button>
+
+<style>
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+
+  .sm {
+    width: 28px;
+    height: 28px;
+  }
+
+  .md {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .surface {
+    background: var(--color-surface-container-high);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .muted {
+    background: var(--color-surface-container);
+    color: var(--color-on-surface-variant);
+  }
+
+  .glass {
+    background: rgb(255 247 252 / 85%);
+    backdrop-filter: blur(12px);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .plain {
+    background: transparent;
+    color: var(--color-on-surface-variant);
+  }
+
+  .surface:hover:not(:disabled),
+  .glass:hover:not(:disabled) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .muted:hover,
+  .plain:hover {
+    color: var(--color-primary);
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .icon-btn[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+</style>

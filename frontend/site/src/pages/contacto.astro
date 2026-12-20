@@ -1,12 +1,60 @@
 ---
-import { ContactoPage } from '../components/react/ContactoPage'
+import ContactFormCard from '../components/contacto/ContactFormCard.astro'
+import ContactHero from '../components/contacto/ContactHero.astro'
+import ContactQuote from '../components/contacto/ContactQuote.astro'
+import NetworksCard from '../components/contacto/NetworksCard.astro'
+import ReceptionCard from '../components/contacto/ReceptionCard.astro'
+import { t } from '../i18n'
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
-<BaseLayout
-  title="Contacto"
-  current="contacto"
-  description="Escríbenos para pedir acompañamiento, participar en las comisiones o consultar el archivo de memoria feminista."
->
-  <ContactoPage client:load />
+<BaseLayout current="contacto" description={t('contacto.meta.description')}>
+  <ContactHero />
+  <div class="container page">
+    <div class="grid">
+      <div class="aside">
+        <ReceptionCard />
+        <NetworksCard />
+      </div>
+      <ContactFormCard />
+    </div>
+    <ContactQuote />
+  </div>
 </BaseLayout>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-block: var(--space-10);
+  }
+
+  .grid {
+    display: grid;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .grid > :global(*) {
+    min-width: 0;
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .page {
+      padding-block: 56px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

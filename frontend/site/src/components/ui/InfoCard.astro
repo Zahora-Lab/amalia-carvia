@@ -1,0 +1,147 @@
+---
+import Icon from './Icon.astro'
+
+/**
+ * Tarjeta informativa: icono en recuadro, dato opcional arriba a la derecha, antetítulo, título,
+ * texto y pie (slot `footer`). Base de pilares, comisiones y documentos.
+ */
+interface Props {
+  icon: string
+  title: string
+  meta?: string
+  kicker?: string
+  tone?: 'default' | 'surface'
+  titleLevel?: 'h3' | 'h4'
+  /** Al pasar el ratón, el icono se rellena con el color primario. */
+  accentOnHover?: boolean
+  class?: string
+}
+
+const {
+  icon,
+  title,
+  meta,
+  kicker,
+  tone = 'default',
+  titleLevel: Heading = 'h3',
+  accentOnHover = false,
+  class: className,
+} = Astro.props
+---
+
+<article class:list={['info-card', tone, { 'accent-hover': accentOnHover }, className]}>
+  <div class="body">
+    <div class="top">
+      <span class="icon-box"><Icon name={icon} size={22} /></span>
+      {meta && <span class="meta">{meta}</span>}
+    </div>
+    {kicker && <span class="kicker">{kicker}</span>}
+    <Heading class="title">{title}</Heading>
+    <p class="text"><slot /></p>
+  </div>
+  {
+    Astro.slots.has('footer') && (
+      <div class="footer">
+        <slot name="footer" />
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition);
+  }
+
+  .info-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .default {
+    background: var(--color-surface-container);
+  }
+
+  .surface {
+    background: var(--color-surface);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+  }
+
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-variant);
+    color: var(--color-primary);
+    transition:
+      background-color var(--transition),
+      color var(--transition);
+  }
+
+  .accent-hover:hover .icon-box {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .meta,
+  .kicker {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+  }
+
+  .meta {
+    text-transform: uppercase;
+    color: var(--color-on-surface-variant);
+  }
+
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-outline);
+  }
+
+  .title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-primary);
+    transition: color var(--transition);
+  }
+
+  .info-card:hover .title {
+    color: var(--color-primary-container);
+  }
+
+  .text {
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .footer {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-soft);
+  }
+</style>

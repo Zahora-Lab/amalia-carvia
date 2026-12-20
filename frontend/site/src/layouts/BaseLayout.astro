@@ -1,23 +1,21 @@
 ---
 import '../styles/global.css'
-import Footer from '../components/Footer.astro'
-import Header from '../components/Header.astro'
-import MobileBottomNav from '../components/MobileBottomNav.astro'
-import { GlobalModals } from '../components/react/GlobalModals'
-import type { PageRoute } from '../data/content'
+import Footer from '../components/layout/Footer.astro'
+import Header from '../components/layout/Header.astro'
+import LegalDialogs from '../components/layout/LegalDialogs.astro'
+import MobileBottomNav from '../components/layout/MobileBottomNav.astro'
+import type { PageRoute } from '../data/site'
+import { t } from '../i18n'
+import MembershipIsland from '../islands/MembershipIsland'
 
 interface Props {
-  title: string
-  description?: string
   current: PageRoute
+  description?: string
 }
 
-const SITE_NAME = 'Asociación Feminista Amalia Carvia'
-const DEFAULT_DESCRIPTION =
-  'Espacio civil, feminista y de memoria activa. Redes de apoyo mutuo, formación crítica, asesoría jurídica e incidencia cultural.'
-
-const { title, description = DEFAULT_DESCRIPTION, current } = Astro.props
-const fullTitle = current === 'inicio' ? SITE_NAME : `${title} · ${SITE_NAME}`
+const { current, description = t('layout.defaultDescription') } = Astro.props
+const siteName = t('common.appName')
+const fullTitle = current === 'inicio' ? siteName : `${t(`layout.pages.${current}`)} · ${siteName}`
 ---
 
 <!doctype html>
@@ -42,15 +40,22 @@ const fullTitle = current === 'inicio' ? SITE_NAME : `${title} · ${SITE_NAME}`
       crossorigin
     />
   </head>
-  <body
-    class="min-h-screen flex flex-col bg-background font-sans text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"
-  >
+  <body>
     <Header current={current} />
-    <main class="flex-1 w-full pt-16 md:pt-20 bg-background">
+    <main>
       <slot />
     </main>
     <Footer />
     <MobileBottomNav current={current} />
-    <GlobalModals client:load />
+    <LegalDialogs />
+    <MembershipIsland client:only="react" />
   </body>
 </html>
+
+<style>
+  main {
+    flex: 1;
+    width: 100%;
+    padding-top: var(--header-height);
+  }
+</style>

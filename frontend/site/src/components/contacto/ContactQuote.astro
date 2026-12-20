@@ -1,0 +1,39 @@
+---
+import { t } from '../../i18n'
+import Card from '../ui/Card.astro'
+---
+
+<Card as="figure" tone="high" padding="lg" class="quote">
+  <blockquote class="text">{t('contacto.quote.text')}</blockquote>
+  <figcaption class="caption">{t('contacto.quote.caption')}</figcaption>
+</Card>
+
+<style>
+  .quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  .text {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .caption {
+    max-width: 28rem;
+    font-size: var(--text-md);
+    color: var(--color-on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .text {
+      font-size: 26px;
+    }
+  }
+</style>

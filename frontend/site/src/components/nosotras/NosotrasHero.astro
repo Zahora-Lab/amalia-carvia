@@ -1,0 +1,291 @@
+---
+import { PORTRAIT_IMAGE } from '../../data/nosotras'
+import { t } from '../../i18n'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Icon from '../ui/Icon.astro'
+import SafeImage from '../ui/SafeImage.astro'
+---
+
+<section class="hero">
+  <div class="glow glow-primary" aria-hidden="true"></div>
+  <div class="glow glow-secondary" aria-hidden="true"></div>
+
+  <div class="container grid">
+    <div class="copy">
+      <Eyebrow icon="history_edu" size="sm" uppercase={false}>{t('nosotras.hero.eyebrow')}</Eyebrow>
+      <h1 class="title">{t('nosotras.hero.title')}</h1>
+      <p class="lead" set:html={t('nosotras.hero.lead')} />
+
+      <div class="bio">
+        <div class="bio-head">
+          <span class="bio-name">
+            <Icon name="stars" size={20} class="star" />
+            {t('nosotras.hero.bioName')}
+          </span>
+          <span class="bio-tag">{t('nosotras.hero.bioTag')}</span>
+        </div>
+        <p class="bio-text">{t('nosotras.hero.bioText')}</p>
+        <blockquote class="bio-quote">{t('nosotras.hero.bioQuote')}</blockquote>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <div class="photo">
+        <SafeImage
+          src={PORTRAIT_IMAGE}
+          alt={t('nosotras.hero.portraitAlt')}
+          fallbackTitle={t('nosotras.hero.portraitFallback')}
+          fallbackIcon="history_edu"
+          loading="eager"
+        />
+        <div class="shade" aria-hidden="true"></div>
+        <div class="photo-caption">
+          <span class="photo-kicker">{t('nosotras.hero.portraitKicker')}</span>
+          <span class="photo-name">{t('nosotras.hero.portraitName')}</span>
+          <span class="photo-years">{t('nosotras.hero.portraitYears')}</span>
+        </div>
+      </div>
+      <figcaption class="source">
+        <span class="source-label">
+          <Icon name="verified" size={16} class="verified" />
+          {t('nosotras.hero.portraitSource')}
+        </span>
+        <span class="ref">{t('nosotras.hero.portraitRef')}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-12);
+    background: var(--color-surface-container-low);
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: var(--radius-full);
+    filter: blur(64px);
+    pointer-events: none;
+  }
+
+  .glow-primary {
+    top: -128px;
+    left: -128px;
+    width: 384px;
+    height: 384px;
+    background: rgb(246 217 255 / 30%);
+  }
+
+  .glow-secondary {
+    top: 50%;
+    right: -128px;
+    width: 520px;
+    height: 520px;
+    background: rgb(255 222 169 / 20%);
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .title {
+    max-width: 42rem;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 800;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-primary);
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+  }
+
+  .lead :global(strong) {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container-high);
+    box-shadow: var(--shadow-md);
+  }
+
+  .bio-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .bio-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .star {
+    color: var(--color-secondary-container);
+  }
+
+  .bio-tag {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-on-surface-variant);
+  }
+
+  .bio-text {
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .bio-quote {
+    margin-top: var(--space-1);
+    padding-top: var(--space-2);
+    border-top: 1px solid rgb(208 194 209 / 25%);
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.65;
+    color: var(--color-primary);
+  }
+
+  .portrait {
+    justify-self: center;
+    width: 100%;
+    max-width: 28rem;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container-high);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-dim);
+  }
+
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(82 16 115 / 85%), transparent 60%);
+  }
+
+  .photo-caption {
+    position: absolute;
+    inset: auto var(--space-4) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    color: var(--color-on-primary);
+  }
+
+  .photo-kicker {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+  }
+
+  .photo-name {
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  .photo-years {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary-fixed);
+  }
+
+  .source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    font-size: var(--text-2xs);
+    color: var(--color-on-surface-variant);
+  }
+
+  .source-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 600;
+  }
+
+  .verified {
+    color: var(--color-primary);
+  }
+
+  .ref {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--color-outline);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: var(--space-16);
+    }
+
+    .title {
+      font-size: 42px;
+      line-height: 50px;
+    }
+
+    .lead {
+      font-size: var(--text-xl);
+    }
+
+    .bio {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-10);
+    }
+
+    .title {
+      font-size: var(--text-display);
+      line-height: 54px;
+    }
+  }
+</style>

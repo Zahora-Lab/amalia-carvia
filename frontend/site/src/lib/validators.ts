@@ -1,4 +1,7 @@
-/** Validadores del formulario de alta. Devuelven `null` si el valor es válido o el mensaje de error. */
+/**
+ * Validadores del formulario de alta. Devuelven `null` si el valor es válido o el código del error;
+ * el texto de cada código está en i18n (`membership.errors.*`).
+ */
 
 const DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE'
 
@@ -8,9 +11,11 @@ export function normalizeDocument(value: string): string {
 }
 
 /** DNI (8 cifras + letra) o NIE (X/Y/Z + 7 cifras + letra), con letra de control. */
-export function validateDniNie(value: string): string | null {
+export type DocumentError = 'required' | 'format' | 'letter'
+
+export function validateDniNie(value: string): DocumentError | null {
   const doc = normalizeDocument(value)
-  if (!doc) return 'Introduce tu DNI o NIE.'
+  if (!doc) return 'required'
 
   let digits: string
   if (/^\d{8}[A-Z]$/.test(doc)) {
@@ -18,21 +23,23 @@ export function validateDniNie(value: string): string | null {
   } else if (/^[XYZ]\d{7}[A-Z]$/.test(doc)) {
     digits = String('XYZ'.indexOf(doc.charAt(0))) + doc.slice(1, 8)
   } else {
-    return 'Formato no válido. Ej.: 12345678Z (DNI) o X1234567L (NIE).'
+    return 'format'
   }
 
   const expected = DNI_LETTERS[Number(digits) % 23]
-  return doc.at(-1) === expected ? null : 'La letra no corresponde al número del documento.'
+  return doc.at(-1) === expected ? null : 'letter'
 }
 
 const EMAIL_RE =
   /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/
 
-export function validateEmail(value: string): string | null {
+export type EmailError = 'required' | 'format'
+
+export function validateEmail(value: string): EmailError | null {
   const email = value.trim()
-  if (!email) return 'Introduce tu correo electrónico.'
+  if (!email) return 'required'
   if (!EMAIL_RE.test(email) || email.includes('..') || email.startsWith('.') || /\.@/.test(email)) {
-    return 'Correo electrónico no válido. Ej.: nombre@dominio.org'
+    return 'format'
   }
   return null
 }
@@ -90,18 +97,21 @@ export function formatIban(value: string): string {
     .replace(/(.{4})(?=.)/g, '$1 ')
 }
 
-/** IBAN con longitud de su país y dígitos de control (módulo 97). */
-export function validateIban(value: string): string | null {
-  const iban = normalizeIban(value)
-  if (!iban) return 'Introduce el IBAN de la cuenta de domiciliación.'
-  if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(iban)) {
-    return 'Formato no válido. Ej.: ES91 2100 0418 4502 0005 1332'
-  }
+export type IbanError =
+  | { code: 'required' | 'format' | 'country' | 'checksum' }
+  | { code: 'length'; country: string; expected: number; actual: number }
 
-  const expectedLength = IBAN_LENGTHS[iban.slice(0, 2)]
-  if (!expectedLength) return 'País del IBAN no admitido para domiciliación SEPA.'
-  if (iban.length !== expectedLength) {
-    return `Un IBAN de ${iban.slice(0, 2)} debe tener ${expectedLength} caracteres (tiene ${iban.length}).`
+/** IBAN con longitud de su país y dígitos de control (módulo 97). */
+export function validateIban(value: string): IbanError | null {
+  const iban = normalizeIban(value)
+  if (!iban) return { code: 'required' }
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(iban)) return { code: 'format' }
+
+  const country = iban.slice(0, 2)
+  const expected = IBAN_LENGTHS[country]
+  if (!expected) return { code: 'country' }
+  if (iban.length !== expected) {
+    return { code: 'length', country, expected, actual: iban.length }
   }
 
   const rearranged = iban.slice(4) + iban.slice(0, 4)
@@ -111,5 +121,5 @@ export function validateIban(value: string): string | null {
     const chunk = code >= 65 ? String(code - 55) : char
     for (const digit of chunk) remainder = (remainder * 10 + Number(digit)) % 97
   }
-  return remainder === 1 ? null : 'El IBAN no es válido: revisa los dígitos.'
+  return remainder === 1 ? null : { code: 'checksum' }
 }

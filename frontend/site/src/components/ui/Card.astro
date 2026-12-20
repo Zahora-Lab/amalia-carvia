@@ -1,0 +1,133 @@
+---
+import type { HTMLTag, Polymorphic } from 'astro/types'
+
+/**
+ * Superficie con borde suave, radio y sombra. `tone` elige el fondo del diseño y `as` la
+ * etiqueta (section, article, figure…).
+ */
+type Tone = 'lowest' | 'low' | 'default' | 'high' | 'surface' | 'primary'
+type Props<Tag extends HTMLTag = 'div'> = Polymorphic<{ as: Tag }> & {
+  tone?: Tone
+  padding?: 'sm' | 'md' | 'lg'
+  radius?: 'lg' | 'xl'
+  shadow?: 'none' | 'xs' | 'sm' | 'lg'
+  interactive?: boolean
+  bordered?: boolean
+}
+
+const {
+  as: Tag = 'div',
+  tone = 'low',
+  padding = 'md',
+  radius = 'xl',
+  shadow = 'sm',
+  interactive = false,
+  bordered = true,
+  class: className,
+  ...rest
+} = Astro.props
+---
+
+<Tag
+  class:list={[
+    'card',
+    `tone-${tone}`,
+    `pad-${padding}`,
+    `radius-${radius}`,
+    `shadow-${shadow}`,
+    { interactive, bordered },
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    position: relative;
+  }
+
+  .bordered {
+    border: 1px solid var(--color-border);
+  }
+
+  .tone-lowest {
+    background: var(--color-surface-container-lowest);
+  }
+
+  .tone-low {
+    background: var(--color-surface-container-low);
+  }
+
+  .tone-default {
+    background: var(--color-surface-container);
+  }
+
+  .tone-high {
+    background: var(--color-surface-container-high);
+  }
+
+  .tone-surface {
+    background: var(--color-surface);
+  }
+
+  .tone-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: transparent;
+  }
+
+  .pad-sm {
+    padding: var(--space-3);
+  }
+
+  .pad-md {
+    padding: var(--space-5);
+  }
+
+  .pad-lg {
+    padding: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .pad-md {
+      padding: var(--space-6);
+    }
+
+    .pad-lg {
+      padding: var(--space-8);
+    }
+  }
+
+  .radius-lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .radius-xl {
+    border-radius: var(--radius-xl);
+  }
+
+  .shadow-xs {
+    box-shadow: var(--shadow-xs);
+  }
+
+  .shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .interactive {
+    cursor: pointer;
+    transition:
+      box-shadow var(--transition),
+      border-color var(--transition);
+  }
+
+  .interactive:hover {
+    box-shadow: var(--shadow-md);
+  }
+</style>
