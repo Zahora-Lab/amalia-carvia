@@ -10,12 +10,16 @@
     ".": {
       "entry": ["scripts/*.mjs"]
     },
+    "frontend/shared": {
+      "entry": ["src/index.ts", "src/api/*.ts", "src/supabase.ts"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "ignore": ["src/types/database.ts", "src/**/*.supabase.ts"]
+    },
     "frontend/site": {
       "project": ["src/**/*.{ts,tsx,astro}"],
       "ignoreDependencies": [
         "@fontsource-variable/lora",
         "@fontsource-variable/plus-jakarta-sans",
-        "tailwindcss",
         "material-symbols"
       ]
     }

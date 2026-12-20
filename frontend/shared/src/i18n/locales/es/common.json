@@ -1,0 +1,17 @@
+{
+  "appName": "Asociación Feminista Amalia Carvia",
+  "loading": "Cargando…",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Borrar",
+  "confirmDelete": "¿Seguro que quieres borrarlo?",
+  "yes": "Sí",
+  "no": "No",
+  "close": "Cerrar",
+  "notFound": "Página no encontrada",
+  "backHome": "Volver al inicio",
+  "forbidden": "No tienes permiso para ver esta página",
+  "unexpectedError": "Algo ha ido mal. Si se repite, contacta con soporte indicando este código: {{requestId}}",
+  "genericError": "Algo ha ido mal. Vuelve a intentarlo.",
+  "home": "Inicio"
+}

@@ -15,6 +15,11 @@ concurrency:
 
 env:
   HUSKY: "0"
+  # Valores ficticios: el build necesita las variables públicas, pero ningún test llama a servicios reales.
+  PUBLIC_ENVIRONMENT: test
+  PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+  PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
+  PUBLIC_API_URL: http://127.0.0.1:8000
 
 jobs:
   ready:
@@ -55,6 +60,8 @@ jobs:
         run: .github/scripts/run.sh ".env.example" npm run check:env
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Typecheck" npm run typecheck
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: .github/scripts/run.sh "Tests" npm run test
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Build" npm run build
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -119,6 +126,14 @@ jobs:
         run: .github/scripts/run.sh "supabase db lint" npx supabase db lint --level warning --fail-on error
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Tests de RLS (pgTAP)" npx supabase test db
+      - name: Tipos de la BD al día
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          npx supabase gen types typescript --local > "$RUNNER_TEMP/database.ts"
+          if ! diff -u frontend/shared/src/types/database.ts "$RUNNER_TEMP/database.ts"; then
+            echo "::error title=Tipos de BD desactualizados::Ejecuta 'npm run db:types' y commitea frontend/shared/src/types/database.ts"
+            exit 1
+          fi
 
   security:
     name: Seguridad (gitleaks, npm audit, Semgrep)

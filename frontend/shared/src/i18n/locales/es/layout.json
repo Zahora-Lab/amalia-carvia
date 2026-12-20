@@ -1,0 +1,79 @@
+{
+  "defaultDescription": "Espacio civil, feminista y de memoria activa. Redes de apoyo mutuo, formación crítica, asesoría jurídica e incidencia cultural.",
+  "pages": {
+    "inicio": "Inicio",
+    "nosotras": "Nosotras",
+    "contacto": "Contacto"
+  },
+  "header": {
+    "homeAria": "Ir a Inicio - Asociación Feminista Amalia Carvia",
+    "mobileTitle": {
+      "inicio": "Bienvenida",
+      "nosotras": "Nosotras",
+      "contacto": "Contacto"
+    },
+    "navAria": "Navegación principal",
+    "join": "Unirse"
+  },
+  "mobileNav": {
+    "aria": "Navegación inferior móvil"
+  },
+  "footer": {
+    "about": "Espacio civil, feminista y de memoria activa. Redes de apoyo mutuo, formación e incidencia cultural.",
+    "community": {
+      "title": "Comunidad",
+      "history": "Nosotras e Historia",
+      "circles": "Círculos de Apoyo",
+      "library": "Recursos & Biblioteca"
+    },
+    "institutional": {
+      "title": "Institucional",
+      "contact": "Contacto Directo",
+      "transparency": "Transparencia",
+      "legal": "Aviso Legal & Privacidad"
+    },
+    "networks": {
+      "title": "Redes & Encuentro",
+      "news": "Canal informativo",
+      "events": "Eventos y encuentros",
+      "newsletter": "Boletín digital",
+      "venue": "Sede comunitaria y asamblearia abierta."
+    },
+    "copyright": "© {{year}} Asociación Feminista Amalia Carvia. Construyendo dignidad y memoria.",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "accessibility": "Accesibilidad"
+  },
+  "legal": {
+    "ok": "Entendido",
+    "topics": {
+      "aviso-legal": {
+        "title": "Aviso Legal & Privacidad",
+        "paragraphs": [
+          "La Asociación Feminista Amalia Carvia es una entidad sin ánimo de lucro inscrita en el Registro de Asociaciones de Andalucía, con sede comunitaria en la ciudad de Cádiz.",
+          "Todos los datos facilitados mediante nuestros formularios de contacto o alta de socias se custodian con cifrado seguro y nunca se ceden a terceros ni se utilizan con fines comerciales."
+        ]
+      },
+      "privacidad": {
+        "title": "Política de Protección de Datos (RGPD)",
+        "paragraphs": [
+          "Tratamos tu información exclusivamente para gestionar la comunicación contigo, el censo asociativo interno o las convocatorias a asambleas y talleres si así lo autorizas.",
+          "Puedes ejercer tus derechos de acceso, rectificación, supresión o pausa de cuota escribiendo a acogida@amaliacarvia.org."
+        ]
+      },
+      "cookies": {
+        "title": "Uso de Cookies y Almacenamiento Local",
+        "paragraphs": [
+          "Esta plataforma no utiliza cookies publicitarias ni rastreadores de terceros, ni guarda datos de navegación en tu dispositivo."
+        ]
+      },
+      "accesibilidad": {
+        "title": "Compromiso de Accesibilidad",
+        "paragraphs": [
+          "Trabajamos para cumplir las pautas WCAG AA en contraste cromático, navegación por teclado, estructura semántica y respeto por la preferencia de movimiento reducido del sistema.",
+          "Si detectas alguna barrera de accesibilidad o necesitas materiales en lectura fácil o formato alternativo, escríbenos desde la sección de Contacto."
+        ]
+      }
+    }
+  }
+}
