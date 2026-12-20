@@ -1,0 +1,41 @@
+---
+import SafeImage from './SafeImage.astro'
+
+/** Imagen o vídeo que llena su contenedor (para noticias y piezas con multimedia). */
+interface Props {
+  type: 'image' | 'video'
+  src: string
+  alt: string
+  poster?: string
+  class?: string
+}
+
+const { type, src, alt, poster, class: className } = Astro.props
+---
+
+{
+  type === 'video' ? (
+    // biome-ignore lint/a11y/useMediaCaption: los vídeos de noticias aún no tienen subtítulos
+    <video
+      class:list={['media', className]}
+      src={src}
+      poster={poster}
+      aria-label={alt}
+      controls
+      playsinline
+      preload="metadata"
+    />
+  ) : (
+    <SafeImage src={src} alt={alt} fallbackTitle={alt} class={className} />
+  )
+}
+
+<style>
+  .media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+  }
+</style>

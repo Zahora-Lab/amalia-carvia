@@ -1,12 +1,21 @@
 ---
 import '../styles/global.css'
+import Footer from '../components/layout/Footer.astro'
+import Header from '../components/layout/Header.astro'
+import LegalDialogs from '../components/layout/LegalDialogs.astro'
+import MobileBottomNav from '../components/layout/MobileBottomNav.astro'
+import type { PageRoute } from '../data/site'
+import { t } from '../i18n'
+import MembershipIsland from '../islands/MembershipIsland'
 
 interface Props {
-  title: string
+  current: PageRoute
   description?: string
 }
 
-const { title, description = 'Proyecto creado con el boilerplate de Zahora Lab' } = Astro.props
+const { current, description = t('layout.defaultDescription') } = Astro.props
+const siteName = t('common.appName')
+const fullTitle = current === 'inicio' ? siteName : `${t(`layout.pages.${current}`)} · ${siteName}`
 ---
 
 <!doctype html>
@@ -14,11 +23,39 @@ const { title, description = 'Proyecto creado con el boilerplate de Zahora Lab' 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#521073" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <link
+      rel="preload"
+      href="/fonts/material-symbols-outlined-subset.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
-    <slot />
+    <Header current={current} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <MobileBottomNav current={current} />
+    <LegalDialogs />
+    <MembershipIsland client:only="react" />
   </body>
 </html>
+
+<style>
+  main {
+    flex: 1;
+    width: 100%;
+    padding-top: var(--header-height);
+  }
+</style>

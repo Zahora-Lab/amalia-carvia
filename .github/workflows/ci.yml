@@ -15,6 +15,11 @@ concurrency:
 
 env:
   HUSKY: "0"
+  # Valores ficticios: el build necesita las variables públicas, pero ningún test llama a servicios reales.
+  PUBLIC_ENVIRONMENT: test
+  PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+  PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
+  PUBLIC_API_URL: http://127.0.0.1:8000
 
 jobs:
   ready:
@@ -56,9 +61,79 @@ jobs:
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Typecheck" npm run typecheck
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: .github/scripts/run.sh "Tests" npm run test
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Build" npm run build
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: .github/scripts/run.sh "Knip" npx knip
+
+  backend:
+    name: Backend (ruff, mypy, pytest, deptry, pip-audit, Docker)
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - id: install
+        run: ../.github/scripts/run.sh "uv sync" uv sync --locked
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ../.github/scripts/run.sh "Ruff (lint)" uv run ruff check --output-format=github .
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ../.github/scripts/run.sh "Ruff (formato)" uv run ruff format --check .
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ../.github/scripts/run.sh "mypy" uv run mypy app
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ../.github/scripts/run.sh "pytest" uv run pytest --cov --cov-report=term-missing
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ../.github/scripts/run.sh "deptry" uv run deptry .
+      - name: pip-audit (vulnerabilidades en dependencias)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          uv export --locked --no-dev --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/requirements.txt"
+          ../.github/scripts/run.sh "pip-audit" uvx pip-audit -r "$RUNNER_TEMP/requirements.txt" --disable-pip --require-hashes
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          APP_VERSION: ${{ github.sha }}
+        run: ../.github/scripts/run.sh "Docker build" docker build --build-arg APP_VERSION="$APP_VERSION" -t api:ci .
+
+  database:
+    name: Base de datos (migraciones, lint, RLS, tipos)
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true
+          cache: npm
+      # La CLI de Supabase sale de package-lock.json: la misma versión en local y en CI
+      # (los tipos generados dependen de ella).
+      - run: .github/scripts/run.sh "npm ci" npm ci --no-audit --no-fund
+      - id: install
+        run: .github/scripts/run.sh "Migraciones desde cero" npx supabase db start
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: .github/scripts/run.sh "supabase db lint" npx supabase db lint --level warning --fail-on error
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: .github/scripts/run.sh "Tests de RLS (pgTAP)" npx supabase test db
+      - name: Tipos de la BD al día
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          npx supabase gen types typescript --local > "$RUNNER_TEMP/database.ts"
+          if ! diff -u frontend/shared/src/types/database.ts "$RUNNER_TEMP/database.ts"; then
+            echo "::error title=Tipos de BD desactualizados::Ejecuta 'npm run db:types' y commitea frontend/shared/src/types/database.ts"
+            exit 1
+          fi
 
   security:
     name: Seguridad (gitleaks, npm audit, Semgrep)

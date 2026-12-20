@@ -1,3 +1,11 @@
 {
-  "recommendations": ["biomejs.biome", "astro-build.astro-vscode", "editorconfig.editorconfig"]
+  "recommendations": [
+    "biomejs.biome",
+    "astro-build.astro-vscode",
+    "charliermarsh.ruff",
+    "ms-python.python",
+    "ms-python.mypy-type-checker",
+    "supabase.vscode-supabase-extension",
+    "editorconfig.editorconfig"
+  ]
 }

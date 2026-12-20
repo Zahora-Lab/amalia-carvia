@@ -1,0 +1,17 @@
+---
+import AssemblyBanner from '../components/nosotras/AssemblyBanner.astro'
+import DocumentsSection from '../components/nosotras/DocumentsSection.astro'
+import GovernanceSection from '../components/nosotras/GovernanceSection.astro'
+import NosotrasHero from '../components/nosotras/NosotrasHero.astro'
+import PurposeSection from '../components/nosotras/PurposeSection.astro'
+import { t } from '../i18n'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout current="nosotras" description={t('nosotras.meta.description')}>
+  <NosotrasHero />
+  <PurposeSection />
+  <GovernanceSection />
+  <DocumentsSection />
+  <AssemblyBanner />
+</BaseLayout>

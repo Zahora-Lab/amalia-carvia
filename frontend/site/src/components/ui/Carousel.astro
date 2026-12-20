@@ -1,0 +1,154 @@
+---
+import IconButton from './IconButton.astro'
+import SafeImage from './SafeImage.astro'
+
+/** Carrusel de fotografías con pie, flechas y puntos (comportamiento en `scripts/carousel.ts`). */
+interface Slide {
+  src: string
+  alt: string
+  title: string
+  subtitle: string
+}
+
+interface Props {
+  slides: Slide[]
+  ariaLabel: string
+  prevLabel: string
+  nextLabel: string
+  /** Etiqueta de cada punto; recibe la posición (1…n). */
+  dotLabel: (n: number) => string
+  class?: string
+}
+
+const { slides, ariaLabel, prevLabel, nextLabel, dotLabel, class: className } = Astro.props
+---
+
+<div
+  class:list={['carousel', className]}
+  data-carousel
+  role="region"
+  aria-roledescription="carrusel"
+  aria-label={ariaLabel}
+>
+  {
+    slides.map((slide, index) => (
+      <figure class="slide" data-slide hidden={index !== 0}>
+        <SafeImage src={slide.src} alt={slide.alt} fallbackTitle={slide.title} />
+        <div class="shade" aria-hidden="true" />
+        <figcaption class="caption">
+          <span class="caption-title">{slide.title}</span>
+          <span class="caption-subtitle">{slide.subtitle}</span>
+        </figcaption>
+      </figure>
+    ))
+  }
+
+  <div class="arrows">
+    <IconButton icon="chevron_left" label={prevLabel} variant="glass" data-slide-step="-1" />
+    <IconButton icon="chevron_right" label={nextLabel} variant="glass" data-slide-step="1" />
+  </div>
+
+  <div class="dots">
+    {
+      slides.map((_, index) => (
+        <button
+          type="button"
+          class="dot"
+          data-slide-dot={index}
+          aria-label={dotLabel(index + 1)}
+          aria-current={index === 0 ? 'true' : 'false'}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../../scripts/carousel'
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-dim);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(82 16 115 / 85%),
+      rgb(82 16 115 / 20%) 50%,
+      transparent
+    );
+  }
+
+  .caption {
+    position: absolute;
+    inset: auto var(--space-4) 36px;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-on-primary);
+  }
+
+  .caption-title {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary-container);
+  }
+
+  .caption-subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-primary-fixed);
+  }
+
+  .arrows {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-3);
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 60%);
+    cursor: pointer;
+    transition:
+      width var(--transition),
+      background-color var(--transition);
+  }
+
+  .dot:hover {
+    background: #fff;
+  }
+
+  .dot[aria-current="true"] {
+    width: 24px;
+    background: var(--color-secondary-container);
+  }
+</style>

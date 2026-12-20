@@ -1,0 +1,205 @@
+---
+import { DOCUMENTS } from '../../data/nosotras'
+import { t } from '../../i18n'
+import { documentHref } from '../../lib/documents'
+import Button from '../ui/Button.astro'
+import Dialog from '../ui/Dialog.astro'
+import Icon from '../ui/Icon.astro'
+import InfoCard from '../ui/InfoCard.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+
+const doc = (id: (typeof DOCUMENTS)[number]['id']) => `nosotras.documents.items.${id}` as const
+---
+
+<section id="transparencia" class="documents">
+  <div class="container stack">
+    <SectionHeader
+      kicker={t('nosotras.documents.kicker')}
+      title={t('nosotras.documents.title')}
+      lead={t('nosotras.documents.lead')}
+    >
+      <span slot="aside" class="updated">
+        <Icon name="folder_shared" size={20} class="updated-icon" />
+        {t('nosotras.documents.updated')}
+      </span>
+    </SectionHeader>
+
+    <div class="grid">
+      {
+        DOCUMENTS.map(({ id, icon }) => (
+          <InfoCard icon={icon} meta={t(`${doc(id)}.sizeTag`)} title={t(`${doc(id)}.title`)}>
+            {t(`${doc(id)}.description`)}
+            <span slot="footer" class="card-footer">
+              <span class="footer-meta">{t(`${doc(id)}.footerMeta`)}</span>
+              <Button variant="tonal" size="sm" block icon="visibility" data-open-dialog={`documento-${id}`}>
+                {t('nosotras.documents.open')}
+              </Button>
+            </span>
+          </InfoCard>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{
+  DOCUMENTS.map(({ id }) => (
+    <Dialog id={`documento-${id}`} headerTone="default" closeLabel={t('common.close')}>
+      <p slot="header" class="dialog-title">
+        <Icon name="picture_as_pdf" size={20} class="pdf-icon" />
+        <span>{t(`${doc(id)}.title`)}</span>
+      </p>
+      <div class="dialog-body">
+        <div class="dialog-meta">
+          <span class="size">{t(`${doc(id)}.sizeTag`)}</span>
+          <span>{t(`${doc(id)}.footerMeta`)}</span>
+        </div>
+        <p class="dialog-description">{t(`${doc(id)}.description`)}</p>
+        {t(`${doc(id)}.sections`, { returnObjects: true }).map((section) => (
+          <div class="doc-section">
+            <h3 class="doc-heading">{section.heading}</h3>
+            <p class="doc-text">{section.body}</p>
+          </div>
+        ))}
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <Button href={documentHref(id)} download icon="download" block>
+          {t('nosotras.documents.download')}
+        </Button>
+        <Button variant="tonal" data-close-dialog>
+          {t('common.close')}
+        </Button>
+      </div>
+    </Dialog>
+  ))
+}
+
+<style>
+  .documents {
+    padding-block: var(--space-12);
+    background: var(--color-surface);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .updated {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  .updated-icon,
+  .pdf-icon {
+    color: var(--color-primary);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .footer-meta {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    color: var(--color-outline);
+  }
+
+  .dialog-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    overflow: hidden;
+    font-size: var(--text-md);
+    font-weight: 700;
+  }
+
+  .dialog-title span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .dialog-meta {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+    color: var(--color-on-surface-variant);
+  }
+
+  .size {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .dialog-description {
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .doc-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container-lowest);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .doc-heading {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .doc-text {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .dialog-footer {
+    display: flex;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .documents {
+      padding-block: var(--space-16);
+    }
+
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

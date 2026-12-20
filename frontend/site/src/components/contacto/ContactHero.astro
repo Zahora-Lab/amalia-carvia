@@ -1,0 +1,93 @@
+---
+import { t } from '../../i18n'
+---
+
+<section class="hero">
+  <div class="glow glow-primary" aria-hidden="true"></div>
+  <div class="glow glow-accent" aria-hidden="true"></div>
+  <div class="container">
+    <div class="copy">
+      <h1 class="title">{t('contacto.hero.title')}</h1>
+      <p class="lead">{t('contacto.hero.lead')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-10);
+    background: var(--color-surface-container-low);
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: var(--radius-full);
+    pointer-events: none;
+  }
+
+  .glow-primary {
+    top: -128px;
+    right: 40px;
+    width: 384px;
+    height: 384px;
+    background: rgb(82 16 115 / 5%);
+    filter: blur(64px);
+  }
+
+  .glow-accent {
+    bottom: -96px;
+    left: 64px;
+    width: 320px;
+    height: 320px;
+    background: rgb(255 183 2 / 10%);
+    filter: blur(40px);
+  }
+
+  .copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 56rem;
+  }
+
+  .title {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 800;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-primary);
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 48rem;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: var(--space-16);
+    }
+
+    .title {
+      font-size: 42px;
+      line-height: 50px;
+    }
+
+    .lead {
+      font-size: var(--text-xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .title {
+      font-size: var(--text-display);
+      line-height: 54px;
+    }
+  }
+</style>

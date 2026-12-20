@@ -1,0 +1,25 @@
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+
+.prefix {
+  margin-inline-end: var(--space-1);
+  color: var(--color-outline);
+}
+
+.monospace {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

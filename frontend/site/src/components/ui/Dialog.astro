@@ -1,0 +1,148 @@
+---
+import IconButton from './IconButton.astro'
+
+/**
+ * Ventana modal sobre `<dialog>` nativo: foco atrapado, Escape y fondo los da el navegador.
+ * Se abre con un botón `data-open-dialog="<id>"`. Slots: `header` (sustituye al título),
+ * `actions` (botones junto a cerrar), por defecto (cuerpo) y `footer`.
+ */
+interface Props {
+  id: string
+  title?: string
+  size?: 'sm' | 'md' | 'lg'
+  closeLabel: string
+  headerTone?: 'plain' | 'low' | 'default'
+  /** Id del elemento que da nombre al diálogo si el título no está en la cabecera. */
+  labelledBy?: string
+}
+
+const { id, title, size = 'md', closeLabel, headerTone = 'plain', labelledBy } = Astro.props
+const titleId = `${id}-title`
+---
+
+<dialog id={id} class:list={['dialog', size]} aria-labelledby={labelledBy ?? titleId}>
+  <div class="panel">
+    <header class:list={['header', headerTone]}>
+      <div class="heading" id={titleId}>
+        {Astro.slots.has('header') ? <slot name="header" /> : <h2 class="title">{title}</h2>}
+      </div>
+      <div class="header-actions">
+        <slot name="actions" />
+        <IconButton icon="close" label={closeLabel} size="lg" variant="muted" data-close-dialog />
+      </div>
+    </header>
+    <div class="body scroll-subtle">
+      <slot />
+    </div>
+    {
+      Astro.slots.has('footer') && (
+        <footer class:list={['footer', headerTone]}>
+          <slot name="footer" />
+        </footer>
+      )
+    }
+  </div>
+</dialog>
+
+<script>
+  import '../../scripts/dialogs'
+</script>
+
+<style>
+  .dialog {
+    width: calc(100% - 2 * var(--space-4));
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+
+  .dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+    backdrop-filter: blur(4px);
+  }
+
+  .sm {
+    max-width: 28rem;
+  }
+
+  .md {
+    max-width: 32rem;
+  }
+
+  .lg {
+    max-width: 36rem;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+  }
+
+  .header,
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    flex-shrink: 0;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .header.plain {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .footer.plain {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .low {
+    background: var(--color-surface-container-low);
+  }
+
+  .default {
+    background: var(--color-surface-container);
+  }
+
+  .heading {
+    min-width: 0;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .body {
+    padding: var(--space-6);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import { CAROUSEL_SLIDES, COMMISSIONS } from '../../data/nosotras'
+import { t } from '../../i18n'
+import Carousel from '../ui/Carousel.astro'
+import Icon from '../ui/Icon.astro'
+import InfoCard from '../ui/InfoCard.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+
+const slides = CAROUSEL_SLIDES.map((slide) => ({
+  src: slide.src,
+  alt: t(`nosotras.governance.carousel.slides.${slide.id}.alt`),
+  title: t(`nosotras.governance.carousel.slides.${slide.id}.title`),
+  subtitle: t(`nosotras.governance.carousel.slides.${slide.id}.subtitle`),
+}))
+---
+
+<section id="comisiones" class="governance">
+  <div class="container grid">
+    <div class="column">
+      <SectionHeader
+        kicker={t('nosotras.governance.kicker')}
+        kickerTone="muted"
+        title={t('nosotras.governance.title')}
+        lead={t('nosotras.governance.lead')}
+      />
+      <Carousel
+        slides={slides}
+        ariaLabel={t('nosotras.governance.carousel.aria')}
+        prevLabel={t('nosotras.governance.carousel.prev')}
+        nextLabel={t('nosotras.governance.carousel.next')}
+        dotLabel={(n) => t('nosotras.governance.carousel.goTo', { n, total: slides.length })}
+      />
+      <aside class="rotation">
+        <Icon name="info" size={26} class="rotation-icon" />
+        <div>
+          <p class="rotation-title">{t('nosotras.governance.rotationTitle')}</p>
+          <p class="rotation-text">{t('nosotras.governance.rotationText')}</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="column">
+      <div class="commissions-head">
+        <h3 class="commissions-title">{t('nosotras.governance.commissionsTitle')}</h3>
+        <span class="commissions-count">
+          {t('nosotras.governance.commissionsCount', { count: COMMISSIONS.length })}
+        </span>
+      </div>
+      <div class="commissions">
+        {
+          COMMISSIONS.map((commission) => (
+            <InfoCard
+              icon={commission.icon}
+              tone="surface"
+              titleLevel="h4"
+              meta={t(`nosotras.governance.commissions.${commission.id}.number`)}
+              title={t(`nosotras.governance.commissions.${commission.id}.title`)}
+            >
+              {t(`nosotras.governance.commissions.${commission.id}.description`)}
+              <span slot="footer" class="schedule">
+                <Icon name={commission.scheduleIcon} size={16} />
+                {t(`nosotras.governance.commissions.${commission.id}.schedule`)}
+              </span>
+            </InfoCard>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .governance {
+    padding-block: var(--space-12);
+    background: var(--color-surface-container-low);
+  }
+
+  .grid {
+    display: grid;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .rotation {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rotation-icon {
+    margin-top: 2px;
+    color: var(--color-secondary-container);
+  }
+
+  .rotation-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .rotation-text {
+    padding-top: var(--space-1);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .commissions-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .commissions-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .commissions-count {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .commissions {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .schedule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 768px) {
+    .governance {
+      padding-block: var(--space-16);
+    }
+
+    .commissions-title {
+      font-size: var(--text-4xl);
+    }
+
+    .commissions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-10);
+    }
+  }
+</style>

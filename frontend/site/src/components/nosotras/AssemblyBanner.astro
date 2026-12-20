@@ -1,0 +1,213 @@
+---
+import { t } from '../../i18n'
+import Button from '../ui/Button.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Icon from '../ui/Icon.astro'
+
+const facts = [
+  {
+    icon: 'calendar_month',
+    label: t('nosotras.assembly.dateLabel'),
+    value: t('nosotras.assembly.date'),
+  },
+  { icon: 'schedule', label: t('nosotras.assembly.timeLabel'), value: t('nosotras.assembly.time') },
+  {
+    icon: 'location_on',
+    label: t('nosotras.assembly.placeLabel'),
+    value: t('nosotras.assembly.place'),
+  },
+]
+---
+
+<section class="assembly">
+  <div class="glow glow-accent" aria-hidden="true"></div>
+  <div class="glow glow-primary" aria-hidden="true"></div>
+
+  <div class="container grid">
+    <div class="copy">
+      <Eyebrow icon="event_available" tone="on-dark">{t('nosotras.assembly.kicker')}</Eyebrow>
+      <h2 class="title">{t('nosotras.assembly.title')}</h2>
+      <p class="lead">{t('nosotras.assembly.lead')}</p>
+      <dl class="facts">
+        {
+          facts.map((fact) => (
+            <div class="fact">
+              <Icon name={fact.icon} class="fact-icon" />
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="join">
+      <p class="join-title">
+        <Icon name="group_add" size={26} class="join-icon" />
+        {t('nosotras.assembly.joinTitle')}
+      </p>
+      <p class="join-text">{t('nosotras.assembly.joinText')}</p>
+      <Button variant="accent" size="lg" icon="how_to_reg" block data-open-join>
+        {t('nosotras.assembly.joinCta')}
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .assembly {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-12);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: var(--radius-full);
+    filter: blur(64px);
+    pointer-events: none;
+  }
+
+  .glow-accent {
+    right: -80px;
+    bottom: -80px;
+    width: 384px;
+    height: 384px;
+    background: rgb(255 183 2 / 20%);
+  }
+
+  .glow-primary {
+    top: 0;
+    left: 25%;
+    width: 320px;
+    height: 320px;
+    background: rgb(107 45 140 / 40%);
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .title {
+    max-width: 42rem;
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 42rem;
+    font-size: var(--text-lg);
+    line-height: 1.65;
+    color: var(--color-primary-fixed);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-top: var(--space-2);
+  }
+
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 14px;
+    border-radius: var(--radius-lg);
+    background: rgb(255 247 252 / 10%);
+  }
+
+  .fact-icon {
+    color: var(--color-secondary-container);
+  }
+
+  dt {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary-fixed);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .join {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 28rem;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    box-shadow: 0 25px 50px rgb(0 0 0 / 25%);
+  }
+
+  .join-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .join-icon {
+    color: var(--color-secondary-container);
+  }
+
+  .join-text {
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .assembly {
+      padding-block: var(--space-16);
+    }
+
+    .title {
+      font-size: var(--text-5xl);
+    }
+
+    .lead {
+      font-size: var(--text-xl);
+    }
+
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .join {
+      justify-self: end;
+    }
+  }
+</style>

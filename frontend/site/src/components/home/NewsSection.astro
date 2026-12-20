@@ -1,0 +1,428 @@
+---
+import { NEWS, type NewsId } from '../../data/home'
+import { t } from '../../i18n'
+import Card from '../ui/Card.astro'
+import Icon from '../ui/Icon.astro'
+import IconButton from '../ui/IconButton.astro'
+import Media from '../ui/Media.astro'
+import NewsDialog from './NewsDialog.astro'
+
+const featured = NEWS.find((item) => item.featured) ?? NEWS[0]
+if (!featured) throw new Error('La portada necesita al menos una noticia')
+const others = NEWS.filter((item) => item.id !== featured.id)
+const item = (id: NewsId) => `home.news.items.${id}` as const
+---
+
+<Card as="section" id="noticias" tone="low" padding="lg" class="news" aria-labelledby="noticias-heading">
+  <header class="head">
+    <h2 id="noticias-heading" class="heading">
+      <Icon name="campaign" />
+      {t('home.news.title')}
+    </h2>
+    <span class="tagline">{t('home.news.tagline')}</span>
+  </header>
+
+  <div class="grid">
+    <article class:list={['featured', { 'with-media': featured.media }]}>
+      {
+        featured.media && (
+          <div class="featured-media">
+            <Media
+              type={featured.media.type}
+              src={featured.media.src}
+              poster={featured.media.poster}
+              alt={t(`home.news.media.${featured.media.alt}`)}
+            />
+          </div>
+        )
+      }
+      <div class="featured-body">
+        <p class="meta">
+          <span class="category">{t(`${item(featured.id)}.category`)}</span>
+          <span>{t(`${item(featured.id)}.date`)}</span>
+        </p>
+        <h3 class="featured-title">
+          <button type="button" class="stretched" data-open-dialog={`noticia-${featured.id}`}>
+            {t(`${item(featured.id)}.title`)}
+          </button>
+        </h3>
+        {/* Todo el texto que quepa: en escritorio la altura la marca la columna de «Más crónicas». */}
+        <div class="featured-text">
+          <div class="featured-text-inner">
+            <p class="featured-summary">{t(`${item(featured.id)}.summary`)}</p>
+            {t(`${item(featured.id)}.paragraphs`, { returnObjects: true }).map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+        <div class="featured-footer">
+          <span class="read-more">
+            {t('home.news.readFull')}
+            <Icon name="open_in_new" size={16} />
+          </span>
+          <span class="read-time">{t(`${item(featured.id)}.readTime`)}</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="more">
+      <div class="more-head">
+        <span class="more-title">{t('home.news.more')}</span>
+        <div class="more-controls">
+          <IconButton
+            icon="expand_less"
+            label={t('home.news.prev')}
+            size="sm"
+            data-scroll-target="noticias-lista"
+            data-scroll-by="-130"
+          />
+          <IconButton
+            icon="expand_more"
+            label={t('home.news.next')}
+            size="sm"
+            data-scroll-target="noticias-lista"
+            data-scroll-by="130"
+          />
+        </div>
+      </div>
+      {/* En escritorio la lista ocupa todo el alto que marque la noticia principal. */}
+      <div class="more-frame">
+      <ul id="noticias-lista" class="more-list scroll-subtle">
+        {
+          others.map((news) => (
+            <li class="mini">
+              <p class="meta mini-meta">
+                <span class="category">{t(`${item(news.id)}.category`)}</span>
+                <span>{t(`${item(news.id)}.date`)}</span>
+              </p>
+              <h4 class="mini-title">
+                <button type="button" class="stretched" data-open-dialog={`noticia-${news.id}`}>
+                  {t(`${item(news.id)}.title`)}
+                </button>
+              </h4>
+              <p class="mini-summary">{t(`${item(news.id)}.summary`)}</p>
+            </li>
+          ))
+        }
+      </ul>
+      </div>
+      <p class="hint">{t('home.news.hint')}</p>
+    </div>
+  </div>
+</Card>
+
+{NEWS.map((news) => <NewsDialog id={news.id} />)}
+
+<script>
+  import '../../scripts/scroller'
+</script>
+
+<style>
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-3xl);
+    line-height: 30px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .tagline {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .stretched {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .stretched:focus-visible {
+    outline: none;
+  }
+
+  .stretched:focus-visible::after {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .featured {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container-lowest);
+    transition: box-shadow var(--transition);
+  }
+
+  .featured:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .featured-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface-container);
+  }
+
+  /* El vídeo queda por encima del enlace de la tarjeta: sus controles no abren la noticia. */
+  .featured-media :global(video) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .featured-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-5);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  .category {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .featured-title {
+    margin-top: var(--space-3);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-primary);
+    transition: color var(--transition);
+  }
+
+  .featured:hover .featured-title {
+    color: var(--color-primary-container);
+  }
+
+  .featured-text {
+    position: relative;
+    flex: 1;
+    min-height: 16rem;
+    margin-top: var(--space-3);
+  }
+
+  .featured-text-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    overflow: hidden;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+
+  .featured-summary {
+    font-weight: 600;
+    color: var(--color-on-surface);
+  }
+
+  .featured-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-soft);
+    font-size: var(--text-sm);
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-primary);
+  }
+
+  .featured:hover .read-more {
+    text-decoration: underline;
+  }
+
+  .read-time {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-on-surface-variant);
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3);
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container);
+  }
+
+  .more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .more-title {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary);
+  }
+
+  .more-controls {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .more-frame {
+    position: relative;
+    flex: 1;
+  }
+
+  .more-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 280px;
+    padding: var(--space-2) var(--space-1) var(--space-2) 0;
+    overflow-y: auto;
+  }
+
+  .mini {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container-lowest);
+    transition: box-shadow var(--transition);
+  }
+
+  .mini:hover {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mini-meta {
+    font-size: var(--text-2xs);
+    font-weight: 400;
+  }
+
+  .mini-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .mini:hover .mini-title {
+    color: var(--color-primary);
+  }
+
+  .mini-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: var(--text-xs);
+    color: var(--color-on-surface-variant);
+  }
+
+  .hint {
+    padding-top: 6px;
+    border-top: 1px solid var(--color-border-soft);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .with-media {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .featured-media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .featured-media > :global(*) {
+      position: absolute;
+      inset: 0;
+    }
+
+    .featured-body {
+      padding: var(--space-6);
+    }
+
+    .more-frame {
+      min-height: 280px;
+    }
+
+    .more-list {
+      position: absolute;
+      inset: 0;
+      max-height: none;
+    }
+  }
+</style>

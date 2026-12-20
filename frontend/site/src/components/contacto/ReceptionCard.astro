@@ -1,0 +1,115 @@
+---
+import { t } from '../../i18n'
+import Card from '../ui/Card.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Icon from '../ui/Icon.astro'
+import ContactLink from './ContactLink.astro'
+
+const phone = t('contacto.reception.phone')
+const email = t('contacto.reception.email')
+---
+
+<Card as="article" tone="lowest" radius="lg" class="reception">
+  <Eyebrow icon="volunteer_activism" tone="muted" class="kicker">{t('contacto.reception.kicker')}</Eyebrow>
+  <div>
+    <h2 class="title">{t('contacto.reception.title')}</h2>
+    <p class="text">{t('contacto.reception.text')}</p>
+  </div>
+  <div class="links">
+    <ContactLink
+      href={`tel:${phone.replace(/\s/g, '')}`}
+      icon="phone_in_talk"
+      label={t('contacto.reception.phoneLabel')}
+      value={phone}
+    />
+    <ContactLink
+      href={`mailto:${email}`}
+      icon="mail"
+      label={t('contacto.reception.emailLabel')}
+      value={email}
+    />
+  </div>
+  <aside class="emergency">
+    <Icon name="crisis_alert" class="emergency-icon" />
+    <div>
+      <p class="emergency-title">{t('contacto.reception.emergencyTitle')}</p>
+      <p class="emergency-text">
+        {t('contacto.reception.emergencyBefore')}{' '}
+        <a href="tel:016" class="emergency-number">{t('contacto.reception.emergencyNumber')}</a>{
+          t('contacto.reception.emergencyAfter')
+        }
+      </p>
+    </div>
+  </aside>
+</Card>
+
+<style>
+  .reception {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .kicker :global(.icon) {
+    color: var(--color-primary);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .text {
+    margin-top: var(--space-1);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+  }
+
+  .emergency {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-tertiary-fixed);
+    color: var(--color-on-tertiary-fixed-variant);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .emergency-icon {
+    margin-top: 2px;
+    color: var(--color-tertiary);
+  }
+
+  .emergency-title {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-tertiary);
+  }
+
+  .emergency-text {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .emergency-number {
+    font-size: 17px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-decoration: underline;
+    color: var(--color-tertiary);
+  }
+</style>

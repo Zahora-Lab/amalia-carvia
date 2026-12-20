@@ -36,6 +36,16 @@ jobs:
       - run: .github/scripts/run.sh "npm install" npm install --no-audit --no-fund
       - name: Biome (formato y fixes seguros)
         run: npx biome check --write . || true
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - name: uv lock y ruff
+        working-directory: backend
+        run: |
+          ../.github/scripts/run.sh "uv lock" uv lock
+          uv run ruff check --fix . || true
+          ../.github/scripts/run.sh "ruff format" uv run ruff format .
+      - run: .github/scripts/run.sh "Migraciones (supabase db start)" npx supabase db start
+      - name: Tipos de la BD
+        run: .github/scripts/run.sh "supabase gen types" bash -c 'npx supabase gen types typescript --local > frontend/shared/src/types/database.ts'
 
       - name: Commit y CI
         env:

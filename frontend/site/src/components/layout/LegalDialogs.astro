@@ -1,0 +1,45 @@
+---
+import { LEGAL_TOPICS, legalDialogId } from '../../data/site'
+import { t } from '../../i18n'
+import Button from '../ui/Button.astro'
+import Dialog from '../ui/Dialog.astro'
+---
+
+{
+  LEGAL_TOPICS.map((topic) => (
+    <Dialog
+      id={legalDialogId(topic)}
+      size="sm"
+      title={t(`layout.legal.topics.${topic}.title`)}
+      closeLabel={t('common.close')}
+    >
+      <div class="paragraphs">
+        {t(`layout.legal.topics.${topic}.paragraphs`, { returnObjects: true }).map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
+      <div slot="footer" class="footer">
+        <Button size="sm" data-close-dialog>
+          {t('layout.legal.ok')}
+        </Button>
+      </div>
+    </Dialog>
+  ))
+}
+
+<style>
+  .paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--color-on-surface-variant);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+</style>

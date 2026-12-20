@@ -1,5 +1,8 @@
 # Dependencias
 node_modules/
+.venv/
+__pycache__/
+*.py[cod]
 
 # Builds y cachés
 dist/
@@ -7,6 +10,15 @@ dist/
 .vercel/
 coverage/
 *.tsbuildinfo
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
 
 # Entorno y secretos
 .env

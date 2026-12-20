@@ -1,0 +1,235 @@
+{
+  "hero": {
+    "eyebrow": "Homenaje a Amalia Carvia",
+    "eyebrowSecondary": "Memoria Histórica",
+    "title": "Construyendo igualdad, memoria y sororidad.",
+    "lead": "Recuperamos el legado sufragista, librepensador y pedagógico de Amalia Carvia. Un tejido vivo de mujeres que sostienen redes de apoyo mutuo, formación crítica, amparo jurídico y activismo vecinal frente a las violencias cotidianas.",
+    "join": "Súmate a la Asociación",
+    "readDecalogo": "Leer el Decálogo",
+    "photoAlt": "Compañeras en el escenario de un acto en la plaza mientras una de ellas lee el manifiesto ante el público",
+    "photoFallback": "Encuentro Comunitario · Amalia Carvia",
+    "photoTitle": "Encuentro Comunitario y Espacio de Cuidados",
+    "photoText": "Punto de reunión quincenal para asesorías colectivas, redes de escucha y reparto de recursos."
+  },
+  "news": {
+    "title": "Últimas Noticias",
+    "tagline": "Actualidad del movimiento",
+    "readFull": "Leer crónica completa",
+    "more": "Más crónicas",
+    "prev": "Noticia anterior",
+    "next": "Noticia siguiente",
+    "hint": "Haz clic en cada ficha para leer",
+    "archive": "Archivo de Crónicas Amalia Carvia",
+    "author": "Por {{author}}",
+    "media": {
+      "actoEnLaPlaza": "Compañeras en el escenario de un acto en la plaza mientras una de ellas lee el manifiesto ante el público"
+    },
+    "items": {
+      "cronica-8m": {
+        "category": "Asamblea & Calle",
+        "date": "Octubre 2024",
+        "title": "Crónica del 8M y manifiesto de la asamblea vecinal",
+        "summary": "Evaluación colectiva del despliegue en barrios, fondos de resistencia y próximas acciones reivindicativas. Balance exhaustivo y acuerdos asamblearios para la autogestión de recursos.",
+        "readTime": "4 min de lectura",
+        "author": "Comisión de Acción Política",
+        "paragraphs": [
+          "Tras semanas de asambleas abiertas y trabajo en red con colectivos de base en toda la Bahía de Cádiz, compartimos el balance detallado de la movilización general y los acuerdos aprobados para fortalecer nuestra caja de apoyo mutuo.",
+          "Durante la jornada reivindicativa, más de cuatrocientas compañeras participaron en los bloques vecinales, poniendo en el centro la dignificación de los cuidados, la denuncia de la brecha salarial y el acceso efectivo a una vivienda libre de especulación.",
+          "En la asamblea de evaluación posterior se ratificó la ampliación del horario de la Asesoría Jurídica Laboral gratuita y la creación de un fondo específico para gastos de emergencia de trabajadoras del hogar y cuidadoras en situación de vulnerabilidad."
+        ]
+      },
+      "club-lectura": {
+        "category": "Cultura Crítica",
+        "date": "Nov 2024",
+        "title": "Club de Lectura 2024: Textos de María Cambrils y Carvia",
+        "summary": "Inscripciones abiertas para el ciclo trimestral de pensamiento feminista de entreguerras.",
+        "readTime": "3 min de lectura",
+        "author": "Biblioteca Popular Violeta",
+        "paragraphs": [
+          "Iniciamos un nuevo ciclo trimestral del Club de Lectura Crítica dedicado a rescatar la voz de las pioneras del feminismo republicano y socialista en España: Amalia Carvia, María Cambrils y Carmen de Burgos.",
+          "Las sesiones tendrán lugar cada primer sábado de mes de manera presencial en nuestra sede y con retransmisión por Jitsi para quienes participen desde otras comarcas. Todo el material digitalizado del archivo está disponible sin coste.",
+          "Al finalizar el trimestre realizaremos una lectura abierta comentada y un taller de fanzines sobre genealogía feminista andaluza."
+        ]
+      },
+      "trabajadoras-hogar": {
+        "category": "Red de Apoyo",
+        "date": "En curso",
+        "title": "Campaña de asesoramiento a trabajadoras del hogar",
+        "summary": "Acompañamiento en el registro de altas, cotización por desempleo y prevención de abusos.",
+        "readTime": "5 min de lectura",
+        "author": "Comisión Jurídica",
+        "paragraphs": [
+          "Ponemos en marcha una campaña permanente de información y acompañamiento laboral dirigida a empleadas del hogar y cuidadoras internas o por horas en la provincia.",
+          "El equipo de abogadas voluntarias revisa contratos, nóminas, pagas extras y altas en la Seguridad Social, además de orientar sobre el derecho a prestación por desempleo y bajas médicas.",
+          "Las consultas se atienden con absoluta confidencialidad mediante cita previa por teléfono o correo electrónico, en horario de tarde y con servicio de cuidados infantiles disponible."
+        ]
+      },
+      "maestras-librepensadoras": {
+        "category": "Memoria Histórica",
+        "date": "Oct 2024",
+        "title": "Homenaje a las maestras librepensadoras de Andalucía",
+        "summary": "Rescatamos documentos inéditos del archivo histórico sobre las escuelas laicas de 1902.",
+        "readTime": "4 min de lectura",
+        "author": "Archivo Amalia Carvia",
+        "paragraphs": [
+          "La Comisión de Formación y Archivo ha culminado la catalogación de veinticuatro cartas y artículos publicados en la prensa obrera gaditana entre 1897 y 1918 por Amalia Carvia Bernal y sus compañeras de la Unión Femenina.",
+          "Estos documentos muestran cómo las escuelas laicas impulsaron la alfabetización de niñas de familias trabajadoras, defendiendo una educación científica, crítica y libre de tutelas dogmáticas.",
+          "La exposición itinerante recorrerá centros sociales y bibliotecas municipales durante todo el invierno."
+        ]
+      }
+    }
+  },
+  "invitation": {
+    "kicker": "Construcción Colectiva",
+    "title": "Tu voz y tu presencia completan nuestra fuerza",
+    "text": "No importa si dispones de dos horas al mes o quieres implicarte en comisiones permanentes: cada apoyo fortalece el refugio común.",
+    "join": "Afiliarme a la Asociación",
+    "volunteer": "Apoyo Voluntario Puntual"
+  },
+  "quote": {
+    "text": "“La emancipación no se pide de rodillas; se conquista debatiendo, amando y actuando en común.”",
+    "source": "Cuadernos de Amalia Carvia (1904)"
+  },
+  "decalogo": {
+    "title": "Nuestro Decálogo",
+    "lead": "Diez compromisos innegociables que vertebran cada una de nuestras asambleas, asesoramientos y proyectos de incidencia barrial.",
+    "count": "{{count}} principios",
+    "hint": "Toca o desplaza",
+    "items": {
+      "10": {
+        "title": "Soberanía de los Cuerpos",
+        "description": "Defensa irreductible de los derechos sexuales y reproductivos, la salud ginecológica digna y la autodeterminación vital.",
+        "detail": "Promovemos información rigurosa y acompañamiento libre de estigmas en torno a la salud integral y la autonomía personal."
+      },
+      "01": {
+        "title": "Memoria Histórica y Genealogía",
+        "description": "Rescatar y divulgar el legado de las sufragistas, maestras librepensadoras y pioneras olvidadas por la historiografía oficial.",
+        "detail": "Custodiamos la memoria de Amalia Carvia Bernal y de las organizaciones femeninas de finales del siglo XIX y principios del XX como cimiento vivo de nuestra práctica política."
+      },
+      "02": {
+        "title": "Sororidad Práctica y Apoyo Mutuo",
+        "description": "La fraternidad entre mujeres no es una abstracción, sino un compromiso activo de auxilio material, psicológico y legal.",
+        "detail": "Sostenemos cajas de resistencia, círculos de escucha y acompañamiento presencial en gestiones laborales, médicas o judiciales."
+      },
+      "03": {
+        "title": "Educación Laica y Crítica",
+        "description": "Fomentar la coeducación no doctrinaria, basada en la ciencia, la emancipación del pensamiento y el respeto a la autodeterminación.",
+        "detail": "Reivindicamos la escuela pública, gratuita y libre de prejuicios patriarcales junto con talleres populares de pedagogía crítica."
+      },
+      "04": {
+        "title": "Autodefensa Comunitaria",
+        "description": "Desarrollo de herramientas jurídicas, físicas y digitales para responder unidas a cualquier manifestación de violencia machista.",
+        "detail": "Generamos protocolos colectivos de autoprotección, alfabetización digital segura y acompañamiento solidario frente a agresiones."
+      },
+      "05": {
+        "title": "Dignificación de los Cuidados",
+        "description": "Exigir el reconocimiento social y económico del trabajo reproductivo, denunciando la precariedad de las cuidadoras.",
+        "detail": "Organizamos nuestras asambleas con espacios de crianza compartida y defendemos los derechos laborales de las trabajadoras del hogar."
+      },
+      "06": {
+        "title": "Interseccionalidad Real",
+        "description": "Comprender que la opresión de género no puede aislarse de la clase social, la procedencia migrante, la edad ni la diversidad funcional.",
+        "detail": "Nuestros espacios acogen de forma prioritaria a compañeras migrantes, racializadas, mayores y del colectivo LGTBIQ+."
+      },
+      "07": {
+        "title": "Democracia Asamblearia",
+        "description": "Decisiones horizontales donde cada voz tiene el mismo peso y la deliberación colectiva prima sobre jerarquías personales.",
+        "detail": "Todos los cargos de portavocía y gestión son rotativos, revocables y no retribuidos, con actas públicas accesibles."
+      },
+      "08": {
+        "title": "Justicia Laboral y Salarial",
+        "description": "Lucha permanente contra la brecha salarial, el acoso en el entorno de trabajo y los contratos que perpetúan la dependencia.",
+        "detail": "Ofrecemos orientación sindical y jurídica gratuita para identificar cláusulas abusivas y defender derechos laborales."
+      },
+      "09": {
+        "title": "Cultura e Incidencia Pública",
+        "description": "Conquistar los espacios culturales, literarios y artísticos para generar nuevos relatos de emancipación colectiva.",
+        "detail": "Editamos cuadernos de pensamiento, organizamos ciclos de cine, clubes de lectura y encuentros literarios en la ciudad."
+      }
+    }
+  },
+  "agenda": {
+    "kicker": "Actividades y Asambleas",
+    "title": "Agenda de {{month}}",
+    "lead": "Encuentros abiertos, talleres formativos y asambleas de coordinación vecinal.",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "weekdays": ["L", "M", "X", "J", "V", "S", "D"],
+    "legendSelected": "Evento seleccionado",
+    "legendActive": "Días con actividad",
+    "dayAria": "{{date}}: {{title}}",
+    "moreInfo": "Más info, contáctanos",
+    "events": {
+      "10-10": {
+        "tag": "Acogida Abierta",
+        "time": "18:00 h – 20:00 h",
+        "title": "Asamblea de Bienvenida y Acogida de Otoño",
+        "location": "Sede Social Amalia Carvia, Cádiz",
+        "description": "Encuentro abierto para nuevas compañeras interesadas en conocer las comisiones de trabajo, el funcionamiento horizontal y la Biblioteca Popular Violeta.",
+        "note": "Aforo libre · Espacio con ludoteca infantil"
+      },
+      "10-24": {
+        "tag": "Memoria Histórica",
+        "time": "18:30 h – 20:30 h",
+        "title": "Presentación del Archivo Epistolar de Amalia Carvia",
+        "location": "Centro Social y retransmisión Jitsi",
+        "description": "Recorrido documental por los manuscritos de 1897–1918 sobre el sufragismo gaditano y las escuelas laicas de Andalucía.",
+        "note": "Entrada gratuita · Material impreso disponible"
+      },
+      "11-07": {
+        "tag": "Círculo de Cuidados",
+        "time": "18:00 h – 20:00 h",
+        "title": "Círculo de Escucha y Apoyo Mutuo",
+        "location": "Sede Social Amalia Carvia (Sala Íntima)",
+        "description": "Espacio confidencial y acompañado entre mujeres para compartir vivencias cotidianas, sostener procesos vitales y tejer red barrial.",
+        "note": "Confidencial y gratuito · Facilitado por comisión de cuidados"
+      },
+      "11-14": {
+        "tag": "Próximo Evento Destacado",
+        "time": "18:30 h – 20:45 h",
+        "title": "Taller de Autodefensa Jurídica Laboral",
+        "location": "Sede Social Amalia Carvia (Sala Polivalente), y retransmisión segura online",
+        "description": "Sesión práctica guiada por abogadas laboralistas para la revisión de nóminas, falsos autónomos, licencias de conciliación y herramientas colectivas ante despidos injustificados. Abierto y gratuito.",
+        "note": "Inscripción previa no obligatoria · Aforo libre"
+      },
+      "11-21": {
+        "tag": "Acción Política",
+        "time": "19:00 h – 21:00 h",
+        "title": "Taller de Cartelería y Preparación del 25N",
+        "location": "Sede Social Amalia Carvia, Cádiz",
+        "description": "Jornada creativa y organizativa para elaborar pancartas, octavillas y coordinar los bloques de la movilización contra las violencias machistas.",
+        "note": "Materiales proporcionados por la asociación"
+      },
+      "11-25": {
+        "tag": "Movilización 25N",
+        "time": "18:00 h – 20:30 h",
+        "title": "Manifestación Unitaria 25N y Lectura de Manifiesto",
+        "location": "Plaza de San Juan de Dios, Cádiz",
+        "description": "Concentración y marcha ciudadana por la erradicación de todas las violencias machistas, con lectura colectiva del manifiesto vecinal.",
+        "note": "Punto de encuentro bloque Amalia Carvia a las 17:45 h"
+      },
+      "12-05": {
+        "tag": "Cultura Crítica",
+        "time": "18:30 h – 20:30 h",
+        "title": "Club de Lectura: Escritos de Amalia Carvia y María Cambrils",
+        "location": "Biblioteca Popular Violeta y online",
+        "description": "Debate abierto sobre el feminismo librepensador de principios del siglo XX y su vigencia frente a los retos actuales.",
+        "note": "Textos gratuitos en PDF al inscribirse"
+      },
+      "12-19": {
+        "tag": "Asamblea General",
+        "time": "18:00 h – 20:30 h",
+        "title": "Asamblea General de Cierre de Año y Merienda Sorora",
+        "location": "Sede Social Amalia Carvia, Cádiz",
+        "description": "Balance económico transparente, renovación rotativa de comisiones y celebración comunitaria de cierre de curso.",
+        "note": "Abierta a socias y simpatizantes · Ludoteca activa"
+      }
+    }
+  },
+  "transparency": {
+    "kicker": "Compromiso Ético",
+    "title": "Asociación Autogestionada, Democrática y Transparente",
+    "text": "Publicamos nuestras actas de asamblea, rendición de cuentas e informes de impacto trimestralmente para garantizar la total independencia de cualquier tutela partidista.",
+    "cta": "Portal de Transparencia"
+  }
+}

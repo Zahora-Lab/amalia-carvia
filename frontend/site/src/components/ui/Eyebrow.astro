@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro'
+
+/** Antetítulo en mayúsculas pequeñas, con icono opcional. */
+interface Props {
+  icon?: string
+  tone?: 'primary' | 'secondary' | 'accent' | 'muted' | 'on-dark'
+  size?: 'xs' | 'sm'
+  uppercase?: boolean
+  class?: string
+}
+
+const { icon, tone = 'primary', size = 'xs', uppercase = true, class: className } = Astro.props
+---
+
+<p class:list={['eyebrow', tone, size, { uppercase }, className]}>
+  {icon && <Icon name={icon} size={size === 'sm' ? 20 : 18} />}
+  <span><slot /></span>
+</p>
+
+<style>
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .xs {
+    font-size: var(--text-2xs);
+  }
+
+  .sm {
+    font-size: var(--text-sm);
+  }
+
+  .primary {
+    color: var(--color-primary);
+  }
+
+  .secondary {
+    color: var(--color-secondary);
+  }
+
+  .accent,
+  .on-dark {
+    color: var(--color-secondary-container);
+  }
+
+  .muted {
+    color: var(--color-outline);
+  }
+</style>

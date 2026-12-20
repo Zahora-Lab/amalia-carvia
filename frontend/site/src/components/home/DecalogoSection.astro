@@ -1,0 +1,186 @@
+---
+import { DECALOGO } from '../../data/home'
+import { t } from '../../i18n'
+import Card from '../ui/Card.astro'
+import Icon from '../ui/Icon.astro'
+---
+
+<Card as="section" id="decalogo" tone="low" class="decalogo" aria-labelledby="decalogo-heading">
+  <header class="head">
+    <h2 id="decalogo-heading" class="title">{t('home.decalogo.title')}</h2>
+  </header>
+
+  <p class="lead">{t('home.decalogo.lead')}</p>
+
+  {/* En escritorio la lista ocupa todo el alto de la columna izquierda. */}
+  <div class="list-frame">
+  <ol class="list scroll-subtle">
+    {
+      DECALOGO.map((item) => (
+        <li>
+          <details class="principle">
+            <summary class="summary">
+              <span class="row">
+                <span class="number">{item.id}</span>
+                <Icon name={item.icon} size={22} class="principle-icon" />
+              </span>
+              <span class="principle-title">{t(`home.decalogo.items.${item.id}.title`)}</span>
+              <span class="description">{t(`home.decalogo.items.${item.id}.description`)}</span>
+            </summary>
+            <p class="detail">{t(`home.decalogo.items.${item.id}.detail`)}</p>
+          </details>
+        </li>
+      ))
+    }
+  </ol>
+  </div>
+
+  <footer class="foot">
+    <span>{t('home.decalogo.count', { count: DECALOGO.length })}</span>
+    <span class="hint">
+      <Icon name="swipe_vertical" size={16} />
+      {t('home.decalogo.hint')}
+    </span>
+  </footer>
+</Card>
+
+<style>
+  .decalogo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .head {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primary);
+  }
+
+  .lead {
+    font-size: var(--text-md);
+    line-height: 1.4;
+    color: var(--color-on-surface-variant);
+  }
+
+  .list-frame {
+    position: relative;
+    flex: 1;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-height: 580px;
+    padding-right: var(--space-1);
+    overflow-y: auto;
+  }
+
+  .principle {
+    padding: var(--space-4);
+    border: 1px solid rgb(208 194 209 / 25%);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-container-lowest);
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--transition);
+  }
+
+  .principle:hover {
+    border-color: rgb(82 16 115 / 40%);
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .principle-icon {
+    color: var(--color-secondary-container);
+  }
+
+  .principle-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-primary);
+  }
+
+  .description,
+  .detail {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--color-on-surface-variant);
+  }
+
+  .detail {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-soft);
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 1024px) {
+    .list-frame {
+      min-height: 320px;
+    }
+
+    .list {
+      position: absolute;
+      inset: 0;
+      max-height: none;
+    }
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-soft);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    color: var(--color-on-surface-variant);
+  }
+
+  .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-primary);
+  }
+</style>
