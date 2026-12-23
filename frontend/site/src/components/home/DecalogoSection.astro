@@ -1,48 +1,56 @@
 ---
+import { getBlock } from '../../cms/content'
 import { DECALOGO } from '../../data/home'
 import { t } from '../../i18n'
 import Card from '../ui/Card.astro'
 import Icon from '../ui/Icon.astro'
+
+const block = await getBlock('home.decalogo')
+const iconOf = (id: string) => DECALOGO.find((item) => item.id === id)?.icon ?? 'diversity_3'
 ---
 
-<Card as="section" id="decalogo" tone="low" class="decalogo" aria-labelledby="decalogo-heading">
-  <header class="head">
-    <h2 id="decalogo-heading" class="title">{t('home.decalogo.title')}</h2>
-  </header>
+{
+  block && (
+    <Card as="section" id="decalogo" tone="low" class="decalogo" aria-labelledby="decalogo-heading">
+      <header class="head">
+        <h2 id="decalogo-heading" class="title">{block.title}</h2>
+      </header>
 
-  <p class="lead">{t('home.decalogo.lead')}</p>
+      <p class="lead">{block.lead}</p>
 
-  {/* En escritorio la lista ocupa todo el alto de la columna izquierda. */}
-  <div class="list-frame">
-  <ol class="list scroll-subtle">
-    {
-      DECALOGO.map((item) => (
-        <li>
-          <details class="principle">
-            <summary class="summary">
-              <span class="row">
-                <span class="number">{item.id}</span>
-                <Icon name={item.icon} size={22} class="principle-icon" />
-              </span>
-              <span class="principle-title">{t(`home.decalogo.items.${item.id}.title`)}</span>
-              <span class="description">{t(`home.decalogo.items.${item.id}.description`)}</span>
-            </summary>
-            <p class="detail">{t(`home.decalogo.items.${item.id}.detail`)}</p>
-          </details>
-        </li>
-      ))
-    }
-  </ol>
-  </div>
+      {/* En escritorio la lista ocupa todo el alto de la columna izquierda. */}
+      <div class="list-frame">
+      <ol class="list scroll-subtle">
+        {
+          block.items.map((item) => (
+            <li>
+              <details class="principle">
+                <summary class="summary">
+                  <span class="row">
+                    <span class="number">{item.id}</span>
+                    <Icon name={iconOf(item.id)} size={22} class="principle-icon" />
+                  </span>
+                  <span class="principle-title">{item.title}</span>
+                  <span class="description">{item.description}</span>
+                </summary>
+                {item.detail && <p class="detail">{item.detail}</p>}
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
 
-  <footer class="foot">
-    <span>{t('home.decalogo.count', { count: DECALOGO.length })}</span>
-    <span class="hint">
-      <Icon name="swipe_vertical" size={16} />
-      {t('home.decalogo.hint')}
-    </span>
-  </footer>
-</Card>
+      <footer class="foot">
+        <span>{t('home.decalogo.count', { count: block.items.length })}</span>
+        <span class="hint">
+          <Icon name="swipe_vertical" size={16} />
+          {t('home.decalogo.hint')}
+        </span>
+      </footer>
+    </Card>
+  )
+}
 
 <style>
   .decalogo {

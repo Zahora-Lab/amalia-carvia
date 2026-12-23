@@ -1,10 +1,11 @@
 /**
- * Agenda de la portada: cambia de mes y muestra el evento del día elegido. Todo el HTML (meses,
+ * Agenda de la portada: cambia de mes y muestra los eventos del día elegido. Todo el HTML (meses,
  * días y eventos) ya está en la página; aquí solo se alterna qué parte se ve.
  *
- * - `[data-agenda-month="MM"]`: panel de un mes (y `[data-agenda-title="MM"]`, su título).
- * - `[data-agenda-goto="MM"]`: botón para ir a otro mes.
- * - `[data-agenda-day="MM-DD"]`: día con actividad; `[data-agenda-event="MM-DD"]`, su detalle.
+ * - `[data-agenda-month="AAAA-MM"]`: panel de un mes (y `[data-agenda-title="AAAA-MM"]`, su título).
+ * - `[data-agenda-goto="AAAA-MM"]`: botón para ir a otro mes.
+ * - `[data-agenda-day="AAAA-MM-DD"]`: día con actividad; `[data-agenda-event="AAAA-MM-DD"]`,
+ *   el detalle de cada evento de ese día.
  */
 function showMonth(root: HTMLElement, month: string) {
   for (const el of root.querySelectorAll<HTMLElement>('[data-agenda-month], [data-agenda-title]')) {
@@ -12,15 +13,15 @@ function showMonth(root: HTMLElement, month: string) {
   }
   const panel = root.querySelector<HTMLElement>(`[data-agenda-month="${month}"]`)
   const firstDay = panel?.querySelector<HTMLElement>('[data-agenda-day]')?.dataset.agendaDay
-  if (firstDay) showEvent(root, firstDay)
+  if (firstDay) showDay(root, firstDay)
 }
 
-function showEvent(root: HTMLElement, id: string) {
+function showDay(root: HTMLElement, date: string) {
   for (const day of root.querySelectorAll<HTMLElement>('[data-agenda-day]')) {
-    day.setAttribute('aria-pressed', String(day.dataset.agendaDay === id))
+    day.setAttribute('aria-pressed', String(day.dataset.agendaDay === date))
   }
   for (const event of root.querySelectorAll<HTMLElement>('[data-agenda-event]')) {
-    event.hidden = event.dataset.agendaEvent !== id
+    event.hidden = event.dataset.agendaEvent !== date
   }
 }
 
@@ -30,6 +31,6 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-agenda]')) {
     const goto = target?.closest<HTMLElement>('[data-agenda-goto]')?.dataset.agendaGoto
     if (goto) return showMonth(root, goto)
     const day = target?.closest<HTMLElement>('[data-agenda-day]')?.dataset.agendaDay
-    if (day) showEvent(root, day)
+    if (day) showDay(root, day)
   })
 }

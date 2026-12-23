@@ -1,38 +1,48 @@
 ---
+import { getBlock } from '../../cms/content'
 import { SOCIAL_NETWORKS } from '../../data/contacto'
-import { t } from '../../i18n'
 import Card from '../ui/Card.astro'
 import SocialIcon from './SocialIcon.astro'
+
+const block = await getBlock('contacto.networks')
+const networks = (block?.items ?? []).flatMap((item) => {
+  const logo = SOCIAL_NETWORKS.find((network) => network.id === item.id)?.id
+  return logo ? [{ ...item, logo }] : []
+})
 ---
 
-<Card as="section" tone="lowest" radius="lg" class="networks">
-  <div class="head">
-    <h3 class="title">{t('contacto.networks.title')}</h3>
-    <span class="tag">{t('contacto.networks.tag')}</span>
-  </div>
-  <p class="text">{t('contacto.networks.text')}</p>
-  <div class="grid">
-    {
-      SOCIAL_NETWORKS.map((network) => (
-        <a
-          href={network.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t(`contacto.networks.items.${network.id}.aria`)}
-          class="network"
-        >
-          <span class="logo">
-            <SocialIcon network={network.id} />
-          </span>
-          <span class="names">
-            <span class="name">{t(`contacto.networks.items.${network.id}.name`)}</span>
-            <span class="handle">{t(`contacto.networks.items.${network.id}.handle`)}</span>
-          </span>
-        </a>
-      ))
-    }
-  </div>
-</Card>
+{
+  block && (
+    <Card as="section" tone="lowest" radius="lg" class="networks">
+      <div class="head">
+        <h3 class="title">{block.title}</h3>
+        <span class="tag">{block.tag}</span>
+      </div>
+      <p class="text">{block.text}</p>
+      <div class="grid">
+        {
+          networks.map((network) => (
+            <a
+              href={network.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${network.name} ${network.handle}`.trim()}
+              class="network"
+            >
+              <span class="logo">
+                <SocialIcon network={network.logo} />
+              </span>
+              <span class="names">
+                <span class="name">{network.name}</span>
+                <span class="handle">{network.handle}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </Card>
+  )
+}
 
 <style>
   .networks {

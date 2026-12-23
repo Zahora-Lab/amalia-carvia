@@ -13,5 +13,11 @@
   "forbidden": "No tienes permiso para ver esta página",
   "unexpectedError": "Algo ha ido mal. Si se repite, contacta con soporte indicando este código: {{requestId}}",
   "genericError": "Algo ha ido mal. Vuelve a intentarlo.",
-  "home": "Inicio"
+  "home": "Inicio",
+  "carousel": {
+    "prev": "Diapositiva anterior",
+    "next": "Siguiente diapositiva",
+    "goTo": "Ver fotografía {{n}} de {{total}}",
+    "aria": "Galería"
+  }
 }

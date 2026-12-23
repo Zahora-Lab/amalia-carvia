@@ -49,6 +49,14 @@ class Settings(BaseSettings):
     supabase_anon_key: SecretStr
     supabase_service_role_key: SecretStr
 
+    # --- Autenticación (JWT de Supabase)
+    supabase_jwt_secret: SecretStr | None = None
+    jwt_audience: str = "authenticated"
+
+    # --- CMS
+    # Deploy hook que regenera la web al guardar (vacío: no se regenera sola).
+    site_deploy_hook_url: SecretStr | None = None
+
     @model_validator(mode="before")
     @classmethod
     def _empty_strings_as_none(cls, data: object) -> object:
@@ -84,6 +92,14 @@ class Settings(BaseSettings):
     @property
     def supabase_base_url(self) -> str:
         return str(self.supabase_url).rstrip("/")
+
+    @property
+    def jwt_issuer(self) -> str:
+        return f"{self.supabase_base_url}/auth/v1"
+
+    @property
+    def jwks_url(self) -> str:
+        return f"{self.jwt_issuer}/.well-known/jwks.json"
 
 
 @lru_cache

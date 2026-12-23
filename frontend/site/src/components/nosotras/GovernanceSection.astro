@@ -1,73 +1,82 @@
 ---
-import { CAROUSEL_SLIDES, COMMISSIONS } from '../../data/nosotras'
+import { getBlock } from '../../cms/content'
+import { COMMISSIONS } from '../../data/nosotras'
 import { t } from '../../i18n'
 import Carousel from '../ui/Carousel.astro'
 import Icon from '../ui/Icon.astro'
 import InfoCard from '../ui/InfoCard.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
 
-const slides = CAROUSEL_SLIDES.map((slide) => ({
-  src: slide.src,
-  alt: t(`nosotras.governance.carousel.slides.${slide.id}.alt`),
-  title: t(`nosotras.governance.carousel.slides.${slide.id}.title`),
-  subtitle: t(`nosotras.governance.carousel.slides.${slide.id}.subtitle`),
-}))
+const intro = await getBlock('nosotras.governance')
+const gallery = await getBlock('nosotras.gallery')
+const commissions = await getBlock('nosotras.commissions')
+const lookOf = (id: string) => COMMISSIONS.find((item) => item.id === id)
 ---
 
-<section id="comisiones" class="governance">
-  <div class="container grid">
-    <div class="column">
-      <SectionHeader
-        kicker={t('nosotras.governance.kicker')}
-        kickerTone="muted"
-        title={t('nosotras.governance.title')}
-        lead={t('nosotras.governance.lead')}
-      />
-      <Carousel
-        slides={slides}
-        ariaLabel={t('nosotras.governance.carousel.aria')}
-        prevLabel={t('nosotras.governance.carousel.prev')}
-        nextLabel={t('nosotras.governance.carousel.next')}
-        dotLabel={(n) => t('nosotras.governance.carousel.goTo', { n, total: slides.length })}
-      />
-      <aside class="rotation">
-        <Icon name="info" size={26} class="rotation-icon" />
-        <div>
-          <p class="rotation-title">{t('nosotras.governance.rotationTitle')}</p>
-          <p class="rotation-text">{t('nosotras.governance.rotationText')}</p>
-        </div>
-      </aside>
-    </div>
+{
+  (intro || gallery || commissions) && (
+    <section id="comisiones" class="governance">
+      <div class="container grid">
+        {(intro || gallery) && (
+          <div class="column">
+            {intro && (
+              <SectionHeader
+                kicker={intro.kicker}
+                kickerTone="muted"
+                title={intro.title}
+                lead={intro.lead}
+              />
+            )}
+            {gallery && (
+              <Carousel slides={gallery.media} ariaLabel={t('nosotras.governance.carousel.aria')} />
+            )}
+            {intro?.rotationTitle && (
+              <aside class="rotation">
+                <Icon name="info" size={26} class="rotation-icon" />
+                <div>
+                  <p class="rotation-title">{intro.rotationTitle}</p>
+                  <p class="rotation-text">{intro.rotationText}</p>
+                </div>
+              </aside>
+            )}
+          </div>
+        )}
 
-    <div class="column">
-      <div class="commissions-head">
-        <h3 class="commissions-title">{t('nosotras.governance.commissionsTitle')}</h3>
-        <span class="commissions-count">
-          {t('nosotras.governance.commissionsCount', { count: COMMISSIONS.length })}
-        </span>
-      </div>
-      <div class="commissions">
-        {
-          COMMISSIONS.map((commission) => (
-            <InfoCard
-              icon={commission.icon}
-              tone="surface"
-              titleLevel="h4"
-              meta={t(`nosotras.governance.commissions.${commission.id}.number`)}
-              title={t(`nosotras.governance.commissions.${commission.id}.title`)}
-            >
-              {t(`nosotras.governance.commissions.${commission.id}.description`)}
-              <span slot="footer" class="schedule">
-                <Icon name={commission.scheduleIcon} size={16} />
-                {t(`nosotras.governance.commissions.${commission.id}.schedule`)}
+        {commissions && (
+          <div class="column">
+            <div class="commissions-head">
+              <h3 class="commissions-title">{commissions.title}</h3>
+              <span class="commissions-count">
+                {t('nosotras.governance.commissionsCount', { count: commissions.items.length })}
               </span>
-            </InfoCard>
-          ))
-        }
+            </div>
+            <div class="commissions">
+              {commissions.items.map((commission, index) => (
+                <InfoCard
+                  icon={lookOf(commission.id)?.icon ?? 'diversity_3'}
+                  tone="surface"
+                  titleLevel="h4"
+                  meta={t('nosotras.governance.commissionNumber', {
+                    number: String(index + 1).padStart(2, '0'),
+                  })}
+                  title={commission.title}
+                >
+                  {commission.description}
+                  {commission.schedule && (
+                    <span slot="footer" class="schedule">
+                      <Icon name={lookOf(commission.id)?.scheduleIcon ?? 'schedule'} size={16} />
+                      {commission.schedule}
+                    </span>
+                  )}
+                </InfoCard>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  )
+}
 
 <style>
   .governance {

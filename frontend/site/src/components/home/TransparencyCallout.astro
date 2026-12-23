@@ -1,21 +1,28 @@
 ---
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import { pageHref } from '../../lib/links'
 import Button from '../ui/Button.astro'
 import Card from '../ui/Card.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
+
+const block = await getBlock('home.transparency')
 ---
 
-<Card as="section" tone="low" padding="lg" class="callout" aria-labelledby="transparency-heading">
-  <div class="text">
-    <Eyebrow tone="secondary">{t('home.transparency.kicker')}</Eyebrow>
-    <h3 id="transparency-heading" class="title">{t('home.transparency.title')}</h3>
-    <p class="body">{t('home.transparency.text')}</p>
-  </div>
-  <Button variant="outline" icon="description" href={pageHref('nosotras', 'transparencia')}>
-    {t('home.transparency.cta')}
-  </Button>
-</Card>
+{
+  block && (
+    <Card as="section" tone="low" padding="lg" class="callout" aria-labelledby="transparency-heading">
+      <div class="text">
+        <Eyebrow tone="secondary">{block.kicker}</Eyebrow>
+        <h3 id="transparency-heading" class="title">{block.title}</h3>
+        <p class="body">{block.text}</p>
+      </div>
+      <Button variant="outline" icon="description" href={pageHref('nosotras', 'transparencia')}>
+        {t('home.transparency.cta')}
+      </Button>
+    </Card>
+  )
+}
 
 <style>
   .callout {

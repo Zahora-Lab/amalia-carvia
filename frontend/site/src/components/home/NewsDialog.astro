@@ -1,18 +1,17 @@
 ---
-import { NEWS, type NewsId } from '../../data/home'
+import type { BlockItem } from '../../cms/catalog'
 import { t } from '../../i18n'
 import Button from '../ui/Button.astro'
+import Carousel from '../ui/Carousel.astro'
 import Dialog from '../ui/Dialog.astro'
-import Media from '../ui/Media.astro'
 
 interface Props {
-  id: NewsId
+  item: BlockItem<'home.news'>
 }
 
-const { id } = Astro.props
-const key = `home.news.items.${id}` as const
-const dialogId = `noticia-${id}`
-const media = NEWS.find((news) => news.id === id)?.media
+const { item } = Astro.props
+const dialogId = `noticia-${item.id}`
+const details = [item.date, item.readTime].filter(Boolean)
 ---
 
 <Dialog
@@ -23,30 +22,22 @@ const media = NEWS.find((news) => news.id === id)?.media
   labelledBy={`${dialogId}-heading`}
 >
   <p slot="header" class="meta">
-    <span class="category">{t(`${key}.category`)}</span>
-    <span aria-hidden="true">·</span>
-    <span>{t(`${key}.date`)}</span>
-    <span aria-hidden="true">·</span>
-    <span>{t(`${key}.readTime`)}</span>
+    {item.category && <span class="category">{item.category}</span>}
+    {details.map((detail) => <span class="detail">{detail}</span>)}
   </p>
   {
-    media && (
+    item.media.length > 0 && (
       <div class="media">
-        <Media
-          type={media.type}
-          src={media.src}
-          poster={media.poster}
-          alt={t(`home.news.media.${media.alt}`)}
-        />
+        <Carousel variant="fill" slides={item.media} />
       </div>
     )
   }
 
   <article class="article">
-    <h2 id={`${dialogId}-heading`} class="title">{t(`${key}.title`)}</h2>
-    <p class="author">{t('home.news.author', { author: t(`${key}.author`) })}</p>
+    <h2 id={`${dialogId}-heading`} class="title">{item.title}</h2>
+    {item.author && <p class="author">{t('home.news.author', { author: item.author })}</p>}
     <div class="paragraphs">
-      {t(`${key}.paragraphs`, { returnObjects: true }).map((text) => <p>{text}</p>)}
+      {item.paragraphs.map((text) => <p>{text}</p>)}
     </div>
   </article>
 
@@ -70,6 +61,11 @@ const media = NEWS.find((news) => news.id === id)?.media
   .category {
     font-weight: 700;
     color: var(--color-primary);
+  }
+
+  .detail:not(:first-child)::before {
+    content: "·";
+    margin-inline-end: var(--space-2);
   }
 
   .media {

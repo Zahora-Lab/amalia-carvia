@@ -1,25 +1,37 @@
 ---
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import ContactFormIsland from '../../islands/ContactFormIsland'
 import Card from '../ui/Card.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Icon from '../ui/Icon.astro'
+
+const block = await getBlock('contacto.form')
 ---
 
-<Card as="section" tone="lowest" radius="lg" padding="lg" class="form-card" aria-labelledby="formulario-contacto">
-  <header class="head">
-    <div class="top">
-      <Eyebrow>{t('contacto.form.kicker')}</Eyebrow>
-      <span class="secure">
-        <Icon name="lock" size={14} class="lock" />
-        {t('contacto.form.secure')}
-      </span>
-    </div>
-    <h2 id="formulario-contacto" class="title">{t('contacto.form.title')}</h2>
-    <p class="text">{t('contacto.form.text')}</p>
-  </header>
-  <ContactFormIsland client:only="react" />
-</Card>
+{
+  block && (
+    <Card as="section" tone="lowest" radius="lg" padding="lg" class="form-card" aria-labelledby="formulario-contacto">
+      <header class="head">
+        <div class="top">
+          <Eyebrow>{block.kicker}</Eyebrow>
+          <span class="secure">
+            <Icon name="lock" size={14} class="lock" />
+            {t('contacto.form.secure')}
+          </span>
+        </div>
+        <h2 id="formulario-contacto" class="title">{block.title}</h2>
+        <p class="text">{block.text}</p>
+      </header>
+      <ContactFormIsland
+        client:only="react"
+        reasons={block.items.map(({ id, label }) => ({ value: id, label }))}
+        successTitle={block.successTitle}
+        successText={block.successText}
+      />
+    </Card>
+  )
+}
 
 <style>
   .form-card {
