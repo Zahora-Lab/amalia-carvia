@@ -10,6 +10,7 @@ Los módulos del boilerplate que usa este proyecto están en `boilerplate.json`.
 - `frontend/site` — web Astro (páginas estáticas con SEO): componentes `.astro` puros y formularios como islas (ADR 0010).
 - `frontend/site/src/islands` — islas React con Ant Design (solo formularios y zonas interactivas), montadas con `IslandRoot`.
 - `frontend/shared` — código común de los frontends (`@repo/shared` y un punto de entrada por módulo).
+- `frontend/site/src/cms` y `/admin/` — gestión de contenidos: cada página se divide en bloques definidos en `backend/app/modules/cms/blocks.json` (ADR 0011).
 - `backend` — API FastAPI (Python 3.12, uv).
 - `supabase` — Postgres, Auth y Storage: migraciones, seed y tests de RLS (pgTAP).
 
@@ -30,6 +31,7 @@ Los módulos del boilerplate que usa este proyecto están en `boilerplate.json`.
 | Aplicar migraciones desde cero | `npm run db:reset` |
 | Tests de RLS | `npm run db:test` |
 | Regenerar tipos de la BD | `npm run db:types` |
+| Nombrar superadmin del CMS | `npm run cms:superadmin -- <correo>` |
 
 ## Reglas que no se rompen
 

@@ -21,9 +21,6 @@
     "hint": "Haz clic en cada ficha para leer",
     "archive": "Archivo de Crónicas Amalia Carvia",
     "author": "Por {{author}}",
-    "media": {
-      "actoEnLaPlaza": "Compañeras en el escenario de un acto en la plaza mientras una de ellas lee el manifiesto ante el público"
-    },
     "items": {
       "cronica-8m": {
         "category": "Asamblea & Calle",
@@ -162,7 +159,6 @@
     "events": {
       "10-10": {
         "tag": "Acogida Abierta",
-        "time": "18:00 h – 20:00 h",
         "title": "Asamblea de Bienvenida y Acogida de Otoño",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Encuentro abierto para nuevas compañeras interesadas en conocer las comisiones de trabajo, el funcionamiento horizontal y la Biblioteca Popular Violeta.",
@@ -170,7 +166,6 @@
       },
       "10-24": {
         "tag": "Memoria Histórica",
-        "time": "18:30 h – 20:30 h",
         "title": "Presentación del Archivo Epistolar de Amalia Carvia",
         "location": "Centro Social y retransmisión Jitsi",
         "description": "Recorrido documental por los manuscritos de 1897–1918 sobre el sufragismo gaditano y las escuelas laicas de Andalucía.",
@@ -178,7 +173,6 @@
       },
       "11-07": {
         "tag": "Círculo de Cuidados",
-        "time": "18:00 h – 20:00 h",
         "title": "Círculo de Escucha y Apoyo Mutuo",
         "location": "Sede Social Amalia Carvia (Sala Íntima)",
         "description": "Espacio confidencial y acompañado entre mujeres para compartir vivencias cotidianas, sostener procesos vitales y tejer red barrial.",
@@ -186,7 +180,6 @@
       },
       "11-14": {
         "tag": "Próximo Evento Destacado",
-        "time": "18:30 h – 20:45 h",
         "title": "Taller de Autodefensa Jurídica Laboral",
         "location": "Sede Social Amalia Carvia (Sala Polivalente), y retransmisión segura online",
         "description": "Sesión práctica guiada por abogadas laboralistas para la revisión de nóminas, falsos autónomos, licencias de conciliación y herramientas colectivas ante despidos injustificados. Abierto y gratuito.",
@@ -194,7 +187,6 @@
       },
       "11-21": {
         "tag": "Acción Política",
-        "time": "19:00 h – 21:00 h",
         "title": "Taller de Cartelería y Preparación del 25N",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Jornada creativa y organizativa para elaborar pancartas, octavillas y coordinar los bloques de la movilización contra las violencias machistas.",
@@ -202,7 +194,6 @@
       },
       "11-25": {
         "tag": "Movilización 25N",
-        "time": "18:00 h – 20:30 h",
         "title": "Manifestación Unitaria 25N y Lectura de Manifiesto",
         "location": "Plaza de San Juan de Dios, Cádiz",
         "description": "Concentración y marcha ciudadana por la erradicación de todas las violencias machistas, con lectura colectiva del manifiesto vecinal.",
@@ -210,7 +201,6 @@
       },
       "12-05": {
         "tag": "Cultura Crítica",
-        "time": "18:30 h – 20:30 h",
         "title": "Club de Lectura: Escritos de Amalia Carvia y María Cambrils",
         "location": "Biblioteca Popular Violeta y online",
         "description": "Debate abierto sobre el feminismo librepensador de principios del siglo XX y su vigencia frente a los retos actuales.",
@@ -218,13 +208,14 @@
       },
       "12-19": {
         "tag": "Asamblea General",
-        "time": "18:00 h – 20:30 h",
         "title": "Asamblea General de Cierre de Año y Merienda Sorora",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Balance económico transparente, renovación rotativa de comisiones y celebración comunitaria de cierre de curso.",
         "note": "Abierta a socias y simpatizantes · Ludoteca activa"
       }
-    }
+    },
+    "time": "{{start}} h – {{end}} h",
+    "timeStart": "{{start}} h"
   },
   "transparency": {
     "kicker": "Compromiso Ético",

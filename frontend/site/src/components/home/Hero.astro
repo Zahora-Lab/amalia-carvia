@@ -1,50 +1,76 @@
 ---
-import { HERO_IMAGE } from '../../data/home'
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import Button from '../ui/Button.astro'
-import SafeImage from '../ui/SafeImage.astro'
+import Carousel from '../ui/Carousel.astro'
+
+const hero = await getBlock('home.hero')
+const photo = await getBlock('home.photo')
+const decalogo = await getBlock('home.decalogo')
+// Con vídeo no se pone el texto encima: taparía sus controles.
+const captioned = photo?.media.every((item) => item.type === 'image')
 ---
 
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="glow glow-primary" aria-hidden="true"></div>
-  <div class="glow glow-secondary" aria-hidden="true"></div>
+{
+  (hero || photo) && (
+    <section class:list={['hero', { single: !hero || !photo }]} aria-labelledby={hero ? 'hero-heading' : undefined}>
+      <div class="glow glow-primary" aria-hidden="true" />
+      <div class="glow glow-secondary" aria-hidden="true" />
 
-  <div class="copy">
-    <p class="eyebrow">
-      {t('home.hero.eyebrow')}
-      <span class="dot" aria-hidden="true">·</span>
-      <span class="eyebrow-secondary">{t('home.hero.eyebrowSecondary')}</span>
-    </p>
-    <h1 id="hero-heading" class="title">{t('home.hero.title')}</h1>
-    <p class="lead">{t('home.hero.lead')}</p>
-    <div class="actions">
-      <Button size="lg" icon="group_add" blockMobile data-open-join>
-        {t('home.hero.join')}
-      </Button>
-      <Button size="lg" variant="tonal" icon="menu_book" href="#decalogo" blockMobile>
-        {t('home.hero.readDecalogo')}
-      </Button>
-    </div>
-  </div>
-
-  <div class="visual">
-    <div class="frame">
-      <div class="photo">
-        <SafeImage
-          src={HERO_IMAGE}
-          alt={t('home.hero.photoAlt')}
-          fallbackTitle={t('home.hero.photoFallback')}
-          loading="eager"
-        />
-        <div class="photo-shade" aria-hidden="true"></div>
-        <div class="photo-caption">
-          <h2 class="photo-title">{t('home.hero.photoTitle')}</h2>
-          <p class="photo-text">{t('home.hero.photoText')}</p>
+      {hero && (
+        <div class="copy">
+          <p class="eyebrow">
+            {hero.eyebrow}
+            {hero.eyebrow && hero.eyebrowSecondary && (
+              <span class="dot" aria-hidden="true">
+                ·
+              </span>
+            )}
+            <span class="eyebrow-secondary">{hero.eyebrowSecondary}</span>
+          </p>
+          <h1 id="hero-heading" class="title">
+            {hero.title}
+          </h1>
+          <p class="lead">{hero.lead}</p>
+          <div class="actions">
+            <Button size="lg" icon="group_add" blockMobile data-open-join>
+              {t('home.hero.join')}
+            </Button>
+            {decalogo && (
+              <Button size="lg" variant="tonal" icon="menu_book" href="#decalogo" blockMobile>
+                {t('home.hero.readDecalogo')}
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      )}
+
+      {photo && (
+        <div class="visual">
+          <div class="frame">
+            <div class="photo">
+              <Carousel
+                variant="fill"
+                slides={photo.media}
+                fallbackTitle={t('home.hero.photoFallback')}
+                loading="eager"
+              />
+              {captioned && (photo.photoTitle || photo.photoText) && (
+                <>
+                  <div class="photo-shade" aria-hidden="true" />
+                  <div class="photo-caption">
+                    <h2 class="photo-title">{photo.photoTitle}</h2>
+                    <p class="photo-text">{photo.photoText}</p>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
 
 <style>
   .hero {
@@ -149,6 +175,7 @@ import SafeImage from '../ui/SafeImage.astro'
   }
 
   .photo-shade {
+    pointer-events: none;
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -220,6 +247,10 @@ import SafeImage from '../ui/SafeImage.astro'
     .hero {
       grid-template-columns: 7fr 5fr;
       gap: 56px;
+    }
+
+    .single {
+      grid-template-columns: 1fr;
     }
 
     .title {

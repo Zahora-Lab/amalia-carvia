@@ -5,7 +5,7 @@
   "hero": {
     "eyebrow": "130 Años de Sufragismo y Memoria Libre",
     "title": "Un refugio de lucha, memoria y transformación colectiva.",
-    "lead": "La <strong>Asociación Feminista Amalia Carvia</strong> articula pensamiento crítico, memoria histórica andaluza y solidaridad comunitaria desde la ciudad de Cádiz. Herederas de las primeras sufragistas, tejemos red para defender la soberanía de los cuerpos y los derechos conquistados.",
+    "lead": "La **Asociación Feminista Amalia Carvia** articula pensamiento crítico, memoria histórica andaluza y solidaridad comunitaria desde la ciudad de Cádiz. Herederas de las primeras sufragistas, tejemos red para defender la soberanía de los cuerpos y los derechos conquistados.",
     "bioName": "Amalia Carvia Bernal (1861 – 1941)",
     "bioTag": "Pionera Sufragista",
     "bioText": "Amalia Carvia Bernal fue maestra, periodista librepensadora y una de las sufragistas más valientes de la Península. Fundó la primera liga feminista de Cádiz y dirigió publicaciones obreras y masónicas en Valencia. Su convicción inquebrantable en la educación laica y el voto femenino inspira cada asamblea de nuestra organización.",
@@ -56,9 +56,6 @@
     "lead": "Rechazamos las jerarquías verticales. La Asamblea General soberana es el órgano máximo de decisión. Las decisiones de fondo se toman por consenso integrador o mayoría cualificada.",
     "carousel": {
       "aria": "Fotografías de la asamblea",
-      "prev": "Diapositiva anterior",
-      "next": "Siguiente diapositiva",
-      "goTo": "Ver fotografía {{n}} de {{total}}",
       "slides": {
         "asamblea": {
           "alt": "Asamblea abierta en el centro social de Cádiz con activistas debatiendo",
@@ -88,30 +85,27 @@
     "commissionsCount": "{{count}} Equipos de Trabajo",
     "commissions": {
       "01": {
-        "number": "Comisión 01",
         "title": "Acción Política y Movilización",
         "description": "Coordinación del 8M, 25N y concentraciones de urgencia frente a agresiones machistas. Redacción de manifiestos y enlace con redes feministas estatales y andaluzas.",
         "schedule": "Reuniones quincenales • Miércoles"
       },
       "02": {
-        "number": "Comisión 02",
         "title": "Formación, Archivo y Biblioteca",
         "description": "Gestión de la Biblioteca Popular Violeta, digitalización de epistolarios de sufragistas andaluzas y organización del Club de Lectura Crítica mensual.",
         "schedule": "Talleres abiertos • Sábados"
       },
       "03": {
-        "number": "Comisión 03",
         "title": "Acompañamiento Jurídico y Asesoría",
         "description": "Asesoramiento legal de primer impacto sobre vulneraciones laborales, violencia vicaria y trámites civiles. Cooperación con abogadas feministas voluntarias.",
         "schedule": "Canal encriptado y cita confidencial"
       },
       "04": {
-        "number": "Comisión 04",
         "title": "Cuidados, Salud y Conciliación",
         "description": "Sostén del espacio de crianza comunitaria en cada asamblea, talleres de salud sexual y reproductiva no estigmatizante, y gestión de la Caja de Resistencia.",
         "schedule": "Círculos de escucha activa"
       }
-    }
+    },
+    "commissionNumber": "Comisión {{number}}"
   },
   "documents": {
     "kicker": "Archivo & Transparencia",
@@ -126,7 +120,6 @@
     "fileSection": "--- Sección {{n}}: {{heading}} ---",
     "items": {
       "estatutos": {
-        "sizeTag": "PDF · 1.4 MB",
         "title": "Estatutos de la Asociación",
         "description": "Marco legal fundacional, derechos de las socias, régimen asambleario y fines estatutarios formalizados en el Registro de Asociaciones de Andalucía.",
         "footerMeta": "Versión consolidada • Rev. 2024",
@@ -146,7 +139,6 @@
         ]
       },
       "actas": {
-        "sizeTag": "PDF · 3.8 MB",
         "title": "Actas de Asambleas Generales",
         "description": "Compendio de resoluciones, acuerdos comunitarios y votaciones ordinarias y extraordinarias del último período anual.",
         "footerMeta": "Compendio Anual • 12 Sesiones",
@@ -162,7 +154,6 @@
         ]
       },
       "decalogo": {
-        "sizeTag": "PDF · 620 KB",
         "title": "Decálogo Ético de Convivencia",
         "description": "Protocolo para la resolución no punitiva de conflictos internos, gestión del disenso, cuidados mutuos y salvaguarda de espacios seguros.",
         "footerMeta": "Código de Espacio Seguro • Aprobado",
@@ -178,7 +169,6 @@
         ]
       },
       "memoria-economica": {
-        "sizeTag": "PDF · 890 KB",
         "title": "Memoria Económica Anual",
         "description": "Detalle íntegro de cuotas percibidas, gastos de alquiler de sede, adquisición bibliográfica y fondo de caja de resistencia comunitaria.",
         "footerMeta": "Auditoría Comunitaria • Ejercicio 2023",
@@ -193,7 +183,8 @@
           }
         ]
       }
-    }
+    },
+    "fileTag": "{{type}} · {{size}}"
   },
   "assembly": {
     "kicker": "Convocatoria Asamblearia Ordinaria",

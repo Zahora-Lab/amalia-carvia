@@ -19,4 +19,7 @@ export const queryClient = new QueryClient({
 })
 
 /** Claves de caché centralizadas: invalida siempre por estas claves, nunca con strings sueltos. */
-export const queryKeys = {}
+export const queryKeys = {
+  cmsBlocks: ['cms', 'blocks'],
+  cmsAdmins: ['cms', 'admins'],
+} as const

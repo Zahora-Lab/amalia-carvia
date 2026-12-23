@@ -1,11 +1,11 @@
-import { ContactForm } from '../components/contacto/ContactForm'
+import { ContactForm, type ContactFormProps } from '../components/contacto/ContactForm'
 import { IslandRoot } from './IslandRoot'
 
 /** Isla del formulario de contacto (página Contacto). */
-export default function ContactFormIsland() {
+export default function ContactFormIsland(props: ContactFormProps) {
   return (
     <IslandRoot>
-      <ContactForm />
+      <ContactForm {...props} />
     </IslandRoot>
   )
 }
