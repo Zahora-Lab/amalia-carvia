@@ -122,7 +122,6 @@
       "estatutos": {
         "title": "Estatutos de la Asociación",
         "description": "Marco legal fundacional, derechos de las socias, régimen asambleario y fines estatutarios formalizados en el Registro de Asociaciones de Andalucía.",
-        "footerMeta": "Versión consolidada • Rev. 2024",
         "sections": [
           {
             "heading": "Artículo 1. Denominación y Naturaleza",
@@ -136,12 +135,12 @@
             "heading": "Artículo 12. Democracia Asamblearia",
             "body": "La Asamblea General es el órgano soberano de decisión. Todos los cargos de representación y tesorería tienen carácter rotativo semestral y no son retribuidos."
           }
-        ]
+        ],
+        "reference": "Versión consolidada • Rev. 2024"
       },
       "actas": {
         "title": "Actas de Asambleas Generales",
         "description": "Compendio de resoluciones, acuerdos comunitarios y votaciones ordinarias y extraordinarias del último período anual.",
-        "footerMeta": "Compendio Anual • 12 Sesiones",
         "sections": [
           {
             "heading": "Acta 09/2024 — Balance de Despliegue Vecinal",
@@ -151,12 +150,12 @@
             "heading": "Acta 10/2024 — Biblioteca Popular Violeta",
             "body": "Incorporación de 140 nuevos volúmenes de ensayo feminista y digitalización íntegra del epistolario gaditano de 1897."
           }
-        ]
+        ],
+        "reference": "Compendio Anual • 12 Sesiones"
       },
       "decalogo": {
         "title": "Decálogo Ético de Convivencia",
         "description": "Protocolo para la resolución no punitiva de conflictos internos, gestión del disenso, cuidados mutuos y salvaguarda de espacios seguros.",
-        "footerMeta": "Código de Espacio Seguro • Aprobado",
         "sections": [
           {
             "heading": "Principio de Confidencialidad y Escucha",
@@ -166,12 +165,12 @@
             "heading": "Gestión Constructiva del Disenso",
             "body": "Priorizamos la mediación comunitaria, la reparación afectiva y la palabra horizontal frente a dinámicas excluyentes o punitivas."
           }
-        ]
+        ],
+        "reference": "Código de Espacio Seguro • Aprobado"
       },
       "memoria-economica": {
         "title": "Memoria Económica Anual",
         "description": "Detalle íntegro de cuotas percibidas, gastos de alquiler de sede, adquisición bibliográfica y fondo de caja de resistencia comunitaria.",
-        "footerMeta": "Auditoría Comunitaria • Ejercicio 2023",
         "sections": [
           {
             "heading": "Desglose de Ingresos (100% Autogestión)",
@@ -181,10 +180,12 @@
             "heading": "Destino de los Recursos",
             "body": "Alquiler y suministros de la sede social y ludoteca: 52% · Caja de resistencia para emergencias de compañeras: 28% · Fondo bibliográfico y talleres abiertos: 20%."
           }
-        ]
+        ],
+        "reference": "Auditoría Comunitaria • Ejercicio 2023"
       }
     },
-    "fileTag": "{{type}} · {{size}}"
+    "fileTag": "{{type}} · {{size}}",
+    "empty": "Todavía no hay documentos publicados."
   },
   "assembly": {
     "kicker": "Convocatoria Asamblearia Ordinaria",

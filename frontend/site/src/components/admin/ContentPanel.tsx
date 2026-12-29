@@ -1,5 +1,5 @@
-import { App, Form, Spin } from 'antd'
-import { useEffect, useState } from 'react'
+import { Form, Spin } from 'antd'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocks } from '../../cms/api'
 import { BLOCK_IDS, type BlockId, type BlockSpec, CATALOG } from '../../cms/catalog'
@@ -9,6 +9,7 @@ import { ActionButton } from '../ui/form/ActionButton'
 import { SelectField } from '../ui/form/SelectField'
 import styles from './Admin.module.css'
 import { BlockEditor } from './BlockEditor'
+import { useConfirmLeave } from './useConfirmLeave'
 
 const PAGES = ['inicio', 'nosotras', 'contacto'] as const
 type Page = BlockSpec['page']
@@ -30,15 +31,8 @@ export function ContentPanel({ dirty, onDirtyChange }: ContentPanelProps) {
   const { t } = useTranslation()
   const confirmLeave = useConfirmLeave(dirty)
   const [picker] = Form.useForm<PickerValues>()
-  const [selected, setSelected] = useState<PickerValues>({ page: 'inicio', block: 'home.news' })
+  const [selected, setSelected] = useState<PickerValues>({ page: 'inicio', block: 'home.hero' })
   const { data, isError, isFetching, refetch } = useBlocks()
-
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
 
   const reload = () => {
     onDirtyChange(false)
@@ -100,18 +94,4 @@ export function ContentPanel({ dirty, onDirtyChange }: ContentPanelProps) {
       )}
     </>
   )
-}
-
-/** Pregunta antes de perder cambios. Devuelve `true` si se puede seguir. */
-export function useConfirmLeave(dirty: boolean) {
-  const { t } = useTranslation()
-  const { modal } = App.useApp()
-  return async (): Promise<boolean> =>
-    !dirty ||
-    (await modal.confirm({
-      title: t('cms.editor.leaveTitle'),
-      content: t('cms.editor.leaveText'),
-      okText: t('cms.editor.leave'),
-      cancelText: t('cms.editor.stay'),
-    }))
 }

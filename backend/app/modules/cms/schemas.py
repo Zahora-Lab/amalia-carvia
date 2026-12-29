@@ -31,6 +31,8 @@ class Publication(StrEnum):
     # Sin deploy hook (local): se guarda, pero nadie regenera la web.
     DISABLED = "disabled"
     FAILED = "failed"
+    # El cambio no se ve en la web (algo oculto o interno): no hace falta regenerarla.
+    UNNEEDED = "unneeded"
 
 
 class SaveResult(BaseModel):

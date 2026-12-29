@@ -1,6 +1,6 @@
-import type { BlockItem } from '../cms/catalog'
+import type { CollectionItem } from '../cms/collections'
 
-export type AgendaEvent = BlockItem<'home.agenda'>
+export type AgendaEvent = CollectionItem<'agenda'>
 
 export interface AgendaMonth {
   /** `AAAA-MM`. */
@@ -12,7 +12,7 @@ export interface AgendaMonth {
 /** Eventos por fecha y hora, meses con actividad y día que se ve al abrir la página. */
 export function agendaView(items: readonly AgendaEvent[], today: string) {
   const events = items.toSorted((a, b) =>
-    `${a.day} ${a.startTime}`.localeCompare(`${b.day} ${b.startTime}`),
+    `${a.day} ${a.start_time}`.localeCompare(`${b.day} ${b.start_time}`),
   )
   const months: AgendaMonth[] = [...new Set(events.map((event) => event.day.slice(0, 7)))].map(
     (key) => ({ key, year: Number(key.slice(0, 4)), month: Number(key.slice(5)) }),

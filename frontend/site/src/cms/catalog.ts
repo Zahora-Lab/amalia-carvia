@@ -15,7 +15,9 @@ export interface MediaItem {
 }
 
 export interface Attachment {
-  url: string
+  /** `cms` es público; `cms-private`, solo para admins (documentos internos). */
+  bucket: 'cms' | 'cms-private'
+  path: string
   name: string
   /** Tamaño en bytes. */
   size: number
@@ -35,7 +37,7 @@ interface SpecialFields {
   featured: boolean
 }
 
-type Values<Fields> = {
+export type Values<Fields> = {
   [K in keyof Fields]: K extends keyof SpecialFields ? SpecialFields[K] : string
 }
 
@@ -64,20 +66,22 @@ export type FieldType =
   | 'phone'
   | 'email'
   | 'url'
+  | 'select'
 
 export interface FieldSpec {
   type: FieldType
   required?: boolean
   max?: number
+  /** Valores de un `select`. */
+  options?: string[]
 }
 
 export interface BlockSpec {
   page: 'inicio' | 'nosotras' | 'contacto'
-  type: 'text' | 'media' | 'calendar' | 'form' | 'files'
+  type: 'text' | 'media' | 'form'
   fields: Record<string, FieldSpec>
   items?: {
     canAdd: boolean
-    newFirst: boolean
     max: number
     ids?: string[]
     fields: Record<string, FieldSpec>
@@ -94,6 +98,8 @@ const EMPTY: Partial<Record<FieldType, () => unknown>> = {
   sections: () => [],
   file: () => null,
   toggle: () => false,
+  // Sin elegir: Ant Design solo muestra el hueco con `undefined`.
+  select: () => undefined,
 }
 
 export function emptyValues(fields: Record<string, FieldSpec>): Record<string, unknown> {

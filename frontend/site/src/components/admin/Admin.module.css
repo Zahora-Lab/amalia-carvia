@@ -84,10 +84,15 @@
 
 .blockHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
+}
+
+.blockHead > :first-child {
+  flex: 1 1 240px;
 }
 
 .stack {
@@ -157,7 +162,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Siempre a la vista: los bloques con muchas noticias o eventos son largos. */
+/* Siempre a la vista: los formularios son largos. */
 .saveBar {
   position: sticky;
   z-index: 2;
@@ -184,14 +189,16 @@
   margin-block: var(--space-5);
 }
 
-.admins {
+.admins,
+.rows {
   display: flex;
   flex-direction: column;
   padding: 0;
   list-style: none;
 }
 
-.admins > li {
+.admins > li,
+.rows > li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -199,6 +206,11 @@
   gap: var(--space-2);
   padding-block: var(--space-3);
   border-top: 1px solid var(--color-outline-variant);
+}
+
+.filter {
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
 }
 
 @media (min-width: 640px) {

@@ -1,5 +1,6 @@
 ---
-import { getBlock } from '../../cms/content'
+import { getBlock, getCollection } from '../../cms/content'
+import { optionLabel } from '../../cms/labels'
 import { t } from '../../i18n'
 import { type AgendaEvent, agendaView } from '../../lib/agenda'
 import { dayLabel, monthGrid, monthLabel } from '../../lib/calendar'
@@ -22,12 +23,13 @@ interface Props {
 const { part } = Astro.props
 const block = await getBlock('home.agenda')
 const today = new Date().toISOString().slice(0, 10)
-const { events, months, initialDay } = agendaView(block?.items ?? [], today)
+const items = block ? await getCollection('agenda') : []
+const { events, months, initialDay } = agendaView(items, today)
 const initialMonth = initialDay.slice(0, 7)
 const pad = (n: number) => String(n).padStart(2, '0')
 const dateOf = (day: string) =>
   dayLabel(Number(day.slice(0, 4)), Number(day.slice(5, 7)), Number(day.slice(8)))
-const timeOf = ({ startTime: start, endTime: end }: AgendaEvent) =>
+const timeOf = ({ start_time: start, end_time: end }: AgendaEvent) =>
   end ? t('home.agenda.time', { start, end }) : t('home.agenda.timeStart', { start })
 ---
 
@@ -134,11 +136,9 @@ const timeOf = ({ startTime: start, endTime: end }: AgendaEvent) =>
           <article class="event" data-agenda-event={event.day} hidden={event.day !== initialDay}>
             <div class="event-body">
               <div class="event-top">
-                {event.tag && (
-                  <Badge icon="event_available" tone="accent-soft">
-                    {event.tag}
-                  </Badge>
-                )}
+                <Badge icon="event_available" tone="accent-soft">
+                  {optionLabel(event.type)}
+                </Badge>
                 <span class="event-date">{dateOf(event.day)}</span>
               </div>
               <p class="event-time">{timeOf(event)}</p>
