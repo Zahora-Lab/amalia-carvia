@@ -39,6 +39,10 @@ import BaseLayout from '../layouts/BaseLayout.astro'
     padding-bottom: var(--space-16);
   }
 
+  .pair:empty {
+    display: none;
+  }
+
   .bento,
   .main,
   .pair {
@@ -55,6 +59,10 @@ import BaseLayout from '../layouts/BaseLayout.astro'
     .pair {
       grid-template-columns: 2fr 1fr;
     }
+
+    .pair > :global(:only-child) {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -65,6 +73,10 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 
     .main {
       align-content: start;
+    }
+
+    .main:only-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

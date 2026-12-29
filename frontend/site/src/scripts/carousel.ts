@@ -1,5 +1,5 @@
 /**
- * Carrusel de `ui/Carousel.astro`: botones anterior/siguiente, puntos y avance automático
+ * Carrusel de `ui/Carousel.astro` (fotos y vídeos): botones anterior/siguiente, puntos y avance automático
  * (pausado al pasar el ratón o con el foco dentro, y desactivado con movimiento reducido).
  */
 const INTERVAL_MS = 4500
@@ -10,10 +10,14 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
   let index = 0
   let paused = false
 
+  // Un vídeo en marcha no se corta para pasar a la siguiente foto.
+  const playing = () => slides[index]?.querySelector('video')?.paused === false
+
   const show = (next: number) => {
     index = (next + slides.length) % slides.length
     slides.forEach((slide, i) => {
       slide.hidden = i !== index
+      if (slide.hidden) slide.querySelector('video')?.pause()
     })
     dots.forEach((dot, i) => {
       dot.setAttribute('aria-current', String(i === index))
@@ -43,7 +47,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.setInterval(() => {
-      if (!paused) show(index + 1)
+      if (!paused && !playing()) show(index + 1)
     }, INTERVAL_MS)
   }
 }

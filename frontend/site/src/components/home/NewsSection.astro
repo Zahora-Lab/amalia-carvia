@@ -1,115 +1,116 @@
 ---
-import { NEWS, type NewsId } from '../../data/home'
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import Card from '../ui/Card.astro'
+import Carousel from '../ui/Carousel.astro'
 import Icon from '../ui/Icon.astro'
 import IconButton from '../ui/IconButton.astro'
-import Media from '../ui/Media.astro'
 import NewsDialog from './NewsDialog.astro'
 
-const featured = NEWS.find((item) => item.featured) ?? NEWS[0]
-if (!featured) throw new Error('La portada necesita al menos una noticia')
-const others = NEWS.filter((item) => item.id !== featured.id)
-const item = (id: NewsId) => `home.news.items.${id}` as const
+const block = await getBlock('home.news')
+const news = block?.items ?? []
+const featured = news.find((item) => item.featured) ?? news[0]
+const others = news.filter((item) => item !== featured)
 ---
 
-<Card as="section" id="noticias" tone="low" padding="lg" class="news" aria-labelledby="noticias-heading">
-  <header class="head">
-    <h2 id="noticias-heading" class="heading">
-      <Icon name="campaign" />
-      {t('home.news.title')}
-    </h2>
-    <span class="tagline">{t('home.news.tagline')}</span>
-  </header>
+{
+  block && featured && (
+    <Card as="section" id="noticias" tone="low" padding="lg" class="news" aria-labelledby="noticias-heading">
+      <header class="head">
+        <h2 id="noticias-heading" class="heading">
+          <Icon name="campaign" />
+          {block.title}
+        </h2>
+        <span class="tagline">{block.tagline}</span>
+      </header>
 
-  <div class="grid">
-    <article class:list={['featured', { 'with-media': featured.media }]}>
-      {
-        featured.media && (
-          <div class="featured-media">
-            <Media
-              type={featured.media.type}
-              src={featured.media.src}
-              poster={featured.media.poster}
-              alt={t(`home.news.media.${featured.media.alt}`)}
-            />
+      <div class:list={['grid', { alone: others.length === 0 }]}>
+        <article class:list={['featured', { 'with-media': featured.media.length > 0 }]}>
+          {
+            featured.media.length > 0 && (
+              <div class="featured-media">
+                <Carousel variant="fill" slides={featured.media} />
+              </div>
+            )
+          }
+          <div class="featured-body">
+            <p class="meta">
+              <span class="category">{featured.category}</span>
+              <span>{featured.date}</span>
+            </p>
+            <h3 class="featured-title">
+              <button type="button" class="stretched" data-open-dialog={`noticia-${featured.id}`}>
+                {featured.title}
+              </button>
+            </h3>
+            {/* Todo el texto que quepa: en escritorio la altura la marca la columna de «Más crónicas». */}
+            <div class="featured-text">
+              <div class="featured-text-inner">
+                <p class="featured-summary">{featured.summary}</p>
+                {featured.paragraphs.map((text) => <p>{text}</p>)}
+              </div>
+            </div>
+            <div class="featured-footer">
+              <span class="read-more">
+                {t('home.news.readFull')}
+                <Icon name="open_in_new" size={16} />
+              </span>
+              <span class="read-time">{featured.readTime}</span>
+            </div>
           </div>
-        )
-      }
-      <div class="featured-body">
-        <p class="meta">
-          <span class="category">{t(`${item(featured.id)}.category`)}</span>
-          <span>{t(`${item(featured.id)}.date`)}</span>
-        </p>
-        <h3 class="featured-title">
-          <button type="button" class="stretched" data-open-dialog={`noticia-${featured.id}`}>
-            {t(`${item(featured.id)}.title`)}
-          </button>
-        </h3>
-        {/* Todo el texto que quepa: en escritorio la altura la marca la columna de «Más crónicas». */}
-        <div class="featured-text">
-          <div class="featured-text-inner">
-            <p class="featured-summary">{t(`${item(featured.id)}.summary`)}</p>
-            {t(`${item(featured.id)}.paragraphs`, { returnObjects: true }).map((text) => <p>{text}</p>)}
+        </article>
+
+        {others.length > 0 && (
+          <div class="more">
+            <div class="more-head">
+              <span class="more-title">{t('home.news.more')}</span>
+              <div class="more-controls">
+                <IconButton
+                  icon="expand_less"
+                  label={t('home.news.prev')}
+                  size="sm"
+                  data-scroll-target="noticias-lista"
+                  data-scroll-by="-130"
+                />
+                <IconButton
+                  icon="expand_more"
+                  label={t('home.news.next')}
+                  size="sm"
+                  data-scroll-target="noticias-lista"
+                  data-scroll-by="130"
+                />
+              </div>
+            </div>
+            {/* En escritorio la lista ocupa todo el alto que marque la noticia principal. */}
+            <div class="more-frame">
+            <ul id="noticias-lista" class="more-list scroll-subtle">
+              {
+                others.map((news) => (
+                  <li class="mini">
+                    <p class="meta mini-meta">
+                      <span class="category">{news.category}</span>
+                      <span>{news.date}</span>
+                    </p>
+                    <h4 class="mini-title">
+                      <button type="button" class="stretched" data-open-dialog={`noticia-${news.id}`}>
+                        {news.title}
+                      </button>
+                    </h4>
+                    <p class="mini-summary">{news.summary}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            </div>
+            <p class="hint">{t('home.news.hint')}</p>
           </div>
-        </div>
-        <div class="featured-footer">
-          <span class="read-more">
-            {t('home.news.readFull')}
-            <Icon name="open_in_new" size={16} />
-          </span>
-          <span class="read-time">{t(`${item(featured.id)}.readTime`)}</span>
-        </div>
+        )}
       </div>
-    </article>
+    </Card>
+  )
+}
 
-    <div class="more">
-      <div class="more-head">
-        <span class="more-title">{t('home.news.more')}</span>
-        <div class="more-controls">
-          <IconButton
-            icon="expand_less"
-            label={t('home.news.prev')}
-            size="sm"
-            data-scroll-target="noticias-lista"
-            data-scroll-by="-130"
-          />
-          <IconButton
-            icon="expand_more"
-            label={t('home.news.next')}
-            size="sm"
-            data-scroll-target="noticias-lista"
-            data-scroll-by="130"
-          />
-        </div>
-      </div>
-      {/* En escritorio la lista ocupa todo el alto que marque la noticia principal. */}
-      <div class="more-frame">
-      <ul id="noticias-lista" class="more-list scroll-subtle">
-        {
-          others.map((news) => (
-            <li class="mini">
-              <p class="meta mini-meta">
-                <span class="category">{t(`${item(news.id)}.category`)}</span>
-                <span>{t(`${item(news.id)}.date`)}</span>
-              </p>
-              <h4 class="mini-title">
-                <button type="button" class="stretched" data-open-dialog={`noticia-${news.id}`}>
-                  {t(`${item(news.id)}.title`)}
-                </button>
-              </h4>
-              <p class="mini-summary">{t(`${item(news.id)}.summary`)}</p>
-            </li>
-          ))
-        }
-      </ul>
-      </div>
-      <p class="hint">{t('home.news.hint')}</p>
-    </div>
-  </div>
-</Card>
-
-{NEWS.map((news) => <NewsDialog id={news.id} />)}
+{news.map((item) => <NewsDialog item={item} />)}
 
 <script>
   import '../../scripts/scroller'
@@ -397,6 +398,10 @@ const item = (id: NewsId) => `home.news.items.${id}` as const
       grid-template-columns: 2fr 1fr;
     }
 
+    .alone {
+      grid-template-columns: 1fr;
+    }
+
     .with-media {
       grid-template-columns: 1fr 1fr;
     }
@@ -404,11 +409,6 @@ const item = (id: NewsId) => `home.news.items.${id}` as const
     .featured-media {
       aspect-ratio: auto;
       min-height: 100%;
-    }
-
-    .featured-media > :global(*) {
-      position: absolute;
-      inset: 0;
     }
 
     .featured-body {

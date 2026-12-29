@@ -1,34 +1,41 @@
 ---
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import Card from '../ui/Card.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Icon from '../ui/Icon.astro'
 import ContactLink from './ContactLink.astro'
 
-const phone = t('contacto.reception.phone')
-const email = t('contacto.reception.email')
+const block = await getBlock('contacto.reception')
 ---
 
 <Card as="article" tone="lowest" radius="lg" class="reception">
-  <Eyebrow icon="volunteer_activism" tone="muted" class="kicker">{t('contacto.reception.kicker')}</Eyebrow>
-  <div>
-    <h2 class="title">{t('contacto.reception.title')}</h2>
-    <p class="text">{t('contacto.reception.text')}</p>
-  </div>
-  <div class="links">
-    <ContactLink
-      href={`tel:${phone.replace(/\s/g, '')}`}
-      icon="phone_in_talk"
-      label={t('contacto.reception.phoneLabel')}
-      value={phone}
-    />
-    <ContactLink
-      href={`mailto:${email}`}
-      icon="mail"
-      label={t('contacto.reception.emailLabel')}
-      value={email}
-    />
-  </div>
+  {
+    block && (
+      <>
+        <Eyebrow icon="volunteer_activism" tone="muted" class="kicker">{block.kicker}</Eyebrow>
+        <div>
+          <h2 class="title">{block.title}</h2>
+          <p class="text">{block.text}</p>
+        </div>
+        <div class="links">
+          <ContactLink
+            href={`tel:${block.phone.replace(/\s/g, '')}`}
+            icon="phone_in_talk"
+            label={t('contacto.reception.phoneLabel')}
+            value={block.phone}
+          />
+          <ContactLink
+            href={`mailto:${block.email}`}
+            icon="mail"
+            label={t('contacto.reception.emailLabel')}
+            value={block.email}
+          />
+        </div>
+      </>
+    )
+  }
+  {/* Fijo: el aviso de emergencia no se edita ni se oculta desde el CMS. */}
   <aside class="emergency">
     <Icon name="crisis_alert" class="emergency-icon" />
     <div>

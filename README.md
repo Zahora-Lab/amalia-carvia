@@ -1,6 +1,6 @@
 # amalia-carvia
 
-Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab/boiler_plate). Módulos: `astro`, `react`, `api`, `supabase` (ver `boilerplate.json`).
+Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab/boiler_plate). Módulos: `astro`, `react`, `api`, `supabase`, `auth` (ver `boilerplate.json`).
 
 ## Stack
 
@@ -19,7 +19,7 @@ Proyecto creado con el [boilerplate de Zahora Lab](https://github.com/Zahora-Lab
 | Git | Husky + lint-staged + commitlint (Conventional Commits) |
 | CI/CD | GitHub Actions |
 | Despliegue | Vercel (frontend) |
-| Despliegue (API) | Docker + GHCR |
+| Despliegue (API) | Vercel (`backend/`); imagen Docker en GHCR como alternativa |
 | Despliegue (BD) | Supabase CLI (migraciones) |
 | Observabilidad | structlog (JSON) con `request_id` |
 | Agentes de IA | `AGENTS.md` + `.agents/skills` (enlazado en `.claude/skills`) |
@@ -81,6 +81,7 @@ flowchart LR
 | Astro para webs y SPA para apps, con código compartido | Cada tipo de proyecto con la herramienta adecuada | [0003](docs/adr/0003-dos-variantes-de-frontend.md) |
 | Ant Design como única librería de componentes | Coherencia y menos dependencias | [0004](docs/adr/0004-ant-design.md) |
 | Biome + Husky + Conventional Commits | Una herramienta rápida y hooks desde el día 1 | [0007](docs/adr/0007-biome-y-husky.md) |
+| Gestión de contenidos propia en `/admin/`, por bloques | La asociación edita la web sin desarrolladores | [0011](docs/adr/0011-cms-propio-por-bloques.md) |
 | Proyecto generado con solo los módulos necesarios | Nada que mantener que no se use | [0008](docs/adr/0008-boilerplate-modular.md) |
 
 ---
@@ -160,6 +161,7 @@ npm run dev:all                  # lo mismo, arrancando antes Supabase en Docker
 | `npm run db:reset` | Aplica todas las migraciones desde cero + seed |
 | `npm run db:lint` / `db:test` | Lint del esquema · tests de RLS (pgTAP) |
 | `npm run db:types` | Regenera `frontend/shared/src/types/database.ts` |
+| `npm run cms:superadmin -- <correo>` | Da acceso de superadmin al CMS (`/admin/`) |
 
 ---
 

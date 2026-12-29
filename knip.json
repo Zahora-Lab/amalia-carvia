@@ -11,7 +11,7 @@
       "entry": ["scripts/*.mjs"]
     },
     "frontend/shared": {
-      "entry": ["src/index.ts", "src/api/*.ts", "src/supabase.ts"],
+      "entry": ["src/index.ts", "src/auth/index.ts", "src/api/*.ts", "src/supabase.ts"],
       "project": ["src/**/*.{ts,tsx}"],
       "ignore": ["src/types/database.ts", "src/**/*.supabase.ts"]
     },

@@ -1,7 +1,6 @@
 import { Col, Form, Row } from 'antd'
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { CONTACT_REASONS, type ContactReason } from '../../data/site'
 import { SuccessPanel } from '../ui/feedback/SuccessPanel'
 import { ActionButton } from '../ui/form/ActionButton'
 import { CheckboxField } from '../ui/form/CheckboxField'
@@ -18,20 +17,27 @@ const PREFERENCES = ['email', 'whatsapp', 'phone'] as const
 interface ContactValues {
   name: string
   reach: string
-  reason?: ContactReason
+  reason?: string
   preference: (typeof PREFERENCES)[number]
   message: string
   consent: boolean
 }
 
+/** Textos y motivos que se editan desde el CMS (bloque `contacto.form`). */
+export interface ContactFormProps {
+  reasons: { value: string; label: string }[]
+  successTitle: string
+  successText: string
+}
+
 /** Motivo que llega en la URL (`/contacto/?motivo=…`) desde otros botones de la web. */
-function reasonFromUrl(): ContactReason | undefined {
+function reasonFromUrl(reasons: ContactFormProps['reasons']): string | undefined {
   const value = new URLSearchParams(window.location.search).get('motivo')
-  return CONTACT_REASONS.find((reason) => reason === value)
+  return reasons.find((reason) => reason.value === value)?.value
 }
 
 /** Formulario de contacto confidencial. */
-export function ContactForm() {
+export function ContactForm({ reasons, successTitle, successText }: ContactFormProps) {
   const { t } = useTranslation()
   const [form] = Form.useForm<ContactValues>()
   const [submitted, setSubmitted] = useState(false)
@@ -48,14 +54,14 @@ export function ContactForm() {
     return (
       <SuccessPanel
         icon="task_alt"
-        title={t('contacto.form.successTitle')}
+        title={successTitle}
         action={
           <ActionButton variant="link" onClick={() => setSubmitted(false)}>
             {t('contacto.form.sendAnother')}
           </ActionButton>
         }
       >
-        {t('contacto.form.successText')}
+        {successText}
       </SuccessPanel>
     )
   }
@@ -64,7 +70,7 @@ export function ContactForm() {
     <FormShell<ContactValues>
       form={form}
       name="contacto"
-      initialValues={{ preference: 'email', consent: false, reason: reasonFromUrl() }}
+      initialValues={{ preference: 'email', consent: false, reason: reasonFromUrl(reasons) }}
       onFinish={handleFinish}
     >
       <Row gutter={16}>
@@ -96,10 +102,7 @@ export function ContactForm() {
         icon="tune"
         label={t('contacto.form.reason.label')}
         placeholder={t('contacto.form.reason.placeholder')}
-        options={CONTACT_REASONS.map((reason) => ({
-          value: reason,
-          label: t(`contacto.form.reason.options.${reason}`),
-        }))}
+        options={reasons}
         rules={[{ required: true, message: t('contacto.form.reason.required') }]}
       />
 

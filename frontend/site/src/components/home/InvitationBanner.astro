@@ -1,25 +1,32 @@
 ---
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import { pageHref } from '../../lib/links'
 import Button from '../ui/Button.astro'
 import Card from '../ui/Card.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
+
+const block = await getBlock('home.invitation')
 ---
 
-<Card as="section" id="unete" tone="primary" shadow="lg" class="invitation" aria-labelledby="invitation-heading">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="text">
-    <Eyebrow icon="diversity_1" tone="on-dark">{t('home.invitation.kicker')}</Eyebrow>
-    <h3 id="invitation-heading" class="title">{t('home.invitation.title')}</h3>
-    <p class="body">{t('home.invitation.text')}</p>
-  </div>
-  <div class="actions">
-    <Button variant="accent" block data-open-join>{t('home.invitation.join')}</Button>
-    <Button variant="primary-tonal" block href={pageHref('contacto', undefined, 'alta-participacion')}>
-      {t('home.invitation.volunteer')}
-    </Button>
-  </div>
-</Card>
+{
+  block && (
+    <Card as="section" id="unete" tone="primary" shadow="lg" class="invitation" aria-labelledby="invitation-heading">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="text">
+        <Eyebrow icon="diversity_1" tone="on-dark">{block.kicker}</Eyebrow>
+        <h3 id="invitation-heading" class="title">{block.title}</h3>
+        <p class="body">{block.text}</p>
+      </div>
+      <div class="actions">
+        <Button variant="accent" block data-open-join>{t('home.invitation.join')}</Button>
+        <Button variant="primary-tonal" block href={pageHref('contacto', undefined, 'alta-participacion')}>
+          {t('home.invitation.volunteer')}
+        </Button>
+      </div>
+    </Card>
+  )
+}
 
 <style>
   .invitation {

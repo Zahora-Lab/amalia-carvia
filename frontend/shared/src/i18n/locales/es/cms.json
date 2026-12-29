@@ -1,0 +1,271 @@
+{
+  "title": "Gestión de contenidos",
+  "metaTitle": "Gestión de contenidos · Amalia Carvia",
+  "viewSite": "Ver la web",
+  "tabs": {
+    "content": "Contenidos",
+    "admins": "Accesos"
+  },
+  "pages": {
+    "inicio": "Inicio",
+    "nosotras": "Nosotras",
+    "contacto": "Contacto"
+  },
+  "types": {
+    "text": "Texto",
+    "media": "Fotos y vídeos",
+    "calendar": "Calendario",
+    "form": "Formulario",
+    "files": "Archivos"
+  },
+  "picker": {
+    "page": "Página",
+    "block": "Bloque"
+  },
+  "blocks": {
+    "home": {
+      "hero": {
+        "title": "Cabecera",
+        "help": "El titular y la presentación que se ven al entrar en la web."
+      },
+      "photo": {
+        "title": "Foto principal",
+        "help": "La imagen junto al titular. Con más de una foto o vídeo se convierte en carrusel. El texto sobre la foto no se muestra si hay algún vídeo."
+      },
+      "news": {
+        "title": "Novedades",
+        "help": "Las noticias de la portada. La primera marcada como destacada sale en grande; si no hay ninguna, la primera de la lista."
+      },
+      "invitation": {
+        "title": "Invitación a participar",
+        "help": "El recuadro que anima a afiliarse."
+      },
+      "quote": {
+        "title": "Cita",
+        "help": "La frase junto a la invitación."
+      },
+      "decalogo": {
+        "title": "Decálogo",
+        "help": "Los diez compromisos. Se pueden editar, ordenar u ocultar."
+      },
+      "agenda": {
+        "title": "Agenda",
+        "help": "El calendario de actividades. Los eventos se ordenan solos por fecha."
+      },
+      "transparency": {
+        "title": "Transparencia",
+        "help": "El recuadro final que lleva a los documentos."
+      }
+    },
+    "nosotras": {
+      "hero": {
+        "title": "Cabecera",
+        "help": "La presentación de la asociación y la biografía de Amalia Carvia. Para poner algo en negrita en el texto principal, escríbelo **entre asteriscos**."
+      },
+      "portrait": {
+        "title": "Retrato",
+        "help": "El retrato de Amalia Carvia y sus datos."
+      },
+      "purpose": {
+        "title": "Propósito",
+        "help": "Misión, visión, actuación y proyección."
+      },
+      "governance": {
+        "title": "Gobernanza",
+        "help": "Cómo se organiza la asociación y el aviso de cargos rotativos."
+      },
+      "gallery": {
+        "title": "Fotos de la asamblea",
+        "help": "Con una sola foto o vídeo se ve fija; con más, en carrusel."
+      },
+      "commissions": {
+        "title": "Comisiones",
+        "help": "Los equipos de trabajo. Se numeran solos por orden."
+      },
+      "documents": {
+        "title": "Documentos",
+        "help": "Estatutos, actas y memorias. Si un documento no tiene archivo, se descarga un texto con sus apartados."
+      },
+      "assembly": {
+        "title": "Próxima asamblea",
+        "help": "La convocatoria del final de la página."
+      }
+    },
+    "contacto": {
+      "hero": {
+        "title": "Cabecera",
+        "help": "El saludo de la página de contacto."
+      },
+      "reception": {
+        "title": "Datos de contacto",
+        "help": "Teléfono y correo. El aviso del 016 es fijo y se ve siempre."
+      },
+      "networks": {
+        "title": "Redes sociales",
+        "help": "Los enlaces a las redes. Oculta las que no uséis."
+      },
+      "form": {
+        "title": "Formulario",
+        "help": "Los textos del formulario, los motivos que se pueden elegir y el mensaje tras enviarlo."
+      },
+      "quote": {
+        "title": "Cita",
+        "help": "La frase del final de la página."
+      }
+    }
+  },
+  "fields": {
+    "eyebrow": "Texto pequeño superior",
+    "eyebrowSecondary": "Texto pequeño superior (segunda parte)",
+    "title": "Título",
+    "lead": "Texto principal",
+    "text": "Texto",
+    "kicker": "Antetítulo",
+    "tagline": "Frase junto al título",
+    "media": "Fotos y vídeos",
+    "photoTitle": "Título sobre la foto",
+    "photoText": "Texto sobre la foto",
+    "category": "Categoría",
+    "date": "Fecha (como se lee)",
+    "featured": "Destacar",
+    "summary": "Resumen",
+    "paragraphs": "Texto completo",
+    "author": "Autoría",
+    "readTime": "Tiempo de lectura",
+    "source": "Fuente",
+    "description": "Descripción",
+    "detail": "Texto al desplegar",
+    "day": "Día",
+    "startTime": "Hora de inicio",
+    "endTime": "Hora de fin",
+    "tag": "Etiqueta",
+    "location": "Lugar",
+    "note": "Nota",
+    "bioName": "Biografía: nombre",
+    "bioTag": "Biografía: etiqueta",
+    "bioText": "Biografía: texto",
+    "bioQuote": "Biografía: cita",
+    "portraitKicker": "Texto pequeño sobre el retrato",
+    "portraitName": "Nombre",
+    "portraitYears": "Años",
+    "portraitSource": "Procedencia de la imagen",
+    "portraitRef": "Referencia",
+    "badge": "Distintivo",
+    "footer": "Texto al pie",
+    "rotationTitle": "Aviso: título",
+    "rotationText": "Aviso: texto",
+    "schedule": "Horario o canal",
+    "updated": "Aviso de actualización",
+    "footerMeta": "Versión o referencia",
+    "file": "Archivo adjunto",
+    "sections": "Apartados del documento",
+    "time": "Horario",
+    "place": "Lugar",
+    "joinTitle": "Invitación: título",
+    "joinText": "Invitación: texto",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "name": "Nombre",
+    "handle": "Nombre de la cuenta",
+    "url": "Enlace",
+    "successTitle": "Mensaje tras enviar: título",
+    "successText": "Mensaje tras enviar: texto",
+    "label": "Motivo",
+    "caption": "Pie"
+  },
+  "editor": {
+    "visible": "Visible en la web",
+    "save": "Guardar y publicar",
+    "unsaved": "Hay cambios sin guardar",
+    "upToDate": "Todo guardado",
+    "lastSaved": "Último cambio: {{date}}",
+    "neverSaved": "Aún no se ha cambiado: se ven los textos iniciales",
+    "savedStarted": "Guardado. La web se actualizará en unos minutos.",
+    "savedDisabled": "Guardado. La publicación automática no está configurada en este entorno.",
+    "savedFailed": "Guardado, pero no se ha podido actualizar la web.",
+    "retryPublish": "Volver a intentarlo",
+    "publishStarted": "La web se actualizará en unos minutos.",
+    "saveError": "No se ha podido guardar. Tus cambios siguen aquí: vuelve a intentarlo.",
+    "forbidden": "Ya no tienes acceso a la gestión de contenidos. Habla con la persona responsable de la web.",
+    "invalid": "Revisa los campos marcados en rojo.",
+    "invalidField": "Revisa este campo",
+    "conflictTitle": "Otra persona ha cambiado este bloque mientras lo editabas",
+    "conflictText": "Copia lo que quieras conservar y carga la última versión para seguir.",
+    "reload": "Cargar la última versión",
+    "leaveTitle": "¿Salir sin guardar?",
+    "leaveText": "Perderás los cambios de este bloque.",
+    "leave": "Salir sin guardar",
+    "stay": "Seguir editando",
+    "loadError": "No se ha podido cargar el contenido.",
+    "retry": "Reintentar"
+  },
+  "items": {
+    "title": "Elementos",
+    "add": "Añadir",
+    "untitled": "Sin título",
+    "hidden": "Oculto",
+    "featured": "Destacado",
+    "up": "Subir",
+    "down": "Bajar",
+    "remove": "Eliminar",
+    "removeTitle": "¿Eliminar «{{title}}»?",
+    "removeText": "Se quitará de la web al guardar.",
+    "empty": "No hay ningún elemento."
+  },
+  "media": {
+    "add": "Subir fotos o vídeos",
+    "alt": "Descripción de la imagen",
+    "altHint": "La leen los lectores de pantalla",
+    "caption": "Título al pie",
+    "subtitle": "Texto al pie",
+    "remove": "Quitar",
+    "hint": "JPG, PNG, WebP, AVIF, GIF, MP4 o WebM, hasta 50 MB"
+  },
+  "file": {
+    "add": "Subir archivo",
+    "replace": "Cambiar archivo",
+    "remove": "Quitar archivo",
+    "hint": "PDF, Word, Excel u OpenDocument, hasta 50 MB"
+  },
+  "upload": {
+    "badType": "«{{name}}» no tiene un formato admitido.",
+    "tooBig": "«{{name}}» pesa más de 50 MB.",
+    "failed": "No se ha podido subir «{{name}}»."
+  },
+  "sections": {
+    "add": "Añadir apartado",
+    "heading": "Título del apartado",
+    "body": "Texto del apartado",
+    "remove": "Quitar apartado"
+  },
+  "paragraphs": {
+    "hint": "Deja una línea en blanco entre párrafos"
+  },
+  "rules": {
+    "required": "Este campo es obligatorio",
+    "tooLong": "Máximo {{max}} caracteres",
+    "email": "El correo no es válido",
+    "url": "El enlace debe empezar por https://",
+    "phone": "Solo números, espacios y + al principio",
+    "media": "Sube al menos una foto o un vídeo",
+    "max": "Máximo {{max}} elementos"
+  },
+  "admins": {
+    "title": "Quién puede entrar",
+    "lead": "Las personas con acceso pueden cambiar todos los contenidos. Solo una superadministradora puede dar o quitar acceso.",
+    "email": "Correo de la persona",
+    "add": "Dar acceso",
+    "added": "{{email}} ya puede entrar. Dile que abra esta página y escriba su correo.",
+    "role": {
+      "admin": "Admin",
+      "superadmin": "Superadmin"
+    },
+    "never": "Aún no ha entrado",
+    "lastSignIn": "Último acceso: {{date}}",
+    "remove": "Quitar acceso",
+    "removeTitle": "¿Quitar el acceso a {{email}}?",
+    "removeText": "Dejará de poder cambiar contenidos en el acto.",
+    "removed": "{{email}} ya no tiene acceso.",
+    "error": "No se ha podido completar. Vuelve a intentarlo."
+  }
+}

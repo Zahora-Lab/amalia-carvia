@@ -1,60 +1,88 @@
 ---
-import { PORTRAIT_IMAGE } from '../../data/nosotras'
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
+import Carousel from '../ui/Carousel.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Icon from '../ui/Icon.astro'
-import SafeImage from '../ui/SafeImage.astro'
+import RichText from '../ui/RichText.astro'
+
+const hero = await getBlock('nosotras.hero')
+const portrait = await getBlock('nosotras.portrait')
+// Con vídeo no se pone el texto encima: taparía sus controles.
+const captioned = portrait?.media.every((item) => item.type === 'image')
 ---
 
-<section class="hero">
-  <div class="glow glow-primary" aria-hidden="true"></div>
-  <div class="glow glow-secondary" aria-hidden="true"></div>
+{
+  (hero || portrait) && (
+    <section class="hero">
+      <div class="glow glow-primary" aria-hidden="true" />
+      <div class="glow glow-secondary" aria-hidden="true" />
 
-  <div class="container grid">
-    <div class="copy">
-      <Eyebrow icon="history_edu" size="sm" uppercase={false}>{t('nosotras.hero.eyebrow')}</Eyebrow>
-      <h1 class="title">{t('nosotras.hero.title')}</h1>
-      <p class="lead" set:html={t('nosotras.hero.lead')} />
+      <div class="container grid">
+        {hero && (
+          <div class="copy">
+            {hero.eyebrow && (
+              <Eyebrow icon="history_edu" size="sm" uppercase={false}>
+                {hero.eyebrow}
+              </Eyebrow>
+            )}
+            <h1 class="title">{hero.title}</h1>
+            <p class="lead">
+              <RichText text={hero.lead} />
+            </p>
 
-      <div class="bio">
-        <div class="bio-head">
-          <span class="bio-name">
-            <Icon name="stars" size={20} class="star" />
-            {t('nosotras.hero.bioName')}
-          </span>
-          <span class="bio-tag">{t('nosotras.hero.bioTag')}</span>
-        </div>
-        <p class="bio-text">{t('nosotras.hero.bioText')}</p>
-        <blockquote class="bio-quote">{t('nosotras.hero.bioQuote')}</blockquote>
+            {hero.bioName && (
+              <div class="bio">
+                <div class="bio-head">
+                  <span class="bio-name">
+                    <Icon name="stars" size={20} class="star" />
+                    {hero.bioName}
+                  </span>
+                  {hero.bioTag && <span class="bio-tag">{hero.bioTag}</span>}
+                </div>
+                <p class="bio-text">{hero.bioText}</p>
+                {hero.bioQuote && <blockquote class="bio-quote">{hero.bioQuote}</blockquote>}
+              </div>
+            )}
+          </div>
+        )}
+
+        {portrait && (
+          <figure class="portrait">
+            <div class="photo">
+              <Carousel
+                variant="fill"
+                slides={portrait.media}
+                fallbackTitle={t('nosotras.hero.portraitFallback')}
+                fallbackIcon="history_edu"
+                loading="eager"
+              />
+              {captioned && portrait.portraitName && (
+                <>
+                  <div class="shade" aria-hidden="true" />
+                  <div class="photo-caption">
+                    <span class="photo-kicker">{portrait.portraitKicker}</span>
+                    <span class="photo-name">{portrait.portraitName}</span>
+                    <span class="photo-years">{portrait.portraitYears}</span>
+                  </div>
+                </>
+              )}
+            </div>
+            {portrait.portraitSource && (
+              <figcaption class="source">
+                <span class="source-label">
+                  <Icon name="verified" size={16} class="verified" />
+                  {portrait.portraitSource}
+                </span>
+                <span class="ref">{portrait.portraitRef}</span>
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
-    </div>
-
-    <figure class="portrait">
-      <div class="photo">
-        <SafeImage
-          src={PORTRAIT_IMAGE}
-          alt={t('nosotras.hero.portraitAlt')}
-          fallbackTitle={t('nosotras.hero.portraitFallback')}
-          fallbackIcon="history_edu"
-          loading="eager"
-        />
-        <div class="shade" aria-hidden="true"></div>
-        <div class="photo-caption">
-          <span class="photo-kicker">{t('nosotras.hero.portraitKicker')}</span>
-          <span class="photo-name">{t('nosotras.hero.portraitName')}</span>
-          <span class="photo-years">{t('nosotras.hero.portraitYears')}</span>
-        </div>
-      </div>
-      <figcaption class="source">
-        <span class="source-label">
-          <Icon name="verified" size={16} class="verified" />
-          {t('nosotras.hero.portraitSource')}
-        </span>
-        <span class="ref">{t('nosotras.hero.portraitRef')}</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
+    </section>
+  )
+}
 
 <style>
   .hero {
@@ -200,6 +228,7 @@ import SafeImage from '../ui/SafeImage.astro'
   }
 
   .shade {
+    pointer-events: none;
     position: absolute;
     inset: 0;
     background: linear-gradient(to top, rgb(82 16 115 / 85%), transparent 60%);

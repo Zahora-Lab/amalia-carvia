@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError, api, retryConfig } from './client'
 
+vi.mock('../supabase', () => ({
+  getSupabase: () => ({
+    auth: {
+      getSession: async () => ({ data: { session: { access_token: 'token-de-prueba' } } }),
+    },
+  }),
+}))
+
 const fetchMock = vi.fn<typeof fetch>()
 
 function json(status: number, body: unknown): Response {
@@ -32,6 +40,18 @@ describe('api', () => {
 
     expect(data).toEqual([{ id: 1 }])
     expect(fetchMock.mock.calls[0]?.[0]).toBe('http://api.test/items?limit=5')
+  })
+
+  it('envía el token de la sesión', async () => {
+    fetchMock.mockResolvedValueOnce(json(200, {}))
+    await api.get('/items')
+    expect(sentHeaders().Authorization).toBe('Bearer token-de-prueba')
+  })
+
+  it('no envía el token si auth es false', async () => {
+    fetchMock.mockResolvedValueOnce(json(200, {}))
+    await api.get('/health', { auth: false })
+    expect(sentHeaders()).not.toHaveProperty('Authorization')
   })
 
   it('normaliza los errores de la API', async () => {

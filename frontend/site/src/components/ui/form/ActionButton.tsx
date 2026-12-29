@@ -4,10 +4,11 @@ import { MaterialIcon } from '../icons/MaterialIcon'
 
 interface ActionButtonProps {
   children: ReactNode
-  variant?: 'primary' | 'text' | 'link'
+  variant?: 'primary' | 'default' | 'text' | 'link'
   htmlType?: 'button' | 'submit'
   icon?: string
   loading?: boolean
+  disabled?: boolean
   onClick?: () => void
 }
 
@@ -18,6 +19,7 @@ export function ActionButton({
   htmlType = 'button',
   icon,
   loading,
+  disabled,
   onClick,
 }: ActionButtonProps) {
   return (
@@ -25,6 +27,7 @@ export function ActionButton({
       type={variant}
       htmlType={htmlType}
       loading={loading}
+      disabled={disabled}
       onClick={onClick}
       icon={icon ? <MaterialIcon name={icon} size={18} /> : undefined}
       iconPlacement="end"

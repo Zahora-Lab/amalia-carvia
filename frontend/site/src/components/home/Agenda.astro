@@ -1,6 +1,7 @@
 ---
-import { AGENDA_EVENTS, AGENDA_MONTHS, AGENDA_YEAR, type AgendaEventId } from '../../data/home'
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
+import { type AgendaEvent, agendaView } from '../../lib/agenda'
 import { dayLabel, monthGrid, monthLabel } from '../../lib/calendar'
 import { pageHref } from '../../lib/links'
 import Badge from '../ui/Badge.astro'
@@ -11,7 +12,7 @@ import Icon from '../ui/Icon.astro'
 import IconButton from '../ui/IconButton.astro'
 
 /**
- * Agenda: título (en la columna principal) y calendario con el detalle del evento elegido.
+ * Agenda: título (en la columna principal) y calendario con los eventos del día elegido.
  * `part` decide qué se pinta; ambas partes comparten el contenedor `data-agenda` de la página.
  */
 interface Props {
@@ -19,60 +20,62 @@ interface Props {
 }
 
 const { part } = Astro.props
+const block = await getBlock('home.agenda')
+const today = new Date().toISOString().slice(0, 10)
+const { events, months, initialDay } = agendaView(block?.items ?? [], today)
+const initialMonth = initialDay.slice(0, 7)
 const pad = (n: number) => String(n).padStart(2, '0')
-const featured = AGENDA_EVENTS.find((event) => 'featured' in event) ?? AGENDA_EVENTS[0]
-const initialMonth = featured.id.slice(0, 2)
-const eventIds = new Set<string>(AGENDA_EVENTS.map((event) => event.id))
-const event = (id: AgendaEventId) => `home.agenda.events.${id}` as const
-const dateOf = (id: AgendaEventId) =>
-  dayLabel(AGENDA_YEAR, Number(id.slice(0, 2)), Number(id.slice(3)))
+const dateOf = (day: string) =>
+  dayLabel(Number(day.slice(0, 4)), Number(day.slice(5, 7)), Number(day.slice(8)))
+const timeOf = ({ startTime: start, endTime: end }: AgendaEvent) =>
+  end ? t('home.agenda.time', { start, end }) : t('home.agenda.timeStart', { start })
 ---
 
 {
-  part === 'heading' && (
+  part === 'heading' && block && events.length > 0 && (
     <header class="heading">
       <Eyebrow icon="calendar_month" tone="secondary" size="sm">
-        {t('home.agenda.kicker')}
+        {block.kicker}
       </Eyebrow>
       <h2 id="agenda-heading" class="heading-title">
-        {AGENDA_MONTHS.map((month) => (
-          <span data-agenda-title={pad(month)} hidden={pad(month) !== initialMonth}>
-            {t('home.agenda.title', { month: monthLabel(AGENDA_YEAR, month) })}
+        {months.map(({ key, year, month }) => (
+          <span data-agenda-title={key} hidden={key !== initialMonth}>
+            {t('home.agenda.title', { month: monthLabel(year, month) })}
           </span>
         ))}
       </h2>
-      <p class="heading-lead">{t('home.agenda.lead')}</p>
+      <p class="heading-lead">{block.lead}</p>
     </header>
   )
 }
 
 {
-  part === 'calendar' && (
+  part === 'calendar' && events.length > 0 && (
     <Card as="section" id="agenda" tone="low" padding="lg" class="agenda" aria-labelledby="agenda-heading">
       <div class="calendar">
-        {AGENDA_MONTHS.map((month, index) => {
-          const grid = monthGrid(AGENDA_YEAR, month)
-          const prev = AGENDA_MONTHS[index - 1]
-          const next = AGENDA_MONTHS[index + 1]
+        {months.map(({ key, year, month }, index) => {
+          const grid = monthGrid(year, month)
+          const prev = months[index - 1]?.key
+          const next = months[index + 1]?.key
           return (
-            <div data-agenda-month={pad(month)} hidden={pad(month) !== initialMonth}>
+            <div data-agenda-month={key} hidden={key !== initialMonth}>
               <div class="month-head">
                 <h3 class="month-title">
                   <Icon name="calendar_month" size={20} />
-                  {monthLabel(AGENDA_YEAR, month)}
+                  {monthLabel(year, month)}
                 </h3>
                 <div class="month-nav">
                   <IconButton
                     icon="chevron_left"
                     label={t('home.agenda.prevMonth')}
                     disabled={!prev}
-                    data-agenda-goto={prev ? pad(prev) : undefined}
+                    data-agenda-goto={prev}
                   />
                   <IconButton
                     icon="chevron_right"
                     label={t('home.agenda.nextMonth')}
                     disabled={!next}
-                    data-agenda-goto={next ? pad(next) : undefined}
+                    data-agenda-goto={next}
                   />
                 </div>
               </div>
@@ -86,17 +89,18 @@ const dateOf = (id: AgendaEventId) =>
                   <span class="day outside">{day}</span>
                 ))}
                 {grid.days.map((day) => {
-                  const id = `${pad(month)}-${pad(day)}` as AgendaEventId
-                  return eventIds.has(id) ? (
+                  const date = `${key}-${pad(day)}`
+                  const titles = events.filter((event) => event.day === date).map((event) => event.title)
+                  return titles.length > 0 ? (
                     <span class="day">
                       <button
                         type="button"
                         class="event-day"
-                        data-agenda-day={id}
-                        aria-pressed={id === featured.id ? 'true' : 'false'}
+                        data-agenda-day={date}
+                        aria-pressed={date === initialDay ? 'true' : 'false'}
                         aria-label={t('home.agenda.dayAria', {
-                          date: dateOf(id),
-                          title: t(`${event(id)}.title`),
+                          date: dateOf(date),
+                          title: titles.join(', '),
                         })}
                       >
                         {day}
@@ -126,28 +130,32 @@ const dateOf = (id: AgendaEventId) =>
       </div>
 
       <div class="detail" aria-live="polite">
-        {AGENDA_EVENTS.map(({ id }) => (
-          <article class="event" data-agenda-event={id} hidden={id !== featured.id}>
+        {events.map((event) => (
+          <article class="event" data-agenda-event={event.day} hidden={event.day !== initialDay}>
             <div class="event-body">
               <div class="event-top">
-                <Badge icon="event_available" tone="accent-soft">
-                  {t(`${event(id)}.tag`)}
-                </Badge>
-                <span class="event-date">{dateOf(id)}</span>
+                {event.tag && (
+                  <Badge icon="event_available" tone="accent-soft">
+                    {event.tag}
+                  </Badge>
+                )}
+                <span class="event-date">{dateOf(event.day)}</span>
               </div>
-              <p class="event-time">{t(`${event(id)}.time`)}</p>
-              <h3 class="event-title">{t(`${event(id)}.title`)}</h3>
+              <p class="event-time">{timeOf(event)}</p>
+              <h3 class="event-title">{event.title}</h3>
               <p class="event-location">
                 <Icon name="location_on" size={20} class="location-icon" />
-                {t(`${event(id)}.location`)}
+                {event.location}
               </p>
-              <p class="event-description">{t(`${event(id)}.description`)}</p>
+              <p class="event-description">{event.description}</p>
             </div>
             <div class="event-foot">
-              <p class="event-note">
-                <Icon name="check_circle" size={20} class="note-icon" />
-                {t(`${event(id)}.note`)}
-              </p>
+              {event.note && (
+                <p class="event-note">
+                  <Icon name="check_circle" size={20} class="note-icon" />
+                  {event.note}
+                </p>
+              )}
               <Button size="lg" iconEnd="arrow_forward" href={pageHref('contacto', undefined, 'info')}>
                 {t('home.agenda.moreInfo')}
               </Button>
@@ -311,6 +319,8 @@ const dateOf = (id: AgendaEventId) =>
 
   .detail {
     display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .event {

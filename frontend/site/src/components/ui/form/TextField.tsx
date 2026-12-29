@@ -1,18 +1,19 @@
 import { Form, Input } from 'antd'
 import type { Rule } from 'antd/es/form'
+import type { NamePath } from 'antd/es/form/interface'
 import type { ReactNode } from 'react'
 import { MaterialIcon } from '../icons/MaterialIcon'
 import styles from './fields.module.css'
 
 interface TextFieldProps {
-  name: string
+  name: NamePath
   label: ReactNode
   /** Texto pequeño a la derecha de la etiqueta («Libre elección», «*Obligatorio»…). */
   hint?: ReactNode
   rules?: Rule[]
   placeholder?: string
   icon?: string
-  type?: 'text' | 'email' | 'tel'
+  type?: 'text' | 'email' | 'tel' | 'url' | 'date' | 'time'
   autoComplete?: string
   inputMode?: 'text' | 'email' | 'tel'
   maxLength?: number
