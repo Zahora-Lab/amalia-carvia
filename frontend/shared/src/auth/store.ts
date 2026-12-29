@@ -41,6 +41,34 @@ export function initAuth(): void {
   supabase.auth.onAuthStateChange((_event, session) => applySession(session))
 }
 
+/** Entra con correo y contraseña. Devuelve `false` si no coinciden (sin decir cuál falla). */
+export async function signIn(email: string, password: string): Promise<boolean> {
+  const { error } = await getSupabase().auth.signInWithPassword({ email, password })
+  if (!error) return true
+  // Una cuenta sin confirmar se trata igual: la pantalla no revela qué correos existen.
+  if (
+    isAuthApiError(error) &&
+    ['invalid_credentials', 'email_not_confirmed'].includes(String(error.code))
+  ) {
+    return false
+  }
+  throw error
+}
+
+export type PasswordProblem = 'weak' | 'same' | 'reauthenticate' | 'failed'
+
+const PASSWORD_PROBLEMS: Record<string, PasswordProblem> = {
+  weak_password: 'weak',
+  same_password: 'same',
+  reauthentication_needed: 'reauthenticate',
+}
+
+/** Crea o cambia la contraseña de la sesión actual. Devuelve el problema, si lo hay. */
+export async function changePassword(password: string): Promise<PasswordProblem | null> {
+  const { error } = await getSupabase().auth.updateUser({ password })
+  return error ? (PASSWORD_PROBLEMS[String(error.code)] ?? 'failed') : null
+}
+
 /**
  * Envía el enlace de acceso. Un correo sin cuenta no da error (ni recibe nada): así la pantalla
  * no revela qué correos están habilitados.

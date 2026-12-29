@@ -21,7 +21,8 @@ desarrollador (issue #5). La web es estática y el contenido estaba en i18n y en
 - **Publicación.** Guardar llama al deploy hook del hosting, que regenera la web. El build pide el
   contenido a la API (`PUBLIC_CMS_ENABLED=true`) y falla si no responde: se queda la versión
   anterior en lugar de volver a los textos iniciales.
-- **Acceso.** Enlace por correo, sin contraseñas ni registro. Roles `admin` y `superadmin` en
+- **Acceso.** Correo y contraseña, sin registro. La primera vez, o si se olvida, se entra con un
+  enlace por correo y se crea la contraseña en el panel. El candado del pie lleva a `/admin/`. Roles `admin` y `superadmin` en
   `app_metadata` (ADR 0005). RLS mira además la cuenta, no solo el token: retirar un acceso impide
   escribir en el acto.
 - **API en Vercel**, como segundo proyecto del mismo repositorio (`backend/`): no hace falta otro

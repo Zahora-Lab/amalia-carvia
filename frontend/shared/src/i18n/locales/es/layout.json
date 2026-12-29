@@ -42,7 +42,8 @@
     "copyright": "© {{year}} Asociación Feminista Amalia Carvia. Construyendo dignidad y memoria.",
     "privacy": "Privacidad",
     "cookies": "Cookies",
-    "accessibility": "Accesibilidad"
+    "accessibility": "Accesibilidad",
+    "admin": "Acceso de administración"
   },
   "legal": {
     "ok": "Entendido",
