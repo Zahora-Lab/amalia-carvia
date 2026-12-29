@@ -43,6 +43,8 @@ Las páginas solo componen componentes de sección. Si un componente de sección
 - Contenido editable: las secciones lo piden con `getBlock('<bloque>')` de `src/cms/content.ts`
   (`null` si está oculto); nunca con `t()`. Los textos de i18n de esos bloques son su contenido
   inicial (`src/cms/defaults.ts`). Campo nuevo: `blocks.json` + `defaults.ts` + etiqueta en `cms.json`.
+  Noticias, agenda y documentos se piden con `getCollection('<colección>')`; sus campos están en
+  `collections.json` y son columnas (campo nuevo: también una migración).
 - Datos sin texto (ids, iconos, fechas, imágenes): `src/data/*.ts`. El texto de cada elemento se
   busca en i18n por su id.
 - Iconos Material Symbols autoalojados y recortados: `<Icon name="…">` en `.astro` y

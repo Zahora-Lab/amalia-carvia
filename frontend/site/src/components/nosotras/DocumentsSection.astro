@@ -1,8 +1,8 @@
 ---
-import { getBlock } from '../../cms/content'
+import { getBlock, getCollection } from '../../cms/content'
 import { DOCUMENTS } from '../../data/nosotras'
 import { t } from '../../i18n'
-import { documentHref, documentTag } from '../../lib/documents'
+import { documentHref, documentReference, documentTag } from '../../lib/documents'
 import Button from '../ui/Button.astro'
 import Dialog from '../ui/Dialog.astro'
 import Icon from '../ui/Icon.astro'
@@ -10,9 +10,12 @@ import InfoCard from '../ui/InfoCard.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
 
 const block = await getBlock('nosotras.documents')
-const documents = (block?.items ?? []).map((item) => ({
+const items = block ? await getCollection('documents') : []
+const ICONS: Record<string, string> = { acta: 'assignment', comunicado: 'campaign' }
+const documents = items.map((item) => ({
   ...item,
-  icon: DOCUMENTS.find((doc) => doc.id === item.id)?.icon ?? 'description',
+  icon: DOCUMENTS.find((doc) => doc.id === item.id)?.icon ?? ICONS[item.type] ?? 'description',
+  reference: documentReference(item),
   tag: documentTag(item),
   href: documentHref(item),
 }))
@@ -31,12 +34,13 @@ const documents = (block?.items ?? []).map((item) => ({
           )}
         </SectionHeader>
 
+        {documents.length === 0 && <p class="empty">{t('nosotras.documents.empty')}</p>}
         <div class="grid">
           {documents.map((doc) => (
             <InfoCard icon={doc.icon} meta={doc.tag} title={doc.title}>
               {doc.description}
               <span slot="footer" class="card-footer">
-                <span class="footer-meta">{doc.footerMeta}</span>
+                <span class="footer-meta">{doc.reference}</span>
                 <Button
                   variant="tonal"
                   size="sm"
@@ -65,7 +69,7 @@ const documents = (block?.items ?? []).map((item) => ({
       <div class="dialog-body">
         <div class="dialog-meta">
           <span class="size">{doc.tag}</span>
-          <span>{doc.footerMeta}</span>
+          <span>{doc.reference}</span>
         </div>
         <p class="dialog-description">{doc.description}</p>
         {doc.sections.map((section) => (
@@ -113,6 +117,10 @@ const documents = (block?.items ?? []).map((item) => ({
   .updated-icon,
   .pdf-icon {
     color: var(--color-primary);
+  }
+
+  .empty {
+    color: var(--color-on-surface-variant);
   }
 
   .grid {
@@ -207,13 +215,21 @@ const documents = (block?.items ?? []).map((item) => ({
       padding-block: var(--space-16);
     }
 
-    .grid {
+    .empty {
+    color: var(--color-on-surface-variant);
+  }
+
+  .grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (min-width: 1024px) {
-    .grid {
+    .empty {
+    color: var(--color-on-surface-variant);
+  }
+
+  .grid {
       grid-template-columns: repeat(4, 1fr);
     }
   }

@@ -1,6 +1,7 @@
 ---
-import { getBlock } from '../../cms/content'
+import { getBlock, getCollection } from '../../cms/content'
 import { t } from '../../i18n'
+import { readTime, shortDate } from '../../lib/news'
 import Card from '../ui/Card.astro'
 import Carousel from '../ui/Carousel.astro'
 import Icon from '../ui/Icon.astro'
@@ -8,7 +9,7 @@ import IconButton from '../ui/IconButton.astro'
 import NewsDialog from './NewsDialog.astro'
 
 const block = await getBlock('home.news')
-const news = block?.items ?? []
+const news = block ? await getCollection('news') : []
 const featured = news.find((item) => item.featured) ?? news[0]
 const others = news.filter((item) => item !== featured)
 ---
@@ -36,7 +37,7 @@ const others = news.filter((item) => item !== featured)
           <div class="featured-body">
             <p class="meta">
               <span class="category">{featured.category}</span>
-              <span>{featured.date}</span>
+              <span>{shortDate(featured.published_on)}</span>
             </p>
             <h3 class="featured-title">
               <button type="button" class="stretched" data-open-dialog={`noticia-${featured.id}`}>
@@ -55,7 +56,7 @@ const others = news.filter((item) => item !== featured)
                 {t('home.news.readFull')}
                 <Icon name="open_in_new" size={16} />
               </span>
-              <span class="read-time">{featured.readTime}</span>
+              <span class="read-time">{readTime(featured.paragraphs)}</span>
             </div>
           </div>
         </article>
@@ -89,7 +90,7 @@ const others = news.filter((item) => item !== featured)
                   <li class="mini">
                     <p class="meta mini-meta">
                       <span class="category">{news.category}</span>
-                      <span>{news.date}</span>
+                      <span>{shortDate(news.published_on)}</span>
                     </p>
                     <h4 class="mini-title">
                       <button type="button" class="stretched" data-open-dialog={`noticia-${news.id}`}>

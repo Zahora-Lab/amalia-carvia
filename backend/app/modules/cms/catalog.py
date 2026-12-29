@@ -23,7 +23,7 @@ from pydantic import TypeAdapter
 from pydantic import create_model
 
 Page = Literal["inicio", "nosotras", "contacto"]
-ContentType = Literal["text", "media", "calendar", "form", "files"]
+ContentType = Literal["text", "media", "form"]
 FieldType = Literal[
     "text",
     "textarea",
@@ -37,30 +37,31 @@ FieldType = Literal[
     "phone",
     "email",
     "url",
+    "select",
 ]
 
 
-class _Spec(BaseModel):
+class Spec(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-class FieldSpec(_Spec):
+class FieldSpec(Spec):
     type: FieldType
     required: bool = False
     max: int | None = None
+    # Valores de un `select`.
+    options: list[str] | None = None
 
 
-class ItemsSpec(_Spec):
+class ItemsSpec(Spec):
     canAdd: bool  # noqa: N815 - nombre compartido con el frontend
-    # Los elementos nuevos se añaden al principio de la lista (solo lo usa el panel).
-    newFirst: bool = False  # noqa: N815
     max: int
     fields: dict[str, FieldSpec]
     # Elementos fijos: se editan u ocultan, pero no se añaden ni se borran.
     ids: list[str] | None = None
 
 
-class BlockSpec(_Spec):
+class BlockSpec(Spec):
     page: Page
     type: ContentType
     fields: dict[str, FieldSpec]
@@ -91,7 +92,7 @@ def safe_url(value: str) -> str:
     raise ValueError("La dirección debe empezar por https://")
 
 
-class _Content(BaseModel):
+class Content(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
@@ -100,7 +101,7 @@ ShortText = Annotated[str, Field(max_length=300)]
 LongText = Annotated[str, Field(max_length=5000)]
 
 
-class MediaItem(_Content):
+class MediaItem(Content):
     type: Literal["image", "video"]
     src: SafeUrl
     # Obligatorio: lo leen los lectores de pantalla.
@@ -109,13 +110,19 @@ class MediaItem(_Content):
     subtitle: ShortText = ""
 
 
-class Attachment(_Content):
-    url: SafeUrl
+PUBLIC_BUCKET = "cms"
+PRIVATE_BUCKET = "cms-private"
+
+
+class Attachment(Content):
+    bucket: Literal["cms", "cms-private"]
+    # El nombre que genera el panel al subirlo.
+    path: Annotated[str, Field(pattern=r"^[0-9a-f-]{36}\.[a-z]{3,4}$")]
     name: Annotated[str, Field(min_length=1, max_length=200)]
     size: Annotated[int, Field(ge=0, le=52_428_800)]
 
 
-class Section(_Content):
+class Section(Content):
     heading: Annotated[str, Field(min_length=1, max_length=300)]
     body: LongText = ""
 
@@ -157,6 +164,10 @@ def _either(annotation: Any) -> Callable[[FieldSpec], tuple[Any, Any]]:
     return build
 
 
+def _select(spec: FieldSpec) -> tuple[Any, Any]:
+    return Literal[tuple(spec.options or ())], ...
+
+
 _BUILDERS: dict[FieldType, Callable[[FieldSpec], tuple[Any, Any]]] = {
     "text": _string(300),
     "textarea": _string(5000),
@@ -170,19 +181,25 @@ _BUILDERS: dict[FieldType, Callable[[FieldSpec], tuple[Any, Any]]] = {
     "phone": _either(Annotated[str, Field(pattern=r"^\+?[0-9 ]{6,20}$")]),
     "email": _either(EmailStr),
     "url": _either(SafeUrl),
+    "select": _select,
 }
 
 
+def field_definitions(fields: dict[str, FieldSpec]) -> dict[str, Any]:
+    """Campos del catálogo en el formato de `pydantic.create_model`."""
+    return {name: _BUILDERS[spec.type](spec) for name, spec in fields.items()}
+
+
 def _build_model(name: str, spec: BlockSpec) -> type[BaseModel]:
-    fields: dict[str, Any] = {key: _BUILDERS[f.type](f) for key, f in spec.fields.items()}
+    fields = field_definitions(spec.fields)
     if spec.items is not None:
         item_id: Any = Annotated[str, Field(pattern=r"^[a-z0-9-]{1,64}$")]
         item_fields: dict[str, Any] = {
             "id": (item_id, ...),
             "hidden": (bool, False),
-            **{key: _BUILDERS[f.type](f) for key, f in spec.items.fields.items()},
+            **field_definitions(spec.items.fields),
         }
-        item = create_model(f"{name}.item", __base__=_Content, **item_fields)
+        item = create_model(f"{name}.item", __base__=Content, **item_fields)
         ids = spec.items.ids
 
         def check_ids(items: list[Any]) -> list[Any]:
@@ -201,7 +218,7 @@ def _build_model(name: str, spec: BlockSpec) -> type[BaseModel]:
             ],
             ...,
         )
-    return create_model(name, __base__=_Content, **fields)
+    return create_model(name, __base__=Content, **fields)
 
 
 _MODELS = {name: _build_model(name, spec) for name, spec in BLOCKS.items()}

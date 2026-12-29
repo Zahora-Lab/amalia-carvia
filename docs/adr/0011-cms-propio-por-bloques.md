@@ -7,9 +7,17 @@ desarrollador (issue #5). La web es estática y el contenido estaba en i18n y en
 - **Bloques.** Cada página se divide en bloques (`home.news`, `nosotras.documents`…). Un único
   catálogo, `backend/app/modules/cms/blocks.json`, define sus campos: lo usan la API para validar,
   el panel para pintar el formulario y la web para los tipos.
-- **Datos.** Una fila por bloque en `cms_blocks`, con su contenido en `jsonb` (incluida la lista de
-  noticias, eventos…). Un bloque sin fila muestra su contenido inicial (i18n), así que no hay que
-  volcar nada al empezar. `version` evita que dos personas se pisen los cambios.
+- **Colecciones.** Lo que crece y tiene fechas o tipos va en su propia tabla, una fila por elemento:
+  `news`, `agenda_events` (taller, curso, evento, convocatoria) y `documents` (acta, interno,
+  comunicado, general). Sus campos están en `backend/app/modules/collections/collections.json`, con
+  los mismos usos que el catálogo de bloques. El bloque de cada sección solo guarda su cabecera.
+- **Documentos internos.** Solo los ven las admins, en el panel. RLS no los devuelve al público y su
+  archivo está en un bucket privado (`cms-private`), con enlaces firmados que caducan. La base de
+  datos impide que un interno tenga el archivo en el bucket público, y al revés: cambiar un documento
+  entre interno y público obliga a volver a subirlo y borra el anterior.
+- **Datos de los bloques.** Una fila por bloque en `cms_blocks`, con su contenido en `jsonb`. Un
+  bloque sin fila muestra su contenido inicial (i18n), así que no hay que volcar nada al empezar.
+  `version` evita que dos personas se pisen los cambios, también en las colecciones.
 - **Publicación.** Guardar llama al deploy hook del hosting, que regenera la web. El build pide el
   contenido a la API (`PUBLIC_CMS_ENABLED=true`) y falla si no responde: se queda la versión
   anterior en lugar de volver a los textos iniciales.
@@ -24,8 +32,10 @@ desarrollador (issue #5). La web es estática y el contenido estaba en i18n y en
   es una herramienta interna, no contenido, y las páginas públicas no cargan nada de ella.
 - **Sin HTML en los contenidos**: texto escapado y, donde hace falta, `**negrita**`.
 
-**Consecuencias.** Añadir un campo es añadirlo al catálogo, a su texto inicial, a su etiqueta y a la
-sección que lo pinta; los tests avisan si falta algo. Los cambios tardan lo que tarde el despliegue.
-Los archivos que se dejan de usar siguen en Storage. Quedan fuera el aviso del 016 (fijo a
-propósito), los textos legales, el pie y el formulario de alta. El formulario de contacto sigue sin
-enviar nada: el CMS solo cambia sus textos y motivos.
+**Consecuencias.** Añadir un campo es añadirlo al catálogo (en una colección, también una
+migración), a su texto inicial, a su etiqueta y a la sección que lo pinta; los tests avisan si falta
+algo. Los cambios tardan lo que tarde el despliegue. Las noticias, actividades y documentos de
+ejemplo solo se ven con el CMS apagado: al encenderlo, las tablas empiezan vacías. Las fotos que se
+dejan de usar siguen en Storage; los archivos de documentos, no. Quedan fuera el aviso del 016 (fijo
+a propósito), los textos legales, el pie y el formulario de alta. El formulario de contacto sigue
+sin enviar nada: el CMS solo cambia sus textos y motivos.

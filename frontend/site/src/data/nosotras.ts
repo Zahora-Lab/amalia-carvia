@@ -37,11 +37,27 @@ export const COMMISSIONS = [
 ] as const
 
 export const DOCUMENTS = [
-  { id: 'estatutos', icon: 'description', fileName: 'Estatutos_Asociacion_Amalia_Carvia_2024.txt' },
-  { id: 'actas', icon: 'assignment', fileName: 'Actas_Asamblearias_Amalia_Carvia_2024.txt' },
-  { id: 'decalogo', icon: 'handshake', fileName: 'Decalogo_Etico_Convivencia_Carvia.txt' },
+  {
+    id: 'estatutos',
+    type: 'general',
+    icon: 'description',
+    fileName: 'Estatutos_Asociacion_Amalia_Carvia_2024.txt',
+  },
+  {
+    id: 'actas',
+    type: 'acta',
+    icon: 'assignment',
+    fileName: 'Actas_Asamblearias_Amalia_Carvia_2024.txt',
+  },
+  {
+    id: 'decalogo',
+    type: 'general',
+    icon: 'handshake',
+    fileName: 'Decalogo_Etico_Convivencia_Carvia.txt',
+  },
   {
     id: 'memoria-economica',
+    type: 'general',
     icon: 'account_balance_wallet',
     fileName: 'Memoria_Economica_Transparente_2023.txt',
   },

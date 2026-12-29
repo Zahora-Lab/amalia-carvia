@@ -1,7 +1,8 @@
 import { getSupabase } from '@repo/shared/supabase'
 import type { Attachment, MediaItem } from './catalog'
 
-const BUCKET = 'cms'
+type Bucket = Attachment['bucket']
+
 const MAX_BYTES = 50 * 1024 * 1024
 
 /** Formatos admitidos (los mismos que el bucket `cms`). Por extensión: algunos no traen tipo. */
@@ -43,7 +44,7 @@ export class UploadError extends Error {
   }
 }
 
-async function upload(file: File, types: Record<string, string>) {
+async function upload(file: File, types: Record<string, string>, bucketName: Bucket) {
   const extension = file.name.split('.').at(-1)?.toLowerCase() ?? ''
   const contentType = types[extension]
   if (!contentType) throw new UploadError('badType', file.name)
@@ -51,21 +52,34 @@ async function upload(file: File, types: Record<string, string>) {
 
   // Nombre propio: dos archivos llamados igual no se pisan y la dirección no revela el original.
   const path = `${crypto.randomUUID()}.${extension}`
-  const bucket = getSupabase().storage.from(BUCKET)
+  const bucket = getSupabase().storage.from(bucketName)
   // Se envía como Blob para que el tipo sea el de la lista y no el que diga el navegador.
   const body = new Blob([file], { type: contentType })
-  const { error } = await bucket.upload(path, body, { contentType, cacheControl: '31536000' })
+  // Un documento se puede retirar o pasar a interno: las copias en caché duran poco.
+  const cacheControl = types === FILE_TYPES ? '3600' : '31536000'
+  const { error } = await bucket.upload(path, body, { contentType, cacheControl })
   if (error) throw new UploadError('failed', file.name)
-  return { url: bucket.getPublicUrl(path).data.publicUrl, contentType }
+  return { path, contentType }
 }
 
 export async function uploadMedia(file: File): Promise<MediaItem> {
-  const { url, contentType } = await upload(file, MEDIA_TYPES)
+  const { path, contentType } = await upload(file, MEDIA_TYPES, 'cms')
   const type = contentType.startsWith('video/') ? 'video' : 'image'
-  return { type, src: url, alt: '', title: '', subtitle: '' }
+  return { type, src: publicUrl(path), alt: '', title: '', subtitle: '' }
 }
 
-export async function uploadAttachment(file: File): Promise<Attachment> {
-  const { url } = await upload(file, FILE_TYPES)
-  return { url, name: file.name.slice(-200), size: file.size }
+export async function uploadAttachment(file: File, bucket: Bucket): Promise<Attachment> {
+  const { path } = await upload(file, FILE_TYPES, bucket)
+  return { bucket, path, name: file.name.slice(-200), size: file.size }
+}
+
+const publicUrl = (path: string) =>
+  getSupabase().storage.from('cms').getPublicUrl(path).data.publicUrl
+
+/** Dirección para abrir un adjunto desde el panel; la de los internos caduca en una hora. */
+export async function attachmentUrl({ bucket, path }: Attachment): Promise<string> {
+  if (bucket === 'cms') return publicUrl(path)
+  const { data, error } = await getSupabase().storage.from(bucket).createSignedUrl(path, 3600)
+  if (error) throw error
+  return data.signedUrl
 }

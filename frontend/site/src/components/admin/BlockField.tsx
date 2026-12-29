@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { FieldSpec, FieldType } from '../../cms/catalog'
-import { fieldLabel } from '../../cms/labels'
+import { fieldLabel, optionLabel } from '../../cms/labels'
+import { SelectField } from '../ui/form/SelectField'
 import { TextAreaField } from '../ui/form/TextAreaField'
 import { TextField } from '../ui/form/TextField'
 import { ToggleField } from '../ui/form/ToggleField'
@@ -44,7 +45,16 @@ export function BlockField({ field, spec, item }: BlockFieldProps) {
         />
       )
     case 'file':
-      return <AttachmentField name={name} label={label} />
+      return <AttachmentField name={field} label={label} />
+    case 'select':
+      return (
+        <SelectField
+          name={name}
+          label={label}
+          rules={rules(spec)}
+          options={(spec.options ?? []).map((value) => ({ value, label: optionLabel(value) }))}
+        />
+      )
     case 'sections':
       return <SectionsField name={name} label={label} max={spec.max ?? 30} />
     case 'toggle':

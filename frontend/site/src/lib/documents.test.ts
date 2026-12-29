@@ -1,20 +1,35 @@
-import { describe, expect, it } from 'vitest'
-import { type DocumentItem, documentHref, documentTag, generatedDocuments } from './documents'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('@repo/shared', async (original) => ({
+  ...(await original<object>()),
+  getEnv: () => ({ supabaseUrl: 'https://x.supabase.co' }),
+}))
+
+import {
+  type DocumentItem,
+  documentHref,
+  documentReference,
+  documentTag,
+  generatedDocuments,
+} from './documents'
 
 const base: DocumentItem = {
   id: 'nuevo',
-  hidden: false,
+  type: 'general',
   title: 'Acta',
   description: '',
-  footerMeta: '',
+  reference: '',
+  document_date: '',
   file: null,
   sections: [],
 }
-const file = { url: 'https://x.supabase.co/cms/a.pdf', name: 'Acta de enero.pdf', size: 1_500_000 }
+const file = { bucket: 'cms' as const, path: 'a.pdf', name: 'Acta de enero.pdf', size: 1_500_000 }
 
 describe('documentos', () => {
   it('descarga el archivo con su nombre original', () => {
-    expect(documentHref({ ...base, file })).toBe(`${file.url}?download=Acta%20de%20enero.pdf`)
+    expect(documentHref({ ...base, file })).toBe(
+      'https://x.supabase.co/storage/v1/object/public/cms/a.pdf?download=Acta%20de%20enero.pdf',
+    )
     expect(documentTag({ ...base, file })).toBe('PDF · 1,4 MB')
   })
 
@@ -23,6 +38,13 @@ describe('documentos', () => {
     expect(documentHref(item)).toBe('/documentos/nuevo.txt')
     expect(documentTag(item)).toBe('TXT · 1 KB')
     expect(generatedDocuments([item, { ...item, file }])).toHaveLength(1)
+  })
+
+  it('indica el tipo, salvo en los generales, la referencia y la fecha', () => {
+    expect(documentReference({ ...base, reference: 'Rev. 2024' })).toBe('Rev. 2024')
+    expect(documentReference({ ...base, type: 'acta', document_date: '2027-01-15' })).toBe(
+      'Acta • 15 ene 2027',
+    )
   })
 
   it('sin archivo ni texto no hay descarga', () => {

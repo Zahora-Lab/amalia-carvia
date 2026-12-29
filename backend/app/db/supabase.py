@@ -40,6 +40,8 @@ def anon_client(settings: Settings) -> Client:
 def user_client(settings: Settings, access_token: str) -> Client:
     client = anon_client(settings)
     client.postgrest.auth(access_token)
+    # Storage aún no se ha creado: tomará esta cabecera y aplicará también las políticas.
+    client.options.headers["Authorization"] = f"Bearer {access_token}"
     return client
 
 

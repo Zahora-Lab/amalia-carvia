@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "cms_blocks": {
+            "agenda_events": {
+                  Row: {
+                    "created_at": string,"day": string,"description": string,"end_time": string | null,"featured": boolean,"hidden": boolean,"id": string,"location": string,"note": string,"start_time": string,"title": string,"type": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"day": string,"description"?: string,"end_time"?: string | null,"featured"?: boolean,"hidden"?: boolean,"id"?: string,"location": string,"note"?: string,"start_time": string,"title": string,"type": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"day"?: string,"description"?: string,"end_time"?: string | null,"featured"?: boolean,"hidden"?: boolean,"id"?: string,"location"?: string,"note"?: string,"start_time"?: string,"title"?: string,"type"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"cms_blocks": {
                   Row: {
                     "content": NonNullable<Json>,"created_at": string,"hidden": boolean,"id": string,"updated_at": string,"updated_by": string | null,"version": number
                   }
@@ -33,6 +47,34 @@ export type Database = {
                   }
                   Update: {
                     "content"?: NonNullable<Json>,"created_at"?: string,"hidden"?: boolean,"id"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"documents": {
+                  Row: {
+                    "created_at": string,"description": string,"document_date": string | null,"file": Json | null,"hidden": boolean,"id": string,"reference": string,"sections": NonNullable<Json>,"title": string,"type": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"description"?: string,"document_date"?: string | null,"file"?: Json | null,"hidden"?: boolean,"id"?: string,"reference"?: string,"sections"?: NonNullable<Json>,"title": string,"type": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"description"?: string,"document_date"?: string | null,"file"?: Json | null,"hidden"?: boolean,"id"?: string,"reference"?: string,"sections"?: NonNullable<Json>,"title"?: string,"type"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"news": {
+                  Row: {
+                    "author": string,"category": string,"created_at": string,"featured": boolean,"hidden": boolean,"id": string,"media": NonNullable<Json>,"paragraphs": (string)[],"published_on": string,"summary": string,"title": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author"?: string,"category"?: string,"created_at"?: string,"featured"?: boolean,"hidden"?: boolean,"id"?: string,"media"?: NonNullable<Json>,"paragraphs"?: (string)[],"published_on": string,"summary": string,"title": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "author"?: string,"category"?: string,"created_at"?: string,"featured"?: boolean,"hidden"?: boolean,"id"?: string,"media"?: NonNullable<Json>,"paragraphs"?: (string)[],"published_on"?: string,"summary"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
                   }
                   Relationships: [
                     

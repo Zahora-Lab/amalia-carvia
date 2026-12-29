@@ -5,3 +5,4 @@ import type { BlockId } from './catalog'
 export const blockTitle = (id: BlockId) => t(`cms.blocks.${id}.title`)
 export const blockHelp = (id: BlockId) => t(`cms.blocks.${id}.help`)
 export const fieldLabel = (name: string) => t(`cms.fields.${name}` as 'cms.fields.title')
+export const optionLabel = (value: string) => t(`cms.options.${value}` as 'cms.options.taller')

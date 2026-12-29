@@ -24,10 +24,8 @@
     "items": {
       "cronica-8m": {
         "category": "Asamblea & Calle",
-        "date": "Octubre 2024",
         "title": "Crónica del 8M y manifiesto de la asamblea vecinal",
         "summary": "Evaluación colectiva del despliegue en barrios, fondos de resistencia y próximas acciones reivindicativas. Balance exhaustivo y acuerdos asamblearios para la autogestión de recursos.",
-        "readTime": "4 min de lectura",
         "author": "Comisión de Acción Política",
         "paragraphs": [
           "Tras semanas de asambleas abiertas y trabajo en red con colectivos de base en toda la Bahía de Cádiz, compartimos el balance detallado de la movilización general y los acuerdos aprobados para fortalecer nuestra caja de apoyo mutuo.",
@@ -37,10 +35,8 @@
       },
       "club-lectura": {
         "category": "Cultura Crítica",
-        "date": "Nov 2024",
         "title": "Club de Lectura 2024: Textos de María Cambrils y Carvia",
         "summary": "Inscripciones abiertas para el ciclo trimestral de pensamiento feminista de entreguerras.",
-        "readTime": "3 min de lectura",
         "author": "Biblioteca Popular Violeta",
         "paragraphs": [
           "Iniciamos un nuevo ciclo trimestral del Club de Lectura Crítica dedicado a rescatar la voz de las pioneras del feminismo republicano y socialista en España: Amalia Carvia, María Cambrils y Carmen de Burgos.",
@@ -50,10 +46,8 @@
       },
       "trabajadoras-hogar": {
         "category": "Red de Apoyo",
-        "date": "En curso",
         "title": "Campaña de asesoramiento a trabajadoras del hogar",
         "summary": "Acompañamiento en el registro de altas, cotización por desempleo y prevención de abusos.",
-        "readTime": "5 min de lectura",
         "author": "Comisión Jurídica",
         "paragraphs": [
           "Ponemos en marcha una campaña permanente de información y acompañamiento laboral dirigida a empleadas del hogar y cuidadoras internas o por horas en la provincia.",
@@ -63,10 +57,8 @@
       },
       "maestras-librepensadoras": {
         "category": "Memoria Histórica",
-        "date": "Oct 2024",
         "title": "Homenaje a las maestras librepensadoras de Andalucía",
         "summary": "Rescatamos documentos inéditos del archivo histórico sobre las escuelas laicas de 1902.",
-        "readTime": "4 min de lectura",
         "author": "Archivo Amalia Carvia",
         "paragraphs": [
           "La Comisión de Formación y Archivo ha culminado la catalogación de veinticuatro cartas y artículos publicados en la prensa obrera gaditana entre 1897 y 1918 por Amalia Carvia Bernal y sus compañeras de la Unión Femenina.",
@@ -74,7 +66,8 @@
           "La exposición itinerante recorrerá centros sociales y bibliotecas municipales durante todo el invierno."
         ]
       }
-    }
+    },
+    "readTime": "{{minutes}} min de lectura"
   },
   "invitation": {
     "kicker": "Construcción Colectiva",
@@ -158,56 +151,48 @@
     "moreInfo": "Más info, contáctanos",
     "events": {
       "10-10": {
-        "tag": "Acogida Abierta",
         "title": "Asamblea de Bienvenida y Acogida de Otoño",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Encuentro abierto para nuevas compañeras interesadas en conocer las comisiones de trabajo, el funcionamiento horizontal y la Biblioteca Popular Violeta.",
         "note": "Aforo libre · Espacio con ludoteca infantil"
       },
       "10-24": {
-        "tag": "Memoria Histórica",
         "title": "Presentación del Archivo Epistolar de Amalia Carvia",
         "location": "Centro Social y retransmisión Jitsi",
         "description": "Recorrido documental por los manuscritos de 1897–1918 sobre el sufragismo gaditano y las escuelas laicas de Andalucía.",
         "note": "Entrada gratuita · Material impreso disponible"
       },
       "11-07": {
-        "tag": "Círculo de Cuidados",
         "title": "Círculo de Escucha y Apoyo Mutuo",
         "location": "Sede Social Amalia Carvia (Sala Íntima)",
         "description": "Espacio confidencial y acompañado entre mujeres para compartir vivencias cotidianas, sostener procesos vitales y tejer red barrial.",
         "note": "Confidencial y gratuito · Facilitado por comisión de cuidados"
       },
       "11-14": {
-        "tag": "Próximo Evento Destacado",
         "title": "Taller de Autodefensa Jurídica Laboral",
         "location": "Sede Social Amalia Carvia (Sala Polivalente), y retransmisión segura online",
         "description": "Sesión práctica guiada por abogadas laboralistas para la revisión de nóminas, falsos autónomos, licencias de conciliación y herramientas colectivas ante despidos injustificados. Abierto y gratuito.",
         "note": "Inscripción previa no obligatoria · Aforo libre"
       },
       "11-21": {
-        "tag": "Acción Política",
         "title": "Taller de Cartelería y Preparación del 25N",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Jornada creativa y organizativa para elaborar pancartas, octavillas y coordinar los bloques de la movilización contra las violencias machistas.",
         "note": "Materiales proporcionados por la asociación"
       },
       "11-25": {
-        "tag": "Movilización 25N",
         "title": "Manifestación Unitaria 25N y Lectura de Manifiesto",
         "location": "Plaza de San Juan de Dios, Cádiz",
         "description": "Concentración y marcha ciudadana por la erradicación de todas las violencias machistas, con lectura colectiva del manifiesto vecinal.",
         "note": "Punto de encuentro bloque Amalia Carvia a las 17:45 h"
       },
       "12-05": {
-        "tag": "Cultura Crítica",
         "title": "Club de Lectura: Escritos de Amalia Carvia y María Cambrils",
         "location": "Biblioteca Popular Violeta y online",
         "description": "Debate abierto sobre el feminismo librepensador de principios del siglo XX y su vigencia frente a los retos actuales.",
         "note": "Textos gratuitos en PDF al inscribirse"
       },
       "12-19": {
-        "tag": "Asamblea General",
         "title": "Asamblea General de Cierre de Año y Merienda Sorora",
         "location": "Sede Social Amalia Carvia, Cádiz",
         "description": "Balance económico transparente, renovación rotativa de comisiones y celebración comunitaria de cierre de curso.",

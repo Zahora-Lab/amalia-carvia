@@ -1,11 +1,12 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
-import { getBlock } from '../../cms/content'
+import { getBlock, getCollection } from '../../cms/content'
 import { type DocumentItem, documentText, generatedDocuments } from '../../lib/documents'
 
 /** Documentos de transparencia sin archivo adjunto, como texto (se generan al construir). */
 export const getStaticPaths = (async () => {
   const block = await getBlock('nosotras.documents')
-  return generatedDocuments(block?.items ?? []).map(({ item, fileName }) => ({
+  const documents = block ? await getCollection('documents') : []
+  return generatedDocuments(documents).map(({ item, fileName }) => ({
     params: { file: fileName },
     props: { item },
   }))
