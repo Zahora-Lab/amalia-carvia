@@ -100,6 +100,9 @@ const legal = [
             </button>
           ))
         }
+        <a class="admin" href="/admin/" rel="nofollow" aria-label={t('layout.footer.admin')} title={t('layout.footer.admin')}>
+          <Icon name="lock" size={16} />
+        </a>
       </div>
     </div>
   </div>
@@ -208,7 +211,21 @@ const legal = [
 
   .legal {
     display: flex;
+    align-items: center;
     gap: var(--space-6);
+  }
+
+  /* Pequeño a la vista, pero con espacio suficiente para el dedo. */
+  .admin {
+    display: inline-flex;
+    padding: var(--space-2);
+    margin: calc(-1 * var(--space-2));
+    color: var(--color-outline);
+    transition: color var(--transition);
+  }
+
+  .admin:hover {
+    color: var(--color-primary);
   }
 
   @media (min-width: 640px) {

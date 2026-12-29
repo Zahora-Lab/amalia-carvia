@@ -20,7 +20,8 @@
 2. Producción: plan de pago con PITR y 2FA en las cuentas del equipo.
 
 3. Authentication (CMS):
-   - Sign In / Providers: desactiva «Allow new users to sign up».
+   - Sign In / Providers: desactiva «Allow new users to sign up». En Email: contraseña de 10
+     caracteres como mínimo, con minúsculas, mayúsculas y números (lo mismo que `config.toml`).
    - URL Configuration: Site URL con el dominio de la web y `https://<dominio>/admin/` en Redirect URLs.
    - Emails → SMTP: configura un proveedor propio (Resend, Brevo…). El correo que trae Supabase es
      solo para pruebas: envía muy pocos mensajes y únicamente a miembros del equipo.
