@@ -263,7 +263,7 @@
     "lead": "Las personas con acceso pueden cambiar todos los contenidos. Solo una superadministradora puede dar o quitar acceso.",
     "email": "Correo de la persona",
     "add": "Dar acceso",
-    "added": "{{email}} ya puede entrar. Dile que abra esta página y escriba su correo.",
+    "added": "{{email}} ya puede entrar. Dile que abra esta página y pulse «Primera vez o contraseña olvidada» para crear la suya.",
     "role": {
       "admin": "Admin",
       "superadmin": "Superadmin"

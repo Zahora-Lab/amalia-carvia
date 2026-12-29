@@ -9,15 +9,19 @@ import styles from './Admin.module.css'
 import { AdminsPanel } from './AdminsPanel'
 import { CollectionPanel } from './CollectionPanel'
 import { ContentPanel } from './ContentPanel'
+import { PasswordDialog } from './PasswordDialog'
 import { useConfirmLeave } from './useConfirmLeave'
 
 type Tab = 'content' | CollectionName | 'admins'
 
 /** Panel de gestión de contenidos: acceso, contenidos y (superadmin) quién puede entrar. */
 export function AdminApp() {
+  // Se lee antes de que Supabase limpie la dirección: quien entra con el enlace puede no tener
+  // contraseña todavía (o haberla olvidado), así que se le ofrece crearla.
+  const [cameFromLink] = useState(() => /type=(magiclink|invite|signup)/.test(window.location.hash))
   return (
     <AuthGate roles={['admin']} anonymous={<Login />} forbidden={<NoAccess />}>
-      <Panel />
+      <Panel offerPassword={cameFromLink} />
     </AuthGate>
   )
 }
@@ -30,7 +34,6 @@ function Login() {
     <main className={styles.login}>
       <img src="/logo.svg" alt={t('common.appName')} width="260" />
       <h1 className={styles.title}>{t('auth.title')}</h1>
-      <p className={styles.muted}>{t('auth.lead')}</p>
       {linkFailed && <Notice tone="error">{t('auth.linkExpired')}</Notice>}
       <LoginForm redirectTo={`${window.location.origin}/admin/`} />
     </main>
@@ -48,11 +51,12 @@ function NoAccess() {
   )
 }
 
-function Panel() {
+function Panel({ offerPassword }: { offerPassword: boolean }) {
   const { t } = useTranslation()
   const { user, role } = useAuth()
   const [tab, setTab] = useState<Tab>('news')
   const [dirty, setDirty] = useState(false)
+  const [passwordOpen, setPasswordOpen] = useState(offerPassword)
   const confirmLeave = useConfirmLeave(dirty)
 
   useEffect(() => {
@@ -77,11 +81,15 @@ function Panel() {
             {t('cms.viewSite')}
           </a>
           <span className={styles.muted}>{user?.email}</span>
+          <ActionButton variant="text" onClick={() => setPasswordOpen(true)}>
+            {t('auth.setPassword.open')}
+          </ActionButton>
           <ActionButton variant="text" onClick={() => void leaveTo(() => void signOut())}>
             {t('auth.signOut')}
           </ActionButton>
         </div>
       </header>
+      <PasswordDialog open={passwordOpen} onClose={() => setPasswordOpen(false)} />
       <main className={styles.main}>
         <Tabs
           activeKey={tab}

@@ -1,10 +1,16 @@
 import { AuthApiError } from '@supabase/supabase-js'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const signInWithOtp = vi.hoisted(() => vi.fn())
-vi.mock('../supabase', () => ({ getSupabase: () => ({ auth: { signInWithOtp } }) }))
+const { signInWithOtp, signInWithPassword, updateUser } = vi.hoisted(() => ({
+  signInWithOtp: vi.fn(),
+  signInWithPassword: vi.fn(),
+  updateUser: vi.fn(),
+}))
+vi.mock('../supabase', () => ({
+  getSupabase: () => ({ auth: { signInWithOtp, signInWithPassword, updateUser } }),
+}))
 
-import { requestLoginLink } from './store'
+import { changePassword, requestLoginLink, signIn } from './store'
 
 describe('requestLoginLink', () => {
   beforeEach(() => signInWithOtp.mockReset())
@@ -28,5 +34,33 @@ describe('requestLoginLink', () => {
     const error = new AuthApiError('Too many', 429, 'over_email_send_rate_limit')
     signInWithOtp.mockResolvedValueOnce({ error })
     await expect(requestLoginLink('x@example.com', '/')).rejects.toBe(error)
+  })
+})
+
+describe('signIn', () => {
+  it('no distingue contraseña incorrecta de cuenta sin confirmar', async () => {
+    signInWithPassword.mockResolvedValueOnce({ error: null })
+    expect(await signIn('ana@example.com', 'x')).toBe(true)
+    for (const code of ['invalid_credentials', 'email_not_confirmed']) {
+      signInWithPassword.mockResolvedValueOnce({ error: new AuthApiError('', 400, code) })
+      expect(await signIn('ana@example.com', 'x')).toBe(false)
+    }
+  })
+
+  it('propaga el resto de errores', async () => {
+    const error = new AuthApiError('Too many', 429, 'over_request_rate_limit')
+    signInWithPassword.mockResolvedValueOnce({ error })
+    await expect(signIn('ana@example.com', 'x')).rejects.toBe(error)
+  })
+})
+
+describe('changePassword', () => {
+  it('traduce los problemas de Supabase', async () => {
+    updateUser.mockResolvedValueOnce({ error: null })
+    expect(await changePassword('Clave-2027x')).toBeNull()
+    updateUser.mockResolvedValueOnce({ error: new AuthApiError('', 422, 'same_password') })
+    expect(await changePassword('Clave-2027x')).toBe('same')
+    updateUser.mockResolvedValueOnce({ error: new AuthApiError('', 500, 'unexpected_failure') })
+    expect(await changePassword('Clave-2027x')).toBe('failed')
   })
 })
