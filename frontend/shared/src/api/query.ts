@@ -22,4 +22,6 @@ export const queryClient = new QueryClient({
 export const queryKeys = {
   cmsBlocks: ['cms', 'blocks'],
   cmsAdmins: ['cms', 'admins'],
+  cmsCollection: (name: string) => ['cms', 'collections', name],
+  cmsFile: (path: string) => ['cms', 'files', path],
 } as const

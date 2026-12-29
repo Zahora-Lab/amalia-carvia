@@ -1,14 +1,17 @@
 import { AuthGate, LoginForm, signOut, useAuth } from '@repo/shared/auth'
 import { Tabs } from 'antd'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { COLLECTION_NAMES, type CollectionName } from '../../cms/collections'
 import { Notice } from '../ui/feedback/Notice'
 import { ActionButton } from '../ui/form/ActionButton'
 import styles from './Admin.module.css'
 import { AdminsPanel } from './AdminsPanel'
-import { ContentPanel, useConfirmLeave } from './ContentPanel'
+import { CollectionPanel } from './CollectionPanel'
+import { ContentPanel } from './ContentPanel'
+import { useConfirmLeave } from './useConfirmLeave'
 
-type Tab = 'content' | 'admins'
+type Tab = 'content' | CollectionName | 'admins'
 
 /** Panel de gestión de contenidos: acceso, contenidos y (superadmin) quién puede entrar. */
 export function AdminApp() {
@@ -48,9 +51,16 @@ function NoAccess() {
 function Panel() {
   const { t } = useTranslation()
   const { user, role } = useAuth()
-  const [tab, setTab] = useState<Tab>('content')
+  const [tab, setTab] = useState<Tab>('news')
   const [dirty, setDirty] = useState(false)
   const confirmLeave = useConfirmLeave(dirty)
+
+  useEffect(() => {
+    if (!dirty) return
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty])
 
   const leaveTo = async (action: () => void) => {
     if (!(await confirmLeave())) return
@@ -73,20 +83,19 @@ function Panel() {
         </div>
       </header>
       <main className={styles.main}>
-        {role === 'superadmin' && (
-          <Tabs
-            activeKey={tab}
-            onChange={(key) => void leaveTo(() => setTab(key as Tab))}
-            items={[
-              { key: 'content', label: t('cms.tabs.content') },
-              { key: 'admins', label: t('cms.tabs.admins') },
-            ]}
-          />
-        )}
-        {tab === 'content' ? (
-          <ContentPanel dirty={dirty} onDirtyChange={setDirty} />
-        ) : (
-          <AdminsPanel />
+        <Tabs
+          activeKey={tab}
+          onChange={(key) => void leaveTo(() => setTab(key as Tab))}
+          items={[
+            ...COLLECTION_NAMES.map((name) => ({ key: name, label: t(`cms.tabs.${name}`) })),
+            { key: 'content', label: t('cms.tabs.content') },
+            ...(role === 'superadmin' ? [{ key: 'admins', label: t('cms.tabs.admins') }] : []),
+          ]}
+        />
+        {tab === 'content' && <ContentPanel dirty={dirty} onDirtyChange={setDirty} />}
+        {tab === 'admins' && <AdminsPanel />}
+        {tab !== 'content' && tab !== 'admins' && (
+          <CollectionPanel key={tab} name={tab} dirty={dirty} onDirtyChange={setDirty} />
         )}
       </main>
     </div>

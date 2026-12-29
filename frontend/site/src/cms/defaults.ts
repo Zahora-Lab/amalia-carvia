@@ -4,6 +4,7 @@ import { CAROUSEL_SLIDES, COMMISSIONS, DOCUMENTS, PILLARS, PORTRAIT_IMAGE } from
 import { CONTACT_REASONS } from '../data/site'
 import { t } from '../i18n'
 import { type BlockContent, type BlockId, completeContent, type MediaItem } from './catalog'
+import { type CollectionItem, type CollectionName, completeItem } from './collections'
 
 /**
  * Contenido inicial de cada bloque: los textos de i18n y las imágenes de `src/data`. Es lo que se
@@ -37,12 +38,6 @@ const DEFAULTS: Defaults = {
   'home.news': () => ({
     title: t('home.news.title'),
     tagline: t('home.news.tagline'),
-    items: NEWS.map((news) => ({
-      id: news.id,
-      featured: news.featured,
-      media: news.photo ? [heroPhoto()] : [],
-      ...t(`home.news.items.${news.id}`, { returnObjects: true }),
-    })),
   }),
   'home.invitation': () => ({
     kicker: t('home.invitation.kicker'),
@@ -61,10 +56,6 @@ const DEFAULTS: Defaults = {
   'home.agenda': () => ({
     kicker: t('home.agenda.kicker'),
     lead: t('home.agenda.lead'),
-    items: AGENDA_EVENTS.map((event) => ({
-      ...event,
-      ...t(`home.agenda.events.${event.id}`, { returnObjects: true }),
-    })),
   }),
   'home.transparency': () => ({
     kicker: t('home.transparency.kicker'),
@@ -123,10 +114,6 @@ const DEFAULTS: Defaults = {
     title: t('nosotras.documents.title'),
     lead: t('nosotras.documents.lead'),
     updated: t('nosotras.documents.updated'),
-    items: DOCUMENTS.map(({ id }) => ({
-      id,
-      ...t(`nosotras.documents.items.${id}`, { returnObjects: true }),
-    })),
   }),
   'nosotras.assembly': () => ({
     kicker: t('nosotras.assembly.kicker'),
@@ -173,4 +160,31 @@ const DEFAULTS: Defaults = {
 
 export function defaultContent<Id extends BlockId>(id: Id): BlockContent<Id> {
   return completeContent(id, DEFAULTS[id]())
+}
+
+type ItemDefaults = { [Name in CollectionName]: () => { id: string }[] }
+
+/** Ejemplos de noticias, agenda y documentos: solo se ven mientras el CMS está apagado. */
+const DEFAULT_ITEMS: ItemDefaults = {
+  news: () =>
+    NEWS.map(({ photo: withPhoto, ...news }) => ({
+      ...news,
+      media: withPhoto ? [heroPhoto()] : [],
+      ...t(`home.news.items.${news.id}`, { returnObjects: true }),
+    })),
+  agenda: () =>
+    AGENDA_EVENTS.map((event) => ({
+      ...event,
+      ...t(`home.agenda.events.${event.id}`, { returnObjects: true }),
+    })),
+  documents: () =>
+    DOCUMENTS.map(({ id, type }) => ({
+      id,
+      type,
+      ...t(`nosotras.documents.items.${id}`, { returnObjects: true }),
+    })),
+}
+
+export function defaultItems<Name extends CollectionName>(name: Name): CollectionItem<Name>[] {
+  return DEFAULT_ITEMS[name]().map(({ id, ...content }) => completeItem(name, id, content))
 }

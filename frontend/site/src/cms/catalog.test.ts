@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { BLOCK_IDS, CATALOG, completeContent, type FieldType } from './catalog'
-import { defaultContent } from './defaults'
+import { BLOCK_IDS, CATALOG, completeContent, type FieldSpec, type FieldType } from './catalog'
+import { COLLECTION_NAMES, collectionFields, completeItem } from './collections'
+import { defaultContent, defaultItems } from './defaults'
 
 /** Tipos que en TypeScript no son `string` y el único nombre de campo que los usa. */
 const SPECIAL: Partial<Record<FieldType, string>> = {
@@ -12,10 +13,13 @@ const SPECIAL: Partial<Record<FieldType, string>> = {
 }
 
 describe('catálogo del CMS', () => {
-  it('los tipos de blocks.json coinciden con los de TypeScript', () => {
-    for (const id of BLOCK_IDS) {
-      const { fields, items } = CATALOG[id]
-      for (const [name, { type }] of Object.entries({ ...fields, ...items?.fields })) {
+  it('los tipos de los JSON coinciden con los de TypeScript', () => {
+    const all = [
+      ...BLOCK_IDS.map((id) => [id, { ...CATALOG[id].fields, ...CATALOG[id].items?.fields }]),
+      ...COLLECTION_NAMES.map((name) => [name, collectionFields(name)]),
+    ] as [string, Record<string, FieldSpec>][]
+    for (const [id, fields] of all) {
+      for (const [name, { type }] of Object.entries(fields)) {
         const special = Object.values(SPECIAL).includes(name)
         expect(special ? SPECIAL[type] : name, `${id}.${name}`).toBe(name)
         expect(type in SPECIAL, `${id}.${name}`).toBe(special)
@@ -36,15 +40,25 @@ describe('catálogo del CMS', () => {
     }
   })
 
-  it('un adjunto vacío es null, no una cadena', () => {
-    expect(
-      completeContent('nosotras.documents', { items: [{ id: 'a' }] }).items[0]?.file,
-    ).toBeNull()
+  it('completa los campos que no existían al guardar', () => {
+    const content = completeContent('nosotras.commissions', { items: [{ id: 'a' }] })
+    expect(content.title).toBe('')
+    expect(content.items[0]).toMatchObject({ id: 'a', hidden: false, schedule: '' })
+  })
+})
+
+describe('colecciones', () => {
+  it('los ejemplos tienen exactamente los campos de su colección y tipos válidos', () => {
+    for (const name of COLLECTION_NAMES) {
+      const fields = collectionFields(name)
+      for (const item of defaultItems(name) as { type?: string }[]) {
+        expect(Object.keys(item).sort(), name).toEqual(['id', ...Object.keys(fields)].sort())
+        if (fields.type) expect(fields.type.options).toContain(item.type)
+      }
+    }
   })
 
-  it('completa los campos que no existían al guardar', () => {
-    const content = completeContent('home.news', { title: 'Noticias', items: [{ id: 'a' }] })
-    expect(content.tagline).toBe('')
-    expect(content.items[0]).toMatchObject({ id: 'a', hidden: false, media: [], paragraphs: [] })
+  it('un adjunto vacío es null, no una cadena', () => {
+    expect(completeItem('documents', 'a', {}).file).toBeNull()
   })
 })

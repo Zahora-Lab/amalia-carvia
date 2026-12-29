@@ -1,17 +1,18 @@
 ---
-import type { BlockItem } from '../../cms/catalog'
+import type { CollectionItem } from '../../cms/collections'
 import { t } from '../../i18n'
+import { readTime, shortDate } from '../../lib/news'
 import Button from '../ui/Button.astro'
 import Carousel from '../ui/Carousel.astro'
 import Dialog from '../ui/Dialog.astro'
 
 interface Props {
-  item: BlockItem<'home.news'>
+  item: CollectionItem<'news'>
 }
 
 const { item } = Astro.props
 const dialogId = `noticia-${item.id}`
-const details = [item.date, item.readTime].filter(Boolean)
+const details = [shortDate(item.published_on), readTime(item.paragraphs)]
 ---
 
 <Dialog

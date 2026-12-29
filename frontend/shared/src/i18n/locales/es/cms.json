@@ -3,7 +3,10 @@
   "metaTitle": "Gestión de contenidos · Amalia Carvia",
   "viewSite": "Ver la web",
   "tabs": {
-    "content": "Contenidos",
+    "content": "Textos y fotos",
+    "news": "Noticias",
+    "agenda": "Agenda",
+    "documents": "Documentación",
     "admins": "Accesos"
   },
   "pages": {
@@ -14,9 +17,7 @@
   "types": {
     "text": "Texto",
     "media": "Fotos y vídeos",
-    "calendar": "Calendario",
-    "form": "Formulario",
-    "files": "Archivos"
+    "form": "Formulario"
   },
   "picker": {
     "page": "Página",
@@ -34,7 +35,7 @@
       },
       "news": {
         "title": "Novedades",
-        "help": "Las noticias de la portada. La primera marcada como destacada sale en grande; si no hay ninguna, la primera de la lista."
+        "help": "El título de la sección. Las noticias se gestionan en la pestaña «Noticias»."
       },
       "invitation": {
         "title": "Invitación a participar",
@@ -50,7 +51,7 @@
       },
       "agenda": {
         "title": "Agenda",
-        "help": "El calendario de actividades. Los eventos se ordenan solos por fecha."
+        "help": "El título de la sección. Las actividades se gestionan en la pestaña «Agenda»."
       },
       "transparency": {
         "title": "Transparencia",
@@ -84,7 +85,7 @@
       },
       "documents": {
         "title": "Documentos",
-        "help": "Estatutos, actas y memorias. Si un documento no tiene archivo, se descarga un texto con sus apartados."
+        "help": "El título de la sección. Los documentos se gestionan en la pestaña «Documentación»."
       },
       "assembly": {
         "title": "Próxima asamblea",
@@ -131,13 +132,10 @@
     "summary": "Resumen",
     "paragraphs": "Texto completo",
     "author": "Autoría",
-    "readTime": "Tiempo de lectura",
     "source": "Fuente",
     "description": "Descripción",
     "detail": "Texto al desplegar",
     "day": "Día",
-    "startTime": "Hora de inicio",
-    "endTime": "Hora de fin",
     "tag": "Etiqueta",
     "location": "Lugar",
     "note": "Nota",
@@ -156,7 +154,6 @@
     "rotationText": "Aviso: texto",
     "schedule": "Horario o canal",
     "updated": "Aviso de actualización",
-    "footerMeta": "Versión o referencia",
     "file": "Archivo adjunto",
     "sections": "Apartados del documento",
     "time": "Horario",
@@ -171,7 +168,13 @@
     "successTitle": "Mensaje tras enviar: título",
     "successText": "Mensaje tras enviar: texto",
     "label": "Motivo",
-    "caption": "Pie"
+    "caption": "Pie",
+    "type": "Tipo",
+    "published_on": "Fecha",
+    "start_time": "Hora de inicio",
+    "end_time": "Hora de fin",
+    "document_date": "Fecha del documento",
+    "reference": "Versión o referencia"
   },
   "editor": {
     "visible": "Visible en la web",
@@ -197,20 +200,21 @@
     "leave": "Salir sin guardar",
     "stay": "Seguir editando",
     "loadError": "No se ha podido cargar el contenido.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "savedUnneeded": "Guardado. No cambia nada en la web pública."
   },
   "items": {
     "title": "Elementos",
     "add": "Añadir",
     "untitled": "Sin título",
     "hidden": "Oculto",
-    "featured": "Destacado",
     "up": "Subir",
     "down": "Bajar",
     "remove": "Eliminar",
     "removeTitle": "¿Eliminar «{{title}}»?",
     "removeText": "Se quitará de la web al guardar.",
-    "empty": "No hay ningún elemento."
+    "empty": "No hay ningún elemento.",
+    "featured": "Destacado"
   },
   "media": {
     "add": "Subir fotos o vídeos",
@@ -225,7 +229,11 @@
     "add": "Subir archivo",
     "replace": "Cambiar archivo",
     "remove": "Quitar archivo",
-    "hint": "PDF, Word, Excel u OpenDocument, hasta 50 MB"
+    "hint": "PDF, Word, Excel u OpenDocument, hasta 50 MB",
+    "typeFirst": "Elige antes el tipo de documento",
+    "private": "Solo lo verán las personas con acceso a esta gestión",
+    "wrongPlace": "Al cambiar entre interno y público hay que volver a subir el archivo",
+    "openError": "No se ha podido abrir el archivo"
   },
   "upload": {
     "badType": "«{{name}}» no tiene un formato admitido.",
@@ -267,5 +275,45 @@
     "removeText": "Dejará de poder cambiar contenidos en el acto.",
     "removed": "{{email}} ya no tiene acceso.",
     "error": "No se ha podido completar. Vuelve a intentarlo."
+  },
+  "options": {
+    "taller": "Taller",
+    "curso": "Curso",
+    "evento": "Evento",
+    "convocatoria": "Convocatoria",
+    "acta": "Acta",
+    "interno": "Interno",
+    "comunicado": "Comunicado",
+    "general": "General"
+  },
+  "collections": {
+    "news": {
+      "title": "Últimas noticias",
+      "help": "Se ordenan por fecha. En la portada sale en grande la más reciente marcada como destacada; si no hay ninguna, la última.",
+      "add": "Nueva noticia"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "help": "Talleres, cursos, eventos y convocatorias. El calendario los ordena por fecha y se abre en el destacado o, si no hay, en el próximo.",
+      "add": "Nueva actividad"
+    },
+    "documents": {
+      "title": "Documentación",
+      "help": "Actas, comunicados y documentos generales se publican en «Nosotras». Los internos no salen en la web: solo se ven aquí.",
+      "add": "Nuevo documento"
+    },
+    "all": "Todos",
+    "filter": "Filtrar por tipo",
+    "edit": "Editar",
+    "back": "Volver a la lista",
+    "empty": "Aún no hay nada aquí.",
+    "loadError": "No se ha podido cargar la lista.",
+    "removeText": "Se borra definitivamente, también su archivo adjunto, y se quita de la web.",
+    "removed": "Eliminado.",
+    "removeError": "No se ha podido eliminar. Vuelve a cargar la lista e inténtalo de nuevo.",
+    "missing": "Ya no existe o no tienes acceso. Vuelve a la lista para ver cómo está.",
+    "conflictTitle": "Otra persona ha cambiado esto mientras lo editabas",
+    "fileLeft": "El archivo anterior no se ha podido borrar y sigue accesible para quien tenga su dirección. Avisa a la persona responsable de la web.",
+    "newItem": "Aún no se ha guardado"
   }
 }

@@ -3,18 +3,18 @@ import { ApiError } from '@repo/shared/api'
 import { App, Form, Tag } from 'antd'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type Publication, type StoredBlock, usePublish, useSaveBlock } from '../../cms/api'
+import { type StoredBlock, useSaveBlock } from '../../cms/api'
 import { type BlockId, CATALOG, completeContent } from '../../cms/catalog'
 import { defaultContent } from '../../cms/defaults'
 import { blockHelp, blockTitle } from '../../cms/labels'
-import { Notice } from '../ui/feedback/Notice'
-import { ActionButton } from '../ui/form/ActionButton'
 import { FormShell } from '../ui/form/FormShell'
 import { ToggleField } from '../ui/form/ToggleField'
 import styles from './Admin.module.css'
 import { BlockField } from './BlockField'
 import { cleanContent, formatDate, serverErrorPaths } from './content'
 import { ItemsEditor } from './ItemsEditor'
+import { SaveBar } from './SaveBar'
+import { usePublication } from './usePublication'
 
 type Values = Record<string, unknown> & { hidden: boolean; items?: { id: string }[] }
 
@@ -33,25 +33,15 @@ export function BlockEditor({ id, stored, dirty, onDirtyChange, onReload }: Bloc
   const { message } = App.useApp()
   const [form] = Form.useForm<Values>()
   const [open, setOpen] = useState<string[]>([])
-  const [publishFailed, setPublishFailed] = useState(false)
   const save = useSaveBlock()
-  const publish = usePublish()
+  const publication = usePublication()
   const spec = CATALOG[id]
-  const conflict = save.error instanceof ApiError && save.error.code === 'stale_version'
-
-  const forbidden = save.error instanceof ApiError && save.error.status === 403
 
   // Al cambiar lo guardado (tras guardar o recargar), el formulario parte de la versión nueva.
   useEffect(() => {
     const content = stored ? completeContent(id, stored.content) : defaultContent(id)
     form.setFieldsValue({ ...content, hidden: stored?.hidden ?? false })
   }, [form, id, stored])
-
-  const announce = (publication: Publication) => {
-    setPublishFailed(publication === 'failed')
-    if (publication === 'started') void message.success(t('cms.editor.savedStarted'))
-    if (publication === 'disabled') void message.success(t('cms.editor.savedDisabled'))
-  }
 
   /** Despliega los elementos con errores: plegados, no se vería qué falta. */
   const showErrors = (paths: (string | number)[][]) => {
@@ -70,9 +60,9 @@ export function BlockEditor({ id, stored, dirty, onDirtyChange, onReload }: Bloc
     save.mutate(
       { id, content: cleanContent(content), hidden, version: stored?.version ?? 0 },
       {
-        onSuccess: ({ publication }) => {
+        onSuccess: (result) => {
           onDirtyChange(false)
-          announce(publication)
+          publication.announce(result.publication)
         },
         onError: (error) => {
           const paths = serverErrorPaths(error)
@@ -91,14 +81,6 @@ export function BlockEditor({ id, stored, dirty, onDirtyChange, onReload }: Bloc
       },
     )
   }
-
-  const retryPublish = () =>
-    publish.mutate(undefined, {
-      onSuccess: ({ publication }) => {
-        setPublishFailed(publication === 'failed')
-        if (publication === 'started') void message.success(t('cms.editor.publishStarted'))
-      },
-    })
 
   return (
     <FormShell<Values>
@@ -123,40 +105,19 @@ export function BlockEditor({ id, stored, dirty, onDirtyChange, onReload }: Bloc
       ))}
       {spec.items && <ItemsEditor spec={spec.items} open={open} onOpenChange={setOpen} />}
 
-      <footer className={styles.saveBar}>
-        {conflict && (
-          <Notice tone="error" title={t('cms.editor.conflictTitle')}>
-            <p>{t('cms.editor.conflictText')}</p>
-            <ActionButton variant="default" onClick={onReload}>
-              {t('cms.editor.reload')}
-            </ActionButton>
-          </Notice>
-        )}
-        {save.isError && !conflict && serverErrorPaths(save.error).length === 0 && (
-          <Notice tone="error">
-            {t(forbidden ? 'cms.editor.forbidden' : 'cms.editor.saveError')}
-          </Notice>
-        )}
-        {publishFailed && (
-          <Notice tone="error" title={t('cms.editor.savedFailed')}>
-            <ActionButton variant="default" loading={publish.isPending} onClick={retryPublish}>
-              {t('cms.editor.retryPublish')}
-            </ActionButton>
-          </Notice>
-        )}
-        <div className={styles.saveRow}>
-          <span className={styles.muted}>
-            {dirty
-              ? t('cms.editor.unsaved')
-              : stored
-                ? t('cms.editor.lastSaved', { date: formatDate(stored.updated_at) })
-                : t('cms.editor.neverSaved')}
-          </span>
-          <ActionButton htmlType="submit" loading={save.isPending} disabled={!dirty}>
-            {t('cms.editor.save')}
-          </ActionButton>
-        </div>
-      </footer>
+      <SaveBar
+        dirty={dirty}
+        saving={save.isPending}
+        status={
+          stored
+            ? t('cms.editor.lastSaved', { date: formatDate(stored.updated_at) })
+            : t('cms.editor.neverSaved')
+        }
+        error={save.error}
+        conflictTitle={t('cms.editor.conflictTitle')}
+        onReload={onReload}
+        publication={publication}
+      />
     </FormShell>
   )
 }

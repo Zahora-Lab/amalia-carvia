@@ -1,8 +1,12 @@
-import type { BlockItem } from '../cms/catalog'
+import { getEnv } from '@repo/shared'
+import type { Attachment } from '../cms/catalog'
+import type { CollectionItem } from '../cms/collections'
+import { optionLabel } from '../cms/labels'
 import { DOCUMENTS } from '../data/nosotras'
 import { t } from '../i18n'
+import { shortDate } from './news'
 
-export type DocumentItem = BlockItem<'nosotras.documents'>
+export type DocumentItem = CollectionItem<'documents'>
 
 const generatedName = (id: string) =>
   DOCUMENTS.find((item) => item.id === id)?.fileName ?? `${id}.txt`
@@ -14,12 +18,14 @@ export function generatedDocuments(items: readonly DocumentItem[]) {
     .map((item) => ({ item, fileName: generatedName(item.id) }))
 }
 
+const publicUrl = ({ bucket, path }: Attachment) =>
+  `${getEnv().supabaseUrl}/storage/v1/object/public/${bucket}/${path}`
+
 /** URL de descarga, o `undefined` si el documento no tiene archivo ni texto. */
 export function documentHref({ id, file, sections }: DocumentItem): string | undefined {
   if (file) {
     // `download` en un enlace a otro dominio no funciona; Storage lo hace con este parámetro.
-    const separator = file.url.includes('?') ? '&' : '?'
-    return `${file.url}${separator}download=${encodeURIComponent(file.name)}`
+    return `${publicUrl(file)}?download=${encodeURIComponent(file.name)}`
   }
   return sections.length > 0 ? `/documentos/${generatedName(id)}` : undefined
 }
@@ -42,14 +48,21 @@ export function documentTag(item: DocumentItem): string | undefined {
   return t('nosotras.documents.fileTag', { type: 'TXT', size })
 }
 
+/** «Acta • Sesión de enero • 15 ene 2027»; de los documentos generales no se dice el tipo. */
+export function documentReference({ type, reference, document_date: date }: DocumentItem): string {
+  return [type === 'general' ? '' : optionLabel(type), reference, date && shortDate(date)]
+    .filter(Boolean)
+    .join(' • ')
+}
+
 /** Texto plano del documento, con cabecera, descripción y secciones. */
 export function documentText(item: DocumentItem): string {
   return [
     t('nosotras.documents.fileHeader'),
     '='.repeat(50),
     t('nosotras.documents.fileDocument', { title: item.title }),
-    ...(item.footerMeta
-      ? [t('nosotras.documents.fileReference', { reference: item.footerMeta })]
+    ...(item.reference
+      ? [t('nosotras.documents.fileReference', { reference: item.reference })]
       : []),
     '',
     item.description,

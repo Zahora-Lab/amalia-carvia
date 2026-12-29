@@ -26,3 +26,6 @@ export function serverErrorPaths(error: unknown): (string | number)[][] {
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
+
+/** Hoy como `AAAA-MM-DD`, en la hora local. */
+export const today = () => new Intl.DateTimeFormat('sv').format(new Date())

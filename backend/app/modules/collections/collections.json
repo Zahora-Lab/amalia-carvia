@@ -1,0 +1,125 @@
+{
+  "news": {
+    "table": "news",
+    "order": [
+      "-published_on",
+      "-created_at"
+    ],
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "category": {
+        "type": "text"
+      },
+      "published_on": {
+        "type": "date",
+        "required": true
+      },
+      "featured": {
+        "type": "toggle"
+      },
+      "summary": {
+        "type": "textarea",
+        "required": true
+      },
+      "paragraphs": {
+        "type": "paragraphs"
+      },
+      "author": {
+        "type": "text"
+      },
+      "media": {
+        "type": "media",
+        "max": 12
+      }
+    }
+  },
+  "agenda": {
+    "table": "agenda_events",
+    "order": [
+      "-day",
+      "-start_time"
+    ],
+    "fields": {
+      "type": {
+        "type": "select",
+        "required": true,
+        "options": [
+          "taller",
+          "curso",
+          "evento",
+          "convocatoria"
+        ]
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "day": {
+        "type": "date",
+        "required": true
+      },
+      "start_time": {
+        "type": "time",
+        "required": true
+      },
+      "end_time": {
+        "type": "time"
+      },
+      "location": {
+        "type": "text",
+        "required": true
+      },
+      "description": {
+        "type": "textarea"
+      },
+      "note": {
+        "type": "text"
+      },
+      "featured": {
+        "type": "toggle"
+      }
+    }
+  },
+  "documents": {
+    "table": "documents",
+    "order": [
+      "-document_date",
+      "-created_at"
+    ],
+    "fields": {
+      "type": {
+        "type": "select",
+        "required": true,
+        "options": [
+          "acta",
+          "interno",
+          "comunicado",
+          "general"
+        ]
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "document_date": {
+        "type": "date"
+      },
+      "description": {
+        "type": "textarea"
+      },
+      "reference": {
+        "type": "text"
+      },
+      "file": {
+        "type": "file"
+      },
+      "sections": {
+        "type": "sections",
+        "max": 30
+      }
+    }
+  }
+}

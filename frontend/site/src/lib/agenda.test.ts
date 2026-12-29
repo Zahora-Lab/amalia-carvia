@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { type AgendaEvent, agendaView } from './agenda'
 
-const event = (id: string, day: string, startTime = '18:00', featured = false): AgendaEvent => ({
+const event = (id: string, day: string, start_time = '18:00', featured = false): AgendaEvent => ({
   id,
   day,
-  startTime,
+  type: 'taller',
+  start_time,
   featured,
-  hidden: false,
   title: id,
-  endTime: '',
-  tag: '',
+  end_time: '',
   location: '',
   description: '',
   note: '',

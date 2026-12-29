@@ -17,14 +17,12 @@ interface ItemsEditorProps {
 interface ItemSummary {
   id?: string
   hidden?: boolean
-  featured?: boolean
   title?: string
   name?: string
   label?: string
-  day?: string
 }
 
-/** Lista de elementos de un bloque (noticias, eventos…): editar, ordenar, ocultar y borrar. */
+/** Lista de elementos de un bloque (comisiones, motivos…): editar, ordenar, ocultar y borrar. */
 export function ItemsEditor({ spec, open, onOpenChange }: ItemsEditorProps) {
   const { t } = useTranslation()
   const { modal } = App.useApp()
@@ -37,7 +35,7 @@ export function ItemsEditor({ spec, open, onOpenChange }: ItemsEditorProps) {
       {(fields, { add, remove, move }) => {
         const create = () => {
           const id = crypto.randomUUID()
-          add({ id, hidden: false, ...emptyValues(spec.fields) }, spec.newFirst ? 0 : undefined)
+          add({ id, hidden: false, ...emptyValues(spec.fields) })
           onOpenChange([id])
         }
         const confirmRemove = (name: number, title: string) =>
@@ -76,8 +74,6 @@ export function ItemsEditor({ spec, open, onOpenChange }: ItemsEditorProps) {
                     label: (
                       <span className={styles.itemLabel}>
                         <span>{title}</span>
-                        {item?.day && <span className={styles.muted}>{item.day}</span>}
-                        {item?.featured && <Tag color="gold">{t('cms.items.featured')}</Tag>}
                         {item?.hidden && <Tag>{t('cms.items.hidden')}</Tag>}
                       </span>
                     ),

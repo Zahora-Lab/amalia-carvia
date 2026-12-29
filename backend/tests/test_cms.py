@@ -21,14 +21,8 @@ from tests.fakes import FakeSiteDeployer
 from tests.fakes import InMemoryCmsRepository
 
 QUOTE = {"text": "Juntas", "source": "1904"}
+COMMISSION = {"title": "x", "description": "x"}
 PHOTO = {"type": "image", "src": "/images/a.webp", "alt": "Una foto"}
-EVENT = {
-    "id": "a",
-    "title": "Asamblea",
-    "day": "2027-01-15",
-    "startTime": "18:00",
-    "location": "Sede",
-}
 
 
 @pytest.fixture
@@ -149,25 +143,15 @@ def test_media_needs_alternative_text() -> None:
         validate_content("nosotras.gallery", {"media": [{**PHOTO, "alt": " "}]})
 
 
-@pytest.mark.parametrize(
-    "change",
-    [
-        {"day": "2027-02-30"},
-        {"day": "2027-W01-1"},
-        {"startTime": "25:00"},
-        {"endTime": "9:00"},
-        {"id": "Con Espacios"},
-    ],
-)
-def test_calendar_events_are_validated(change: dict[str, str]) -> None:
-    assert validate_content("home.agenda", {"items": [EVENT]})["items"][0]["endTime"] == ""
-    with pytest.raises(ValidationError):
-        validate_content("home.agenda", {"items": [{**EVENT, **change}]})
+def test_item_ids_are_unique_and_simple() -> None:
+    def content(*ids: str) -> dict[str, Any]:
+        return {"title": "Comisiones", "items": [{"id": i, **COMMISSION} for i in ids]}
 
-
-def test_item_ids_are_unique() -> None:
+    validate_content("nosotras.commissions", content("a", "b"))
     with pytest.raises(ValidationError, match="repetidos"):
-        validate_content("home.agenda", {"items": [EVENT, EVENT]})
+        validate_content("nosotras.commissions", content("a", "a"))
+    with pytest.raises(ValidationError):
+        validate_content("nosotras.commissions", content("Con Espacios"))
 
 
 def test_fixed_items_cannot_be_added_or_removed() -> None:

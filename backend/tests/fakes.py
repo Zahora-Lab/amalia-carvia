@@ -3,12 +3,17 @@
 from datetime import UTC
 from datetime import datetime
 from typing import Any
+from uuid import uuid4
 
 from app.core.security import Role
 from app.integrations.http import IntegrationError
 from app.modules.admins.schemas import Admin
 from app.modules.cms.schemas import Block
 from app.modules.cms.schemas import PublishedBlock
+from app.modules.collections.catalog import INTERNAL
+from app.modules.collections.catalog import CollectionName
+from app.modules.collections.schemas import Item
+from app.modules.collections.schemas import PublishedItem
 
 
 class InMemoryCmsRepository:
@@ -41,6 +46,61 @@ class InMemoryCmsRepository:
         self.blocks[block_id] = block
         self.authors[block_id] = user_id
         return block
+
+
+class InMemoryCollectionsRepository:
+    def __init__(self) -> None:
+        self.items: dict[str, Item] = {}
+        self.deleted_files: list[tuple[str, str]] = []
+        self.storage_works = True
+
+    def list_all(self, name: CollectionName) -> list[Item]:
+        return list(self.items.values())
+
+    def list_published(self, name: CollectionName) -> list[PublishedItem]:
+        return [
+            PublishedItem(id=item.id, content=item.content)
+            for item in self.items.values()
+            if not item.hidden and item.content.get("type") != INTERNAL
+        ]
+
+    def get(self, name: CollectionName, item_id: str) -> Item | None:
+        return self.items.get(item_id)
+
+    def create(
+        self, name: CollectionName, *, content: dict[str, Any], hidden: bool, user_id: str
+    ) -> Item:
+        return self._store(str(uuid4()), content, hidden, 1)
+
+    def update(
+        self,
+        name: CollectionName,
+        item_id: str,
+        *,
+        content: dict[str, Any],
+        hidden: bool,
+        version: int,
+        user_id: str,
+    ) -> Item | None:
+        return self._store(item_id, content, hidden, version + 1)
+
+    def delete(self, name: CollectionName, item_id: str, version: int) -> bool:
+        return self.items.pop(item_id, None) is not None
+
+    def delete_file(self, bucket: str, path: str) -> bool:
+        self.deleted_files.append((bucket, path))
+        return self.storage_works
+
+    def _store(self, item_id: str, content: dict[str, Any], hidden: bool, version: int) -> Item:
+        item = Item(
+            id=item_id,
+            content=content,
+            hidden=hidden,
+            version=version,
+            updated_at=datetime.now(UTC),
+        )
+        self.items[item_id] = item
+        return item
 
 
 class FakeSiteDeployer:

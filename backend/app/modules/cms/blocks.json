@@ -47,43 +47,6 @@
       "tagline": {
         "type": "text"
       }
-    },
-    "items": {
-      "canAdd": true,
-      "newFirst": true,
-      "max": 100,
-      "fields": {
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "category": {
-          "type": "text"
-        },
-        "date": {
-          "type": "text"
-        },
-        "featured": {
-          "type": "toggle"
-        },
-        "summary": {
-          "type": "textarea",
-          "required": true
-        },
-        "paragraphs": {
-          "type": "paragraphs"
-        },
-        "author": {
-          "type": "text"
-        },
-        "readTime": {
-          "type": "text"
-        },
-        "media": {
-          "type": "media",
-          "max": 12
-        }
-      }
     }
   },
   "home.invitation": {
@@ -129,7 +92,6 @@
     },
     "items": {
       "canAdd": false,
-      "newFirst": false,
       "max": 10,
       "ids": [
         "01",
@@ -160,51 +122,13 @@
   },
   "home.agenda": {
     "page": "inicio",
-    "type": "calendar",
+    "type": "text",
     "fields": {
       "kicker": {
         "type": "text"
       },
       "lead": {
         "type": "textarea"
-      }
-    },
-    "items": {
-      "canAdd": true,
-      "newFirst": false,
-      "max": 200,
-      "fields": {
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "day": {
-          "type": "date",
-          "required": true
-        },
-        "startTime": {
-          "type": "time",
-          "required": true
-        },
-        "endTime": {
-          "type": "time"
-        },
-        "tag": {
-          "type": "text"
-        },
-        "location": {
-          "type": "text",
-          "required": true
-        },
-        "description": {
-          "type": "textarea"
-        },
-        "note": {
-          "type": "text"
-        },
-        "featured": {
-          "type": "toggle"
-        }
       }
     }
   },
@@ -299,7 +223,6 @@
     },
     "items": {
       "canAdd": false,
-      "newFirst": false,
       "max": 4,
       "ids": [
         "mision",
@@ -369,7 +292,6 @@
     },
     "items": {
       "canAdd": true,
-      "newFirst": false,
       "max": 20,
       "fields": {
         "title": {
@@ -388,7 +310,7 @@
   },
   "nosotras.documents": {
     "page": "nosotras",
-    "type": "files",
+    "type": "text",
     "fields": {
       "kicker": {
         "type": "text"
@@ -402,30 +324,6 @@
       },
       "updated": {
         "type": "text"
-      }
-    },
-    "items": {
-      "canAdd": true,
-      "newFirst": false,
-      "max": 100,
-      "fields": {
-        "title": {
-          "type": "text",
-          "required": true
-        },
-        "description": {
-          "type": "textarea"
-        },
-        "footerMeta": {
-          "type": "text"
-        },
-        "file": {
-          "type": "file"
-        },
-        "sections": {
-          "type": "sections",
-          "max": 30
-        }
       }
     }
   },
@@ -514,7 +412,6 @@
     },
     "items": {
       "canAdd": false,
-      "newFirst": false,
       "max": 4,
       "ids": [
         "twitter",
@@ -561,7 +458,6 @@
     },
     "items": {
       "canAdd": true,
-      "newFirst": false,
       "max": 20,
       "fields": {
         "label": {
