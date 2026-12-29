@@ -30,7 +30,7 @@ port = 54324
 
 [storage]
 enabled = true
-file_size_limit = "10MiB"
+file_size_limit = "50MiB"
 
 [auth]
 enabled = true
@@ -42,7 +42,8 @@ additional_redirect_urls = [
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
-enable_signup = true
+# Nadie se registra: las cuentas las crea una superadmin desde /admin.
+enable_signup = false
 enable_anonymous_sign_ins = false
 minimum_password_length = 10
 password_requirements = "lower_upper_letters_digits"
@@ -59,6 +60,10 @@ double_confirm_changes = true
 enable_confirmations = false
 secure_password_change = true
 max_frequency = "30s"
+
+[auth.email.template.magic_link]
+subject = "Tu enlace para entrar en la web de Amalia Carvia"
+content_path = "./supabase/templates/magic_link.html"
 
 [auth.mfa]
 max_enrolled_factors = 10

@@ -26,23 +26,19 @@
     "items": {
       "twitter": {
         "name": "Twitter / X",
-        "handle": "@amaliacarvia",
-        "aria": "Twitter o X de Amalia Carvia"
+        "handle": "@amaliacarvia"
       },
       "facebook": {
         "name": "Facebook",
-        "handle": "Amalia Carvia Asoc.",
-        "aria": "Facebook de Amalia Carvia"
+        "handle": "Amalia Carvia Asoc."
       },
       "instagram": {
         "name": "Instagram",
-        "handle": "@amaliacarvia",
-        "aria": "Instagram de Amalia Carvia"
+        "handle": "@amaliacarvia"
       },
       "telegram": {
         "name": "Telegram",
-        "handle": "Canal Informativo",
-        "aria": "Canal Telegram de Amalia Carvia"
+        "handle": "Canal Informativo"
       }
     }
   },

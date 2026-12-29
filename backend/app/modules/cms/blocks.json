@@ -1,0 +1,587 @@
+{
+  "home.hero": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "eyebrow": {
+        "type": "text"
+      },
+      "eyebrowSecondary": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea",
+        "required": true
+      }
+    }
+  },
+  "home.photo": {
+    "page": "inicio",
+    "type": "media",
+    "fields": {
+      "media": {
+        "type": "media",
+        "max": 12,
+        "required": true
+      },
+      "photoTitle": {
+        "type": "text"
+      },
+      "photoText": {
+        "type": "textarea"
+      }
+    }
+  },
+  "home.news": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "tagline": {
+        "type": "text"
+      }
+    },
+    "items": {
+      "canAdd": true,
+      "newFirst": true,
+      "max": 100,
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "category": {
+          "type": "text"
+        },
+        "date": {
+          "type": "text"
+        },
+        "featured": {
+          "type": "toggle"
+        },
+        "summary": {
+          "type": "textarea",
+          "required": true
+        },
+        "paragraphs": {
+          "type": "paragraphs"
+        },
+        "author": {
+          "type": "text"
+        },
+        "readTime": {
+          "type": "text"
+        },
+        "media": {
+          "type": "media",
+          "max": 12
+        }
+      }
+    }
+  },
+  "home.invitation": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "text": {
+        "type": "textarea"
+      }
+    }
+  },
+  "home.quote": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "text": {
+        "type": "textarea",
+        "required": true
+      },
+      "source": {
+        "type": "text"
+      }
+    }
+  },
+  "home.decalogo": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      }
+    },
+    "items": {
+      "canAdd": false,
+      "newFirst": false,
+      "max": 10,
+      "ids": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": true
+        },
+        "detail": {
+          "type": "textarea"
+        }
+      }
+    }
+  },
+  "home.agenda": {
+    "page": "inicio",
+    "type": "calendar",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "lead": {
+        "type": "textarea"
+      }
+    },
+    "items": {
+      "canAdd": true,
+      "newFirst": false,
+      "max": 200,
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "day": {
+          "type": "date",
+          "required": true
+        },
+        "startTime": {
+          "type": "time",
+          "required": true
+        },
+        "endTime": {
+          "type": "time"
+        },
+        "tag": {
+          "type": "text"
+        },
+        "location": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea"
+        },
+        "note": {
+          "type": "text"
+        },
+        "featured": {
+          "type": "toggle"
+        }
+      }
+    }
+  },
+  "home.transparency": {
+    "page": "inicio",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "text": {
+        "type": "textarea"
+      }
+    }
+  },
+  "nosotras.hero": {
+    "page": "nosotras",
+    "type": "text",
+    "fields": {
+      "eyebrow": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea",
+        "required": true
+      },
+      "bioName": {
+        "type": "text"
+      },
+      "bioTag": {
+        "type": "text"
+      },
+      "bioText": {
+        "type": "textarea"
+      },
+      "bioQuote": {
+        "type": "textarea"
+      }
+    }
+  },
+  "nosotras.portrait": {
+    "page": "nosotras",
+    "type": "media",
+    "fields": {
+      "media": {
+        "type": "media",
+        "max": 12,
+        "required": true
+      },
+      "portraitKicker": {
+        "type": "text"
+      },
+      "portraitName": {
+        "type": "text"
+      },
+      "portraitYears": {
+        "type": "text"
+      },
+      "portraitSource": {
+        "type": "text"
+      },
+      "portraitRef": {
+        "type": "text"
+      }
+    }
+  },
+  "nosotras.purpose": {
+    "page": "nosotras",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      },
+      "badge": {
+        "type": "text"
+      }
+    },
+    "items": {
+      "canAdd": false,
+      "newFirst": false,
+      "max": 4,
+      "ids": [
+        "mision",
+        "vision",
+        "actuacion",
+        "proyeccion"
+      ],
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "kicker": {
+          "type": "text"
+        },
+        "description": {
+          "type": "textarea",
+          "required": true
+        },
+        "footer": {
+          "type": "text"
+        }
+      }
+    }
+  },
+  "nosotras.governance": {
+    "page": "nosotras",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      },
+      "rotationTitle": {
+        "type": "text"
+      },
+      "rotationText": {
+        "type": "textarea"
+      }
+    }
+  },
+  "nosotras.gallery": {
+    "page": "nosotras",
+    "type": "media",
+    "fields": {
+      "media": {
+        "type": "media",
+        "max": 12,
+        "required": true
+      }
+    }
+  },
+  "nosotras.commissions": {
+    "page": "nosotras",
+    "type": "text",
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      }
+    },
+    "items": {
+      "canAdd": true,
+      "newFirst": false,
+      "max": 20,
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea",
+          "required": true
+        },
+        "schedule": {
+          "type": "text"
+        }
+      }
+    }
+  },
+  "nosotras.documents": {
+    "page": "nosotras",
+    "type": "files",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      },
+      "updated": {
+        "type": "text"
+      }
+    },
+    "items": {
+      "canAdd": true,
+      "newFirst": false,
+      "max": 100,
+      "fields": {
+        "title": {
+          "type": "text",
+          "required": true
+        },
+        "description": {
+          "type": "textarea"
+        },
+        "footerMeta": {
+          "type": "text"
+        },
+        "file": {
+          "type": "file"
+        },
+        "sections": {
+          "type": "sections",
+          "max": 30
+        }
+      }
+    }
+  },
+  "nosotras.assembly": {
+    "page": "nosotras",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      },
+      "date": {
+        "type": "text"
+      },
+      "time": {
+        "type": "text"
+      },
+      "place": {
+        "type": "text"
+      },
+      "joinTitle": {
+        "type": "text"
+      },
+      "joinText": {
+        "type": "textarea"
+      }
+    }
+  },
+  "contacto.hero": {
+    "page": "contacto",
+    "type": "text",
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "lead": {
+        "type": "textarea"
+      }
+    }
+  },
+  "contacto.reception": {
+    "page": "contacto",
+    "type": "text",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "text": {
+        "type": "textarea"
+      },
+      "phone": {
+        "type": "phone",
+        "required": true
+      },
+      "email": {
+        "type": "email",
+        "required": true
+      }
+    }
+  },
+  "contacto.networks": {
+    "page": "contacto",
+    "type": "text",
+    "fields": {
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "tag": {
+        "type": "text"
+      },
+      "text": {
+        "type": "textarea"
+      }
+    },
+    "items": {
+      "canAdd": false,
+      "newFirst": false,
+      "max": 4,
+      "ids": [
+        "twitter",
+        "facebook",
+        "instagram",
+        "telegram"
+      ],
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true
+        },
+        "handle": {
+          "type": "text"
+        },
+        "url": {
+          "type": "url",
+          "required": true
+        }
+      }
+    }
+  },
+  "contacto.form": {
+    "page": "contacto",
+    "type": "form",
+    "fields": {
+      "kicker": {
+        "type": "text"
+      },
+      "title": {
+        "type": "text",
+        "required": true
+      },
+      "text": {
+        "type": "textarea"
+      },
+      "successTitle": {
+        "type": "text",
+        "required": true
+      },
+      "successText": {
+        "type": "textarea"
+      }
+    },
+    "items": {
+      "canAdd": true,
+      "newFirst": false,
+      "max": 20,
+      "fields": {
+        "label": {
+          "type": "text",
+          "required": true
+        }
+      }
+    }
+  },
+  "contacto.quote": {
+    "page": "contacto",
+    "type": "text",
+    "fields": {
+      "text": {
+        "type": "textarea",
+        "required": true
+      },
+      "caption": {
+        "type": "text"
+      }
+    }
+  }
+}

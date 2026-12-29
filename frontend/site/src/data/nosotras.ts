@@ -46,4 +46,3 @@ export const DOCUMENTS = [
     fileName: 'Memoria_Economica_Transparente_2023.txt',
   },
 ] as const
-export type DocumentId = (typeof DOCUMENTS)[number]['id']

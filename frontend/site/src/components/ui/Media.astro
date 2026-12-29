@@ -1,32 +1,31 @@
 ---
 import SafeImage from './SafeImage.astro'
 
-/** Imagen o vídeo que llena su contenedor (para noticias y piezas con multimedia). */
+/** Imagen o vídeo que llena su contenedor. */
 interface Props {
   type: 'image' | 'video'
   src: string
   alt: string
-  poster?: string
-  class?: string
+  fallbackTitle?: string
+  fallbackIcon?: string
+  loading?: 'eager' | 'lazy'
 }
 
-const { type, src, alt, poster, class: className } = Astro.props
+const { type, src, alt, fallbackTitle = alt, fallbackIcon, loading } = Astro.props
 ---
 
 {
   type === 'video' ? (
-    // biome-ignore lint/a11y/useMediaCaption: los vídeos de noticias aún no tienen subtítulos
-    <video
-      class:list={['media', className]}
-      src={src}
-      poster={poster}
-      aria-label={alt}
-      controls
-      playsinline
-      preload="metadata"
-    />
+    // biome-ignore lint/a11y/useMediaCaption: los vídeos subidos aún no tienen subtítulos
+    <video class="media" src={src} aria-label={alt} controls playsinline preload="metadata" />
   ) : (
-    <SafeImage src={src} alt={alt} fallbackTitle={alt} class={className} />
+    <SafeImage
+      src={src}
+      alt={alt}
+      fallbackTitle={fallbackTitle}
+      fallbackIcon={fallbackIcon}
+      loading={loading}
+    />
   )
 }
 

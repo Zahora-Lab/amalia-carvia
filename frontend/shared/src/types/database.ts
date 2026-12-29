@@ -23,13 +23,31 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            [_ in never]: never
+            "cms_blocks": {
+                  Row: {
+                    "content": NonNullable<Json>,"created_at": string,"hidden": boolean,"id": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content": NonNullable<Json>,"created_at"?: string,"hidden"?: boolean,"id": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "content"?: NonNullable<Json>,"created_at"?: string,"hidden"?: boolean,"id"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "published_content":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "content": Json,"hidden": boolean,"id": string
+            }[]
+                           }
           }
           Enums: {
             [_ in never]: never

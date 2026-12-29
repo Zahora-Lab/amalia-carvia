@@ -1,45 +1,55 @@
 ---
+import { getBlock } from '../../cms/content'
 import { PILLARS } from '../../data/nosotras'
-import { t } from '../../i18n'
 import Icon from '../ui/Icon.astro'
 import InfoCard from '../ui/InfoCard.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
+
+const block = await getBlock('nosotras.purpose')
+const pillars = (block?.items ?? []).flatMap((item) => {
+  const look = PILLARS.find((pillar) => pillar.id === item.id)
+  return look ? [{ ...look, ...item }] : []
+})
 ---
 
-<section class="purpose">
-  <div class="container stack">
-    <SectionHeader
-      kicker={t('nosotras.purpose.kicker')}
-      kickerTone="muted"
-      title={t('nosotras.purpose.title')}
-      lead={t('nosotras.purpose.lead')}
-    >
-      <span slot="aside" class="badge">
-        <Icon name="verified_user" size={22} class="badge-icon" />
-        {t('nosotras.purpose.badge')}
-      </span>
-    </SectionHeader>
+{
+  block && (
+    <section class="purpose">
+      <div class="container stack">
+        <SectionHeader
+          kicker={block.kicker}
+          kickerTone="muted"
+          title={block.title}
+          lead={block.lead}
+        >
+          <span slot="aside" class="badge">
+            <Icon name="verified_user" size={22} class="badge-icon" />
+            {block.badge}
+          </span>
+        </SectionHeader>
 
-    <div class="grid">
-      {
-        PILLARS.map((pillar) => (
-          <InfoCard
-            icon={pillar.icon}
-            kicker={t(`nosotras.purpose.pillars.${pillar.id}.kicker`)}
-            title={t(`nosotras.purpose.pillars.${pillar.id}.title`)}
-            accentOnHover
-          >
-            {t(`nosotras.purpose.pillars.${pillar.id}.description`)}
-            <span slot="footer" class:list={['pillar-footer', pillar.tone]}>
-              <Icon name={pillar.footerIcon} size={16} />
-              {t(`nosotras.purpose.pillars.${pillar.id}.footer`)}
-            </span>
-          </InfoCard>
-        ))
-      }
-    </div>
-  </div>
-</section>
+        <div class="grid">
+          {
+            pillars.map((pillar) => (
+              <InfoCard
+                icon={pillar.icon}
+                kicker={pillar.kicker}
+                title={pillar.title}
+                accentOnHover
+              >
+                {pillar.description}
+                <span slot="footer" class:list={['pillar-footer', pillar.tone]}>
+                  <Icon name={pillar.footerIcon} size={16} />
+                  {pillar.footer}
+                </span>
+              </InfoCard>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .purpose {

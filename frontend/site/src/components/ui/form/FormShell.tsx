@@ -7,7 +7,8 @@ interface FormShellProps<Values> {
   name: string
   initialValues?: Partial<Values>
   onFinish: (values: Values) => void
-  onFinishFailed?: () => void
+  /** Recibe la ruta de cada campo con error. */
+  onFinishFailed?: (fields: (string | number)[][]) => void
   onValuesChange?: () => void
   children: ReactNode
   className?: string
@@ -35,7 +36,9 @@ export function FormShell<Values>({
       requiredMark={false}
       initialValues={initialValues}
       onFinish={onFinish}
-      onFinishFailed={onFinishFailed}
+      onFinishFailed={({ errorFields }) =>
+        onFinishFailed?.(errorFields.map((field) => field.name as (string | number)[]))
+      }
       onValuesChange={onValuesChange}
       scrollToFirstError={{ behavior: 'smooth', block: 'center' }}
       className={className ? `${styles.form} ${className}` : styles.form}

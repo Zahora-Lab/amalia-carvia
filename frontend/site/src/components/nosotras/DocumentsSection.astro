@@ -1,61 +1,74 @@
 ---
+import { getBlock } from '../../cms/content'
 import { DOCUMENTS } from '../../data/nosotras'
 import { t } from '../../i18n'
-import { documentHref } from '../../lib/documents'
+import { documentHref, documentTag } from '../../lib/documents'
 import Button from '../ui/Button.astro'
 import Dialog from '../ui/Dialog.astro'
 import Icon from '../ui/Icon.astro'
 import InfoCard from '../ui/InfoCard.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
 
-const doc = (id: (typeof DOCUMENTS)[number]['id']) => `nosotras.documents.items.${id}` as const
+const block = await getBlock('nosotras.documents')
+const documents = (block?.items ?? []).map((item) => ({
+  ...item,
+  icon: DOCUMENTS.find((doc) => doc.id === item.id)?.icon ?? 'description',
+  tag: documentTag(item),
+  href: documentHref(item),
+}))
 ---
 
-<section id="transparencia" class="documents">
-  <div class="container stack">
-    <SectionHeader
-      kicker={t('nosotras.documents.kicker')}
-      title={t('nosotras.documents.title')}
-      lead={t('nosotras.documents.lead')}
-    >
-      <span slot="aside" class="updated">
-        <Icon name="folder_shared" size={20} class="updated-icon" />
-        {t('nosotras.documents.updated')}
-      </span>
-    </SectionHeader>
-
-    <div class="grid">
-      {
-        DOCUMENTS.map(({ id, icon }) => (
-          <InfoCard icon={icon} meta={t(`${doc(id)}.sizeTag`)} title={t(`${doc(id)}.title`)}>
-            {t(`${doc(id)}.description`)}
-            <span slot="footer" class="card-footer">
-              <span class="footer-meta">{t(`${doc(id)}.footerMeta`)}</span>
-              <Button variant="tonal" size="sm" block icon="visibility" data-open-dialog={`documento-${id}`}>
-                {t('nosotras.documents.open')}
-              </Button>
+{
+  block && (
+    <section id="transparencia" class="documents">
+      <div class="container stack">
+        <SectionHeader kicker={block.kicker} title={block.title} lead={block.lead}>
+          {block.updated && (
+            <span slot="aside" class="updated">
+              <Icon name="folder_shared" size={20} class="updated-icon" />
+              {block.updated}
             </span>
-          </InfoCard>
-        ))
-      }
-    </div>
-  </div>
-</section>
+          )}
+        </SectionHeader>
+
+        <div class="grid">
+          {documents.map((doc) => (
+            <InfoCard icon={doc.icon} meta={doc.tag} title={doc.title}>
+              {doc.description}
+              <span slot="footer" class="card-footer">
+                <span class="footer-meta">{doc.footerMeta}</span>
+                <Button
+                  variant="tonal"
+                  size="sm"
+                  block
+                  icon="visibility"
+                  data-open-dialog={`documento-${doc.id}`}
+                >
+                  {t('nosotras.documents.open')}
+                </Button>
+              </span>
+            </InfoCard>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 {
-  DOCUMENTS.map(({ id }) => (
-    <Dialog id={`documento-${id}`} headerTone="default" closeLabel={t('common.close')}>
+  documents.map((doc) => (
+    <Dialog id={`documento-${doc.id}`} headerTone="default" closeLabel={t('common.close')}>
       <p slot="header" class="dialog-title">
         <Icon name="picture_as_pdf" size={20} class="pdf-icon" />
-        <span>{t(`${doc(id)}.title`)}</span>
+        <span>{doc.title}</span>
       </p>
       <div class="dialog-body">
         <div class="dialog-meta">
-          <span class="size">{t(`${doc(id)}.sizeTag`)}</span>
-          <span>{t(`${doc(id)}.footerMeta`)}</span>
+          <span class="size">{doc.tag}</span>
+          <span>{doc.footerMeta}</span>
         </div>
-        <p class="dialog-description">{t(`${doc(id)}.description`)}</p>
-        {t(`${doc(id)}.sections`, { returnObjects: true }).map((section) => (
+        <p class="dialog-description">{doc.description}</p>
+        {doc.sections.map((section) => (
           <div class="doc-section">
             <h3 class="doc-heading">{section.heading}</h3>
             <p class="doc-text">{section.body}</p>
@@ -63,9 +76,11 @@ const doc = (id: (typeof DOCUMENTS)[number]['id']) => `nosotras.documents.items.
         ))}
       </div>
       <div slot="footer" class="dialog-footer">
-        <Button href={documentHref(id)} download icon="download" block>
-          {t('nosotras.documents.download')}
-        </Button>
+        {doc.href && (
+          <Button href={doc.href} download icon="download" block>
+            {t('nosotras.documents.download')}
+          </Button>
+        )}
         <Button variant="tonal" data-close-dialog>
           {t('common.close')}
         </Button>

@@ -14,6 +14,7 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.core.observability import init_observability
 from app.core.rate_limit import RateLimiter
+from app.core.security import TokenVerifier
 from app.modules import iter_routers
 
 
@@ -34,6 +35,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.rate_limiter = RateLimiter(
         settings.rate_limit_storage_uri, settings.rate_limit_default
     )
+
+    app.state.token_verifier = TokenVerifier(settings)
 
     register_exception_handlers(app)
 

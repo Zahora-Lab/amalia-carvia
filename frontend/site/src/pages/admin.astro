@@ -1,0 +1,19 @@
+---
+import '../styles/global.css'
+import { t } from '../i18n'
+import AdminIsland from '../islands/AdminIsland'
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{t('cms.metaTitle')}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <AdminIsland client:only="react" />
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import { getEnv } from '../env'
+import { getSupabase } from '../supabase'
 
 /** Error normalizado de la API: `{ "error": { code, message, request_id, details } }`. */
 export class ApiError extends Error {
@@ -32,6 +33,7 @@ export interface RequestOptions {
   body?: unknown
   signal?: AbortSignal
   /** Por defecto se envía el token de la sesión; `false` para endpoints públicos. */
+  auth?: boolean
   /** Reintentos ante errores de red o 502/503/504. Solo se aplican a GET. */
   retries?: number
 }
@@ -41,6 +43,12 @@ const RETRYABLE_STATUS = new Set([502, 503, 504])
 export const retryConfig = { baseDelayMs: 300 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function authHeaders(): Promise<Record<string, string>> {
+  const { data } = await getSupabase().auth.getSession()
+  const token = data.session?.access_token
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 function buildUrl(path: string, query?: Record<string, QueryValue>): string {
   const url = new URL(`${getEnv().apiUrl}${path.startsWith('/') ? path : `/${path}`}`)
@@ -80,6 +88,7 @@ export async function request<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {
     Accept: 'application/json',
+    ...(options.auth === false ? {} : await authHeaders()),
   }
   let body: string | undefined
   if (options.body !== undefined) {

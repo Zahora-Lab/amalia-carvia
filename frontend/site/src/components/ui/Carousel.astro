@@ -1,66 +1,98 @@
 ---
+import type { MediaItem } from '../../cms/catalog'
+import { t } from '../../i18n'
 import IconButton from './IconButton.astro'
-import SafeImage from './SafeImage.astro'
+import Media from './Media.astro'
 
-/** Carrusel de fotografías con pie, flechas y puntos (comportamiento en `scripts/carousel.ts`). */
-interface Slide {
-  src: string
-  alt: string
-  title: string
-  subtitle: string
-}
-
+/**
+ * Fotos y vídeos: con uno solo se ve fijo; con varios, carrusel con flechas y puntos
+ * (comportamiento en `scripts/carousel.ts`).
+ */
 interface Props {
-  slides: Slide[]
-  ariaLabel: string
-  prevLabel: string
-  nextLabel: string
-  /** Etiqueta de cada punto; recibe la posición (1…n). */
-  dotLabel: (n: number) => string
+  slides: MediaItem[]
+  ariaLabel?: string
+  /** `card`: pieza suelta con pie de foto. `fill`: llena el contenedor, sin pie. */
+  variant?: 'card' | 'fill'
+  fallbackTitle?: string
+  fallbackIcon?: string
+  loading?: 'eager' | 'lazy'
   class?: string
 }
 
-const { slides, ariaLabel, prevLabel, nextLabel, dotLabel, class: className } = Astro.props
+const {
+  slides,
+  ariaLabel = t('common.carousel.aria'),
+  variant = 'card',
+  fallbackTitle,
+  fallbackIcon,
+  loading,
+  class: className,
+} = Astro.props
+const several = slides.length > 1
 ---
 
 <div
-  class:list={['carousel', className]}
-  data-carousel
-  role="region"
-  aria-roledescription="carrusel"
-  aria-label={ariaLabel}
+  class:list={['carousel', variant, className]}
+  data-carousel={several ? '' : undefined}
+  role={several ? 'region' : undefined}
+  aria-roledescription={several ? 'carrusel' : undefined}
+  aria-label={several ? ariaLabel : undefined}
 >
   {
     slides.map((slide, index) => (
       <figure class="slide" data-slide hidden={index !== 0}>
-        <SafeImage src={slide.src} alt={slide.alt} fallbackTitle={slide.title} />
-        <div class="shade" aria-hidden="true" />
-        <figcaption class="caption">
-          <span class="caption-title">{slide.title}</span>
-          <span class="caption-subtitle">{slide.subtitle}</span>
-        </figcaption>
+        <Media
+          type={slide.type}
+          src={slide.src}
+          alt={slide.alt}
+          fallbackTitle={fallbackTitle ?? (slide.title || slide.alt)}
+          fallbackIcon={fallbackIcon}
+          loading={index === 0 ? loading : 'lazy'}
+        />
+        {variant === 'card' && slide.type === 'image' && (slide.title || slide.subtitle) && (
+          <>
+            <div class="shade" aria-hidden="true" />
+            <figcaption class="caption">
+              <span class="caption-title">{slide.title}</span>
+              <span class="caption-subtitle">{slide.subtitle}</span>
+            </figcaption>
+          </>
+        )}
       </figure>
     ))
   }
 
-  <div class="arrows">
-    <IconButton icon="chevron_left" label={prevLabel} variant="glass" data-slide-step="-1" />
-    <IconButton icon="chevron_right" label={nextLabel} variant="glass" data-slide-step="1" />
-  </div>
-
-  <div class="dots">
-    {
-      slides.map((_, index) => (
-        <button
-          type="button"
-          class="dot"
-          data-slide-dot={index}
-          aria-label={dotLabel(index + 1)}
-          aria-current={index === 0 ? 'true' : 'false'}
-        />
-      ))
-    }
-  </div>
+  {
+    several && (
+      <>
+        <div class="arrows">
+          <IconButton
+            icon="chevron_left"
+            label={t('common.carousel.prev')}
+            variant="glass"
+            data-slide-step="-1"
+          />
+          <IconButton
+            icon="chevron_right"
+            label={t('common.carousel.next')}
+            variant="glass"
+            data-slide-step="1"
+          />
+        </div>
+        <div class="dots">
+          {slides.map((_, index) => (
+            <button
+              type="button"
+              class="dot"
+              data-slide-dot={index}
+              aria-label={t('common.carousel.goTo', { n: index + 1, total: slides.length })}
+              aria-current={index === 0 ? 'true' : 'false'}
+            />
+          ))}
+        </div>
+      </>
+    )
+  }
 </div>
 
 <script>
@@ -77,6 +109,15 @@ const { slides, ariaLabel, prevLabel, nextLabel, dotLabel, class: className } = 
     box-shadow: var(--shadow-xl);
   }
 
+  /* Dentro de otra pieza (tarjeta, marco): ocupa todo su contenedor y no añade marco propio. */
+  .carousel.fill {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
   .slide {
     position: absolute;
     inset: 0;
@@ -85,6 +126,7 @@ const { slides, ariaLabel, prevLabel, nextLabel, dotLabel, class: className } = 
   .shade {
     position: absolute;
     inset: 0;
+    pointer-events: none;
     background: linear-gradient(
       to top,
       rgb(82 16 115 / 85%),
@@ -128,6 +170,17 @@ const { slides, ariaLabel, prevLabel, nextLabel, dotLabel, class: className } = 
     bottom: var(--space-3);
     display: flex;
     gap: 6px;
+  }
+
+  .arrows,
+  .dots {
+    z-index: 2;
+  }
+
+  /* El pie de foto de estas piezas va abajo. */
+  .fill .dots {
+    top: var(--space-5);
+    bottom: auto;
   }
 
   .dot {

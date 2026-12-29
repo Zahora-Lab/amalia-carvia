@@ -1,60 +1,58 @@
 ---
+import { getBlock } from '../../cms/content'
 import { t } from '../../i18n'
 import Button from '../ui/Button.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Icon from '../ui/Icon.astro'
 
+const block = await getBlock('nosotras.assembly')
 const facts = [
-  {
-    icon: 'calendar_month',
-    label: t('nosotras.assembly.dateLabel'),
-    value: t('nosotras.assembly.date'),
-  },
-  { icon: 'schedule', label: t('nosotras.assembly.timeLabel'), value: t('nosotras.assembly.time') },
-  {
-    icon: 'location_on',
-    label: t('nosotras.assembly.placeLabel'),
-    value: t('nosotras.assembly.place'),
-  },
-]
+  { icon: 'calendar_month', label: t('nosotras.assembly.dateLabel'), value: block?.date },
+  { icon: 'schedule', label: t('nosotras.assembly.timeLabel'), value: block?.time },
+  { icon: 'location_on', label: t('nosotras.assembly.placeLabel'), value: block?.place },
+].filter((fact) => fact.value)
 ---
 
-<section class="assembly">
-  <div class="glow glow-accent" aria-hidden="true"></div>
-  <div class="glow glow-primary" aria-hidden="true"></div>
+{
+  block && (
+    <section class="assembly">
+      <div class="glow glow-accent" aria-hidden="true"></div>
+      <div class="glow glow-primary" aria-hidden="true"></div>
 
-  <div class="container grid">
-    <div class="copy">
-      <Eyebrow icon="event_available" tone="on-dark">{t('nosotras.assembly.kicker')}</Eyebrow>
-      <h2 class="title">{t('nosotras.assembly.title')}</h2>
-      <p class="lead">{t('nosotras.assembly.lead')}</p>
-      <dl class="facts">
-        {
-          facts.map((fact) => (
-            <div class="fact">
-              <Icon name={fact.icon} class="fact-icon" />
-              <div>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
+      <div class="container grid">
+        <div class="copy">
+          <Eyebrow icon="event_available" tone="on-dark">{block.kicker}</Eyebrow>
+          <h2 class="title">{block.title}</h2>
+          <p class="lead">{block.lead}</p>
+          <dl class="facts">
+            {
+              facts.map((fact) => (
+                <div class="fact">
+                  <Icon name={fact.icon} class="fact-icon" />
+                  <div>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
 
-    <div class="join">
-      <p class="join-title">
-        <Icon name="group_add" size={26} class="join-icon" />
-        {t('nosotras.assembly.joinTitle')}
-      </p>
-      <p class="join-text">{t('nosotras.assembly.joinText')}</p>
-      <Button variant="accent" size="lg" icon="how_to_reg" block data-open-join>
-        {t('nosotras.assembly.joinCta')}
-      </Button>
-    </div>
-  </div>
-</section>
+        <div class="join">
+          <p class="join-title">
+            <Icon name="group_add" size={26} class="join-icon" />
+            {block.joinTitle}
+          </p>
+          <p class="join-text">{block.joinText}</p>
+          <Button variant="accent" size="lg" icon="how_to_reg" block data-open-join>
+            {t('nosotras.assembly.joinCta')}
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .assembly {

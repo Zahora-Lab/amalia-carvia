@@ -1,16 +1,22 @@
 ---
-import { t } from '../../i18n'
+import { getBlock } from '../../cms/content'
 import Card from '../ui/Card.astro'
 import Icon from '../ui/Icon.astro'
+
+const block = await getBlock('home.quote')
 ---
 
-<Card as="figure" tone="high" class="quote">
-  <div class="top">
-    <Icon name="format_quote" size={32} class="mark" />
-    <blockquote class="text">{t('home.quote.text')}</blockquote>
-  </div>
-  <figcaption class="source">{t('home.quote.source')}</figcaption>
-</Card>
+{
+  block && (
+    <Card as="figure" tone="high" class="quote">
+      <div class="top">
+        <Icon name="format_quote" size={32} class="mark" />
+        <blockquote class="text">{block.text}</blockquote>
+      </div>
+      <figcaption class="source">{block.source}</figcaption>
+    </Card>
+  )
+}
 
 <style>
   .quote {
